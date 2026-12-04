@@ -38,13 +38,13 @@
     "tslib": "^2.9.1"
   },
   "peerDependencies": {
-    "@sqb/builder": "^6.4.0",
-    "@sqb/connect": "^6.4.0"
+    "@sqb/builder": "^6.7.0",
+    "@sqb/connect": "^6.7.0"
   },
   "devDependencies": {
-    "@sqb/builder": "6.4.0",
-    "@sqb/connect": "6.4.0",
-    "@sqb/postgres": "6.4.0",
+    "@sqb/builder": "6.7.2",
+    "@sqb/connect": "6.7.2",
+    "@sqb/postgres": "6.7.2",
     "expect": "^30.5.2"
   },
   "repository": {
