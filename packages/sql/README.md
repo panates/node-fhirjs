@@ -20,8 +20,28 @@ back to its columns is written: `create`, `update`, `delete` and transaction Bun
 npm install @fhirjs/sql @fhirjs/server @sqb/builder @sqb/connect @sqb/postgres
 ```
 
-PostgreSQL only for now, with the `unaccent` extension in the `public` schema (strings are
-compared without case and accents, as FHIR asks).
+PostgreSQL, with the `unaccent` extension in the `public` schema (strings are compared without
+case and accents, as FHIR asks), or Oracle 11.2 and later with `@sqb/oracle` 6.7.2 or later:
+
+```ts
+import '@sqb/oracle';
+import { oracle, SqlStore } from '@fhirjs/sql';
+
+const store = new SqlStore({
+  client, // an SqbClient with dialect: 'oracle'
+  dialect: oracle,
+  // the zone of DATE and TIMESTAMP columns, which have none
+  timeZone: 'Europe/Istanbul',
+  types: {
+    /* ... */
+  },
+});
+```
+
+On Oracle the database user needs `grant select on sys.v_$mystat` (sqb reads it when it
+connects). The driver's thin mode connects to 12.1 and later; 11.2 needs its thick mode
+(Oracle Instant Client). The decisions are in
+[`docs/decisions/sql-oracle.md`](../../docs/decisions/sql-oracle.md).
 
 ## Usage
 
