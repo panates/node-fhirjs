@@ -110,6 +110,12 @@ export interface SqlStoreOptions {
   types: Record<string, SqlTable>;
   /** The SQL of the database; PostgreSQL by default */
   dialect?: SqlDialect;
+  /**
+   * The zone of the times kept in columns without one (Oracle's DATE and
+   * TIMESTAMP, PostgreSQL's timestamp): `Europe/Istanbul`. UTC by default.
+   * Columns with a zone (timestamptz) need none.
+   */
+  timeZone?: string;
 }
 
 interface Resolved {
@@ -180,6 +186,7 @@ const ID = 'fhir_id__';
 export class SqlStore implements FhirStore {
   private readonly _client: SqbClient;
   private readonly _dialect: SqlDialect;
+  private readonly _timeZone?: string;
   private readonly _types = new Map<string, Resolved>();
   /** The connection of the transaction this view runs in */
   private _connection?: SqbConnection;
@@ -189,6 +196,7 @@ export class SqlStore implements FhirStore {
   constructor(options: SqlStoreOptions) {
     this._client = options.client;
     this._dialect = options.dialect ?? postgres;
+    this._timeZone = options.timeZone;
     for (const [type, def] of Object.entries(options.types)) {
       const id = def.id ?? 'id';
       const params: Record<string, ParamSql | CustomParam> = {
@@ -462,9 +470,7 @@ export class SqlStore implements FhirStore {
   ): Promise<string | undefined> {
     if (!t.def.row)
       throw new FhirServerError(405, `${type} is not written`, 'not-supported');
-    const version = t.versioned
-      ? this._dialect.epochMillis(columnSql(t.def.lastUpdated!, 't'))
-      : `''`;
+    const version = t.versioned ? this._version(t, 't') : `''`;
     const [row] = await this._rows(
       db,
       `select ${version} as v from ${t.def.table} t
@@ -489,12 +495,17 @@ export class SqlStore implements FhirStore {
     now: number,
   ): Promise<Record<string, unknown>> {
     const columns = { ...(await t.def.row!(resource, this._runner(db))) };
-    if (t.versioned) columns[t.def.lastUpdated as string] = new Date(now);
+    if (t.versioned)
+      columns[t.def.lastUpdated as string] = this._dialect.writeInstant(
+        now,
+        this._timeZone,
+      );
     return columns;
   }
 
   private _runner(db: Db): SqlRunner {
     return {
+      dialect: this._dialect,
       rows: async (sql, params) => this._rows(db, sql, params ?? {}),
       repository: entity => db.getRepository(entity),
     };
@@ -504,7 +515,9 @@ export class SqlStore implements FhirStore {
   private _prepare(): Promise<void> {
     this._prepared ??= Promise.all(
       [...this._types.values()].flatMap(t =>
-        Object.values(t.def.children ?? {}).map(c => c.prepare?.()),
+        Object.values(t.def.children ?? {}).map(c =>
+          c.prepare?.(this._dialect),
+        ),
       ),
     ).then(
       () => undefined,
@@ -546,10 +559,16 @@ export class SqlStore implements FhirStore {
     if (t.def.children)
       list += `, ${this._dialect.text(columnSql(t.id, alias))} as ${ID}`;
     return t.versioned
-      ? `${list}, ${this._dialect.epochMillis(
-          columnSql(t.def.lastUpdated!, alias),
-        )} as ${VERSION}`
+      ? `${list}, ${this._version(t, alias)} as ${VERSION}`
       : list;
+  }
+
+  /** The version of a row: the milliseconds of its lastUpdated */
+  private _version(t: Resolved, alias: string): string {
+    const d = this._dialect;
+    return d.epochMillis(
+      d.instant(columnSql(t.def.lastUpdated!, alias), this._timeZone),
+    );
   }
 
   /** The row's id is the value: compared as text */
@@ -723,7 +742,12 @@ export class SqlStore implements FhirStore {
   }
 
   private _ctx(alias: string, params: SqlParams): SqlContext {
-    return { alias, params, dialect: this._dialect };
+    return {
+      alias,
+      params,
+      dialect: this._dialect,
+      timeZone: this._timeZone,
+    };
   }
 
   /** One criterion as a condition on the row of `ctx.alias` */
@@ -821,6 +845,7 @@ export class SqlStore implements FhirStore {
     const result = await db.execute(query, {
       params: { ...params },
       objectRows: true,
+      namingStrategy: this._dialect.fieldNaming,
     });
     return (result.rows ?? []) as Record<string, any>[];
   }

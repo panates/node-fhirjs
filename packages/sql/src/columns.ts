@@ -20,7 +20,6 @@ import {
   Gt,
   Gte,
   IsNot,
-  Like,
   Lt,
   Lte,
   Not,
@@ -34,8 +33,9 @@ import type { SqlDialect } from './dialect.js';
 /** An sqb condition */
 export type Cond = Serializable;
 
-export const TRUE = Raw('true') as unknown as Cond;
-export const FALSE = Raw('false') as unknown as Cond;
+// comparisons, not boolean literals: Oracle has none before 23ai
+export const TRUE = Raw('1 = 1') as unknown as Cond;
+export const FALSE = Raw('1 = 0') as unknown as Cond;
 
 /**
  * A column of a row: its name, or an SQL expression of the row's alias
@@ -49,9 +49,14 @@ export class SqlParams {
   private _n = 0;
 
   add(value: unknown) {
+    return Param(this.name(value));
+  }
+
+  /** A parameter's name, for SQL written as text (`:p3`) */
+  name(value: unknown): string {
     const name = `p${this._n++}`;
     this.values[name] = value;
-    return Param(name);
+    return name;
   }
 }
 
@@ -60,6 +65,8 @@ export interface SqlContext {
   alias: string;
   params: SqlParams;
   dialect: SqlDialect;
+  /** The zone of the times in columns without one (the store's `timeZone`) */
+  timeZone?: string;
 }
 
 /** How a search parameter is answered from the columns of a row */
@@ -226,11 +233,10 @@ export function string(...columns: Column[]): ParamSql {
           const text = likeEscaped(normalize(v.raw));
           return and([
             has(e),
-            Like(
-              raw(ctx.dialect.normalize(e)),
-              ctx.params.add(
-                modifier === 'contains' ? `%${text}%` : `${text}%`,
-              ),
+            ctx.dialect.like(
+              ctx.dialect.normalize(e),
+              modifier === 'contains' ? `%${text}%` : `${text}%`,
+              ctx.params,
             ),
           ]);
         }),
@@ -263,12 +269,15 @@ export interface DateSql {
   last: string;
 }
 
-/** A column of instants (timestamptz), to the millisecond */
+/**
+ * A column of instants, to the millisecond: with a time zone (timestamptz),
+ * or without one in the store's `timeZone`
+ */
 export const instant =
   (column: Column) =>
   (ctx: SqlContext): DateSql => {
     const e = columnSql(column, ctx.alias);
-    const lo = ctx.dialect.instant(e);
+    const lo = ctx.dialect.instant(e, ctx.timeZone);
     const hi = ctx.dialect.plus(lo, 1, 'millisecond');
     return { lo, hi, present: has(e), first: lo, last: hi };
   };
@@ -290,8 +299,8 @@ export const period =
     const { dialect: d } = ctx;
     const s = columnSql(start, ctx.alias);
     const e = columnSql(end, ctx.alias);
-    const first = d.instant(s);
-    const last = d.plus(d.instant(e), 1, 'millisecond');
+    const first = d.instant(s, ctx.timeZone);
+    const last = d.plus(d.instant(e, ctx.timeZone), 1, 'millisecond');
     return {
       lo: `coalesce(${first}, ${d.minInstant})`,
       hi: `coalesce(${last}, ${d.maxInstant})`,
@@ -307,10 +316,12 @@ export function date(range: (ctx: SqlContext) => DateSql): ParamSql {
     present: ctx => range(ctx).present,
     value(ctx, v) {
       const d = range(ctx);
-      const lo = raw(d.lo);
-      const hi = raw(d.hi);
-      const s1 = () => ctx.params.add(new Date(v.start!));
-      const s2 = () => ctx.params.add(new Date(v.end!));
+      const { dialect } = ctx;
+      const lo = raw(dialect.instantKey(d.lo));
+      const hi = raw(dialect.instantKey(d.hi));
+      const at = (ms: number) => ctx.params.add(dialect.instantValue(ms));
+      const s1 = () => at(v.start!);
+      const s2 = () => at(v.end!);
       const eq = () => and([Gte(lo, s1()), Lte(hi, s2())]);
       let c: Cond;
       switch (v.prefix ?? 'eq') {
