@@ -3,12 +3,17 @@
  * check that a written resource reads back with every element it was given.
  */
 import { FhirServerError } from '@fhirjs/server';
+import type { Query } from '@sqb/builder';
 import type { Repository } from '@sqb/connect';
+import type { SqlDialect } from './dialect.js';
 
 /** Runs SQL on the connection of the read or write: inside a write's transaction */
 export interface SqlRunner {
+  /** The database's SQL, for what a child writes as text */
+  readonly dialect: SqlDialect;
+  /** Runs SQL text or a query of sqb's builder; rows as objects */
   rows(
-    sql: string,
+    sql: string | Query,
     params?: Record<string, unknown>,
   ): Promise<Record<string, any>[]>;
   /** An sqb Repository of an entity on the same connection */

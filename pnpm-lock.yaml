@@ -210,14 +210,20 @@ importers:
         specifier: ^2.1.8
         version: 2.1.8
       '@sqb/builder':
-        specifier: 6.4.0
-        version: 6.4.0(supports-color@8.1.1)
+        specifier: 6.7.2
+        version: 6.7.2(supports-color@8.1.1)
       '@sqb/connect':
-        specifier: 6.4.0
-        version: 6.4.0(@sqb/builder@6.4.0(supports-color@8.1.1))(reflect-metadata@0.2.2)(supports-color@8.1.1)
+        specifier: 6.7.2
+        version: 6.7.2(@sqb/builder@6.7.2(supports-color@8.1.1))(reflect-metadata@0.2.2)(supports-color@8.1.1)
+      '@sqb/oracle':
+        specifier: 6.7.2
+        version: 6.7.2(@sqb/builder@6.7.2(supports-color@8.1.1))(@sqb/connect@6.7.2(@sqb/builder@6.7.2(supports-color@8.1.1))(reflect-metadata@0.2.2)(supports-color@8.1.1))(@sqb/oracle-dialect@6.7.2(@sqb/builder@6.7.2(supports-color@8.1.1)))(oracledb@26.1.0)
+      '@sqb/oracle-dialect':
+        specifier: 6.7.2
+        version: 6.7.2(@sqb/builder@6.7.2(supports-color@8.1.1))
       '@sqb/postgres':
-        specifier: 6.4.0
-        version: 6.4.0(@sqb/builder@6.4.0(supports-color@8.1.1))(@sqb/connect@6.4.0(@sqb/builder@6.4.0(supports-color@8.1.1))(reflect-metadata@0.2.2)(supports-color@8.1.1))(@sqb/postgres-dialect@6.4.0(@sqb/builder@6.4.0(supports-color@8.1.1)))(postgrejs@3.15.2)
+        specifier: 6.7.2
+        version: 6.7.2(@sqb/builder@6.7.2(supports-color@8.1.1))(@sqb/connect@6.7.2(@sqb/builder@6.7.2(supports-color@8.1.1))(reflect-metadata@0.2.2)(supports-color@8.1.1))(@sqb/postgres-dialect@6.7.2(@sqb/builder@6.7.2(supports-color@8.1.1)))(postgrejs@3.15.2)
       '@swc-node/register':
         specifier: ^1.12.1
         version: 1.12.1(@swc/core@1.16.22(@swc/helpers@0.5.24))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3)
@@ -248,6 +254,9 @@ importers:
       mocha:
         specifier: ^12.0.3
         version: 12.0.3
+      oracledb:
+        specifier: ^26.1.0
+        version: 26.1.0
       prettier:
         specifier: ^3.10.1
         version: 3.10.1
@@ -395,14 +404,14 @@ importers:
         version: 2.9.1
     devDependencies:
       '@sqb/builder':
-        specifier: 6.4.0
-        version: 6.4.0(supports-color@8.1.1)
+        specifier: 6.7.2
+        version: 6.7.2(supports-color@8.1.1)
       '@sqb/connect':
-        specifier: 6.4.0
-        version: 6.4.0(@sqb/builder@6.4.0(supports-color@8.1.1))(reflect-metadata@0.2.2)(supports-color@8.1.1)
+        specifier: 6.7.2
+        version: 6.7.2(@sqb/builder@6.7.2(supports-color@8.1.1))(reflect-metadata@0.2.2)(supports-color@8.1.1)
       '@sqb/postgres':
-        specifier: 6.4.0
-        version: 6.4.0(@sqb/builder@6.4.0(supports-color@8.1.1))(@sqb/connect@6.4.0(@sqb/builder@6.4.0(supports-color@8.1.1))(reflect-metadata@0.2.2)(supports-color@8.1.1))(@sqb/postgres-dialect@6.4.0(@sqb/builder@6.4.0(supports-color@8.1.1)))(postgrejs@3.15.2)
+        specifier: 6.7.2
+        version: 6.7.2(@sqb/builder@6.7.2(supports-color@8.1.1))(@sqb/connect@6.7.2(@sqb/builder@6.7.2(supports-color@8.1.1))(reflect-metadata@0.2.2)(supports-color@8.1.1))(@sqb/postgres-dialect@6.7.2(@sqb/builder@6.7.2(supports-color@8.1.1)))(postgrejs@3.15.2)
       expect:
         specifier: ^30.5.2
         version: 30.5.2
@@ -829,30 +838,45 @@ packages:
   '@sinclair/typebox@0.34.52':
     resolution: {integrity: sha512-XiMQh7qqVlxZzcVD+kkGMNGMzcTrDMLWI7S4x7z1MkCkbDPrekpZXEUK0eZqZFMuHQg2a2DZOcDIh9o5v3Gonw==}
 
-  '@sqb/builder@6.4.0':
-    resolution: {integrity: sha512-I0Y0khOTampxPhe8i3B1t42G1Sd2zxmShJIfyp2yfmeOqEiPuUosIuqB4R/hrOFbiIlBz7tkQu0tkX2V40TZ+A==}
+  '@sqb/builder@6.7.2':
+    resolution: {integrity: sha512-4kj/a1J7U1eMhq2Ck1PZFrl1bBVOgnc2qFLR739VUG0yUA+w79Mk2hrNTrLo4RRtc4x8icRHgL7sexMO6jmi3g==}
     engines: {node: '>=22'}
 
-  '@sqb/connect@6.4.0':
-    resolution: {integrity: sha512-6ku4cVHjVwxfgZH1ZF7BJJ1pfUXp4HD+MY1LJTxffi4kjcTzCTZCDjj0zYAweIW5IUxR2B4H7GCpTyEuY4/THQ==}
+  '@sqb/connect@6.7.2':
+    resolution: {integrity: sha512-vGw4IG1TEwhTSXwJqoBYcZZcdjk+chCzf6eZghzQtOQUe+EHnQj2bEjFexVPSQ1cianMSouFf/5+vDOY8f1aKg==}
     engines: {node: '>=22'}
     peerDependencies:
-      '@sqb/builder': ^6.4.0
+      '@sqb/builder': ^6.7.2
       reflect-metadata: ^0.2.2
 
-  '@sqb/postgres-dialect@6.4.0':
-    resolution: {integrity: sha512-xl6rtKjSq4ynfryQn3hkIOuH7JbEUR2KGX/+1h821sKaDZ3NwX3fbtNO1nHzbclS06DpiWccjJtQGzXm1DKCkQ==}
+  '@sqb/oracle-dialect@6.7.2':
+    resolution: {integrity: sha512-iypWkFlygjh0yOG0S1SRO70pTUZtgJeiLU8CWp+OBspBTTwD/n5cpsMDz5hWVS9YE7ei3JpFSaVLqdecqG+LBA==}
     engines: {node: '>=22'}
     peerDependencies:
-      '@sqb/builder': ^6.4.0
+      '@sqb/builder': ^6.7.2
 
-  '@sqb/postgres@6.4.0':
-    resolution: {integrity: sha512-QFkS0Em4x8u+XyV1F0aUQzGyHRVXY1cZdsUYmdxGw+x70Ix/DCBosx9MsqUmSmzr7Z76yQz51ffcMJUZ6mL7aA==}
+  '@sqb/oracle@6.7.2':
+    resolution: {integrity: sha512-gGJgAAQlC3C0V+9ebRbeM0EL4HIjapaftSUGKtWRDj7x9Bf65YzZRAwzlvD4+q9/p+QD4lvUPI0Fgl0WEoDjAw==}
     engines: {node: '>=22'}
     peerDependencies:
-      '@sqb/builder': ^6.4.0
-      '@sqb/connect': ^6.4.0
-      '@sqb/postgres-dialect': ^6.4.0
+      '@sqb/builder': ^6.7.2
+      '@sqb/connect': ^6.7.2
+      '@sqb/oracle-dialect': ^6.7.2
+      oracledb: '>=6.4.0'
+
+  '@sqb/postgres-dialect@6.7.2':
+    resolution: {integrity: sha512-KLuZnJw3yg09ebST9m2SFtwSM8NDnSrKgHstCp7q3rrOs3S7cpuGTtGGXy3Na5yhRkW05/dg7Jio+wQWCkuwqQ==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      '@sqb/builder': ^6.7.2
+
+  '@sqb/postgres@6.7.2':
+    resolution: {integrity: sha512-bmvF3H76M5zX4Ul3EcJbTkzKFxDvnumYNOLBgdq4UehQeYotfJZywCt2Bt9+WKjDfg02VTs1lBdewzBVKE69sA==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      '@sqb/builder': ^6.7.2
+      '@sqb/connect': ^6.7.2
+      '@sqb/postgres-dialect': ^6.7.2
       postgrejs: '>=3.8.0 <4'
 
   '@swc-node/core@1.15.0':
@@ -1524,8 +1548,8 @@ packages:
   fast-levenshtein@2.0.6:
     resolution: {integrity: sha512-DCXu6Ifhqcks7TZKY3Hxp3y6qphY5SJZmrWMDrKcERSOXWQdMhU9Ig/PYrzyw/ul9jOIyh0N4M0tbC5hodg8dw==}
 
-  fast-tokenizer@1.10.2:
-    resolution: {integrity: sha512-P6agn+k/atA8P1UYtpOb+GCV2NvMzaSp+zL+/dz7wcIFSAWGgdJ54CxoJamKTZANFCitvUyT6Bx3sVfUqwbrfQ==}
+  fast-tokenizer@1.10.3:
+    resolution: {integrity: sha512-Gx+cXmwmKANERAie0vBXMZ1T9YLFKAZoAy+eveA2whBqDXkMzRiirjScoLKsJTF6YbUwVW9ZetIONgrdsKBpxA==}
     engines: {node: '>=22'}
 
   fastq@1.20.3:
@@ -1763,8 +1787,8 @@ packages:
     resolution: {integrity: sha512-+bT2uH4E5LGE7h/n3evcS/sQlJXCpIp6ym8OWJ5eV6+67Dsql/LaaT7qJBAt2rzfoa/5QBGBhxDix1dMt2kQKQ==}
     engines: {node: '>= 0.8.0'}
 
-  lightning-pool@4.14.2:
-    resolution: {integrity: sha512-823LYh8/lSNdzQU4vcR9h5rQaTkNLkgWT6uQ3vgGD127VDdERfdd5JAV2agyfJhrtDj0C+6uuJ/86O2w1DHF/A==}
+  lightning-pool@4.15.1:
+    resolution: {integrity: sha512-QblHuNdoI9HygnUeftiAlmgpfP8E5akYErvpKfmO9DHi8ZhzeLYKGPv8biOQ1qk18PZaawdHz9Hsym2TFVhXBA==}
     engines: {node: '>=22'}
 
   locate-path@6.0.0:
@@ -1860,6 +1884,10 @@ packages:
   ora@9.4.1:
     resolution: {integrity: sha512-6VlU9MLXbjVQD04AZCMX28hVtA5bUoadvUqO76MUCVA0ilwJbMiHsITRPfyVm6p/BC0Av/BXMujx39WCe1LEqw==}
     engines: {node: '>=20'}
+
+  oracledb@26.1.0:
+    resolution: {integrity: sha512-pfxAMA9WrUU/vjTpbWEvB3y/XyKz5dnJRgcGnMDWVJricDqXUt1vjrYmPGiBesQrlOBbJMw+HD29aLdANnzu+Q==}
+    engines: {node: '>=18.12'}
 
   oxc-resolver@11.24.2:
     resolution: {integrity: sha512-FY91FiDBj7ls5MsFS9jN3tjz2o0/zsdSsymlakySaBwVJZorHhkWyICLZMKxlu1R9vYo+sd3z1jwb4J8x7bNDw==}
@@ -2132,6 +2160,10 @@ packages:
   ts-gems@4.0.4:
     resolution: {integrity: sha512-PtOMCStD3a8DGJDdFKirDVr9Rt13/DcjmZu+Lh1ZAshyaS0R1gcpUgkTRCz0V1/vB0O1vFzGjee8l6pxcRq/7w==}
 
+  ts-gems@4.0.6:
+    resolution: {integrity: sha512-CPK+acQjr8fr0MuB+OHIwPB0YspxSSRZRvTBw+KO3Hb+S3L8azBv06a5OWYchvQGxBZLRdIfX35xr4e/AiWlWQ==}
+    engines: {node: '>=22'}
+
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
@@ -2178,6 +2210,10 @@ packages:
 
   valgen@7.0.13:
     resolution: {integrity: sha512-3KOD11vbqN/c1NWUtinVgP20CVUsc/lQGa2cHIMq8MNYleuLBU7ja0YkoUEmlbRF50wXv90SfEhBmIB3E4qN9w==}
+    engines: {node: '>=22.0'}
+
+  valgen@7.0.15:
+    resolution: {integrity: sha512-P/KHWhbOAxbBoQdzbvhLjgJBDhEEBMlYVpMtrEywSCE5Fb90LTv2H5EnShRM2b1RLj986dwqUgaLcGLBvl02gw==}
     engines: {node: '>=22.0'}
 
   validate-npm-package-name@8.0.0:
@@ -2603,10 +2639,10 @@ snapshots:
 
   '@sinclair/typebox@0.34.52': {}
 
-  '@sqb/builder@6.4.0(supports-color@8.1.1)':
+  '@sqb/builder@6.7.2(supports-color@8.1.1)':
     dependencies:
       debug: 4.4.3(supports-color@8.1.1)
-      fast-tokenizer: 1.10.2
+      fast-tokenizer: 1.10.3
       putil-flattentext: 2.1.1
       putil-isplainobject: 1.1.5
       putil-merge: 3.13.0
@@ -2615,14 +2651,14 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@sqb/connect@6.4.0(@sqb/builder@6.4.0(supports-color@8.1.1))(reflect-metadata@0.2.2)(supports-color@8.1.1)':
+  '@sqb/connect@6.7.2(@sqb/builder@6.7.2(supports-color@8.1.1))(reflect-metadata@0.2.2)(supports-color@8.1.1)':
     dependencies:
       '@jsopen/objects': 2.3.4
-      '@sqb/builder': 6.4.0(supports-color@8.1.1)
+      '@sqb/builder': 6.7.2(supports-color@8.1.1)
       debug: 4.4.3(supports-color@8.1.1)
       doublylinked: 2.5.6
-      fast-tokenizer: 1.10.2
-      lightning-pool: 4.14.2
+      fast-tokenizer: 1.10.3
+      lightning-pool: 4.15.1
       lodash: 4.18.1
       power-tasks: 1.14.2
       putil-isplainobject: 1.1.5
@@ -2631,22 +2667,36 @@ snapshots:
       putil-varhelpers: 1.7.0
       reflect-metadata: 0.2.2
       strict-typed-events: 2.8.0
-      ts-gems: 4.0.4
+      ts-gems: 4.0.6
       tslib: 2.9.1
     transitivePeerDependencies:
       - supports-color
 
-  '@sqb/postgres-dialect@6.4.0(@sqb/builder@6.4.0(supports-color@8.1.1))':
+  '@sqb/oracle-dialect@6.7.2(@sqb/builder@6.7.2(supports-color@8.1.1))':
     dependencies:
-      '@sqb/builder': 6.4.0(supports-color@8.1.1)
+      '@sqb/builder': 6.7.2(supports-color@8.1.1)
+      tslib: 2.9.1
+      valgen: 7.0.15
+
+  '@sqb/oracle@6.7.2(@sqb/builder@6.7.2(supports-color@8.1.1))(@sqb/connect@6.7.2(@sqb/builder@6.7.2(supports-color@8.1.1))(reflect-metadata@0.2.2)(supports-color@8.1.1))(@sqb/oracle-dialect@6.7.2(@sqb/builder@6.7.2(supports-color@8.1.1)))(oracledb@26.1.0)':
+    dependencies:
+      '@sqb/builder': 6.7.2(supports-color@8.1.1)
+      '@sqb/connect': 6.7.2(@sqb/builder@6.7.2(supports-color@8.1.1))(reflect-metadata@0.2.2)(supports-color@8.1.1)
+      '@sqb/oracle-dialect': 6.7.2(@sqb/builder@6.7.2(supports-color@8.1.1))
+      oracledb: 26.1.0
       tslib: 2.9.1
 
-  '@sqb/postgres@6.4.0(@sqb/builder@6.4.0(supports-color@8.1.1))(@sqb/connect@6.4.0(@sqb/builder@6.4.0(supports-color@8.1.1))(reflect-metadata@0.2.2)(supports-color@8.1.1))(@sqb/postgres-dialect@6.4.0(@sqb/builder@6.4.0(supports-color@8.1.1)))(postgrejs@3.15.2)':
+  '@sqb/postgres-dialect@6.7.2(@sqb/builder@6.7.2(supports-color@8.1.1))':
     dependencies:
-      '@sqb/builder': 6.4.0(supports-color@8.1.1)
-      '@sqb/connect': 6.4.0(@sqb/builder@6.4.0(supports-color@8.1.1))(reflect-metadata@0.2.2)(supports-color@8.1.1)
-      '@sqb/postgres-dialect': 6.4.0(@sqb/builder@6.4.0(supports-color@8.1.1))
-      fast-tokenizer: 1.10.2
+      '@sqb/builder': 6.7.2(supports-color@8.1.1)
+      tslib: 2.9.1
+
+  '@sqb/postgres@6.7.2(@sqb/builder@6.7.2(supports-color@8.1.1))(@sqb/connect@6.7.2(@sqb/builder@6.7.2(supports-color@8.1.1))(reflect-metadata@0.2.2)(supports-color@8.1.1))(@sqb/postgres-dialect@6.7.2(@sqb/builder@6.7.2(supports-color@8.1.1)))(postgrejs@3.15.2)':
+    dependencies:
+      '@sqb/builder': 6.7.2(supports-color@8.1.1)
+      '@sqb/connect': 6.7.2(@sqb/builder@6.7.2(supports-color@8.1.1))(reflect-metadata@0.2.2)(supports-color@8.1.1)
+      '@sqb/postgres-dialect': 6.7.2(@sqb/builder@6.7.2(supports-color@8.1.1))
+      fast-tokenizer: 1.10.3
       postgrejs: 3.15.2
       putil-promisify: 1.10.1
       tslib: 2.9.1
@@ -3263,7 +3313,7 @@ snapshots:
 
   fast-levenshtein@2.0.6: {}
 
-  fast-tokenizer@1.10.2:
+  fast-tokenizer@1.10.3:
     dependencies:
       tslib: 2.9.1
 
@@ -3310,7 +3360,7 @@ snapshots:
 
   flexy-buffer@1.1.2:
     dependencies:
-      ts-gems: 4.0.4
+      ts-gems: 4.0.6
       tslib: 2.9.1
 
   foreground-child@3.3.1:
@@ -3497,7 +3547,7 @@ snapshots:
       prelude-ls: 1.2.1
       type-check: 0.4.0
 
-  lightning-pool@4.14.2:
+  lightning-pool@4.15.1:
     dependencies:
       doublylinked: 2.5.6
       putil-promisify: 1.10.1
@@ -3616,6 +3666,8 @@ snapshots:
       stdin-discarder: 0.3.2
       string-width: 8.3.0
 
+  oracledb@26.1.0: {}
+
   oxc-resolver@11.24.2:
     optionalDependencies:
       '@oxc-resolver/binding-android-arm-eabi': 11.24.2
@@ -3668,7 +3720,7 @@ snapshots:
       '@jsopen/objects': 2.3.4
       doublylinked: 2.5.6
       flexy-buffer: 1.1.2
-      lightning-pool: 4.14.2
+      lightning-pool: 4.15.1
       power-tasks: 1.14.2
       putil-promisify: 1.10.1
       putil-varhelpers: 1.7.0
@@ -3755,7 +3807,7 @@ snapshots:
       easy-table: 1.2.0
       envinfo: 7.21.0
       fast-glob: 3.3.3
-      fast-tokenizer: 1.10.2
+      fast-tokenizer: 1.10.3
       ini: 7.0.0
       js-yaml: 5.5.0
       micromatch: 4.0.8
@@ -3886,6 +3938,8 @@ snapshots:
 
   ts-gems@4.0.4: {}
 
+  ts-gems@4.0.6: {}
+
   tslib@2.9.1: {}
 
   type-check@0.4.0:
@@ -3957,6 +4011,15 @@ snapshots:
       date-fns: 4.4.0
       reflect-metadata: 0.2.2
       ts-gems: 4.0.4
+      tslib: 2.9.1
+
+  valgen@7.0.15:
+    dependencies:
+      '@browsery/validator': 13.15.35
+      '@jsopen/objects': 2.3.4
+      date-fns: 4.4.0
+      reflect-metadata: 0.2.2
+      ts-gems: 4.0.6
       tslib: 2.9.1
 
   validate-npm-package-name@8.0.0: {}

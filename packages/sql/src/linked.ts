@@ -13,6 +13,7 @@ import {
 } from '@sqb/connect';
 import type { SqlChild } from './children.js';
 import type { Column } from './columns.js';
+import type { SqlDialect } from './dialect.js';
 
 type Row = Record<string, any>;
 type Ctor = new (...args: any[]) => any;
@@ -84,13 +85,14 @@ async function conditionSql(
   table: string,
   conditions: any[],
   alias: string,
+  dialect: SqlDialect,
 ): Promise<string | undefined> {
   if (!conditions.length) return;
   const op = await prepareEntityFilter(target, conditions, alias);
   const { sql } = Select(Raw('1'))
     .from(`${table} ${alias}`)
     .where(op)
-    .generate();
+    .generate({ dialect: dialect.name });
   return sql.slice(sql.indexOf(' where ') + 7);
 }
 
@@ -150,7 +152,7 @@ export function linked(
     rep.createOnly({ ...row, [r().fkProperty]: parentId });
 
   return {
-    async prepare() {
+    async prepare(dialect) {
       if (resolved) return;
       const meta = EntityMetadata.get(parent);
       const link = meta && EntityMetadata.getAssociationField(meta, field);
@@ -182,6 +184,7 @@ export function linked(
               table,
               node.conditions ?? [],
               `fhir_hop${i}__`,
+              dialect,
             ),
           });
         }
@@ -218,7 +221,13 @@ export function linked(
         conditions,
         // the conditions as SQL of the child's columns on an alias, as sqb
         // writes them; a search puts its own alias in its place
-        conditionSql: await conditionSql(target, table, conditions, ALIAS),
+        conditionSql: await conditionSql(
+          target,
+          table,
+          conditions,
+          ALIAS,
+          dialect,
+        ),
         columns: columnsOf(target),
       };
     },
