@@ -1,4 +1,4 @@
-/**
+/*
  * Bulk Data export from the client's side (FHIR Bulk Data Access IG 2.0):
  * the kick-off, the status asked until the manifest, as the server's
  * Retry-After says, and the files read a line at a time as resources.
@@ -7,6 +7,7 @@ import { parseFhirJson } from '@fhirjs/core';
 import type { FhirClient, FhirRequestOptions } from './fhir-client.js';
 import { FhirClientError } from './fhir-client-error.js';
 
+/** Options of an export: what to export, and of one request */
 export interface FhirBulkExportOptions extends FhirRequestOptions {
   /** What to export: the server (default), the patients, or a group's patients */
   level?: 'system' | 'patient' | { group: string };
@@ -30,23 +31,29 @@ export interface FhirBulkExportOptions extends FhirRequestOptions {
   includeAssociatedData?: readonly (
     'LatestProvenanceResources' | 'RelevantProvenanceResources' | (string & {})
   )[];
-  /** More kick-off parameters (includeAssociatedData ...), as the server takes them */
+  /** More kick-off parameters, as the server takes them */
   params?: Record<string, string | readonly string[]>;
 }
 
 /** A file of an export */
 export interface FhirBulkFile {
+  /** The resource type of its resources */
   type: string;
+  /** Where it is read from */
   url: string;
+  /** The number of resources in it, when the server gives it */
   count?: number;
 }
 
 /** What a finished export gives: its files */
 export interface FhirBulkManifest {
+  /** The instant the export was made as of */
   transactionTime: string;
+  /** The kick-off URL */
   request: string;
   /** The files need the client's token: they are read through the client */
   requiresAccessToken: boolean;
+  /** Files of the resources exported */
   output: FhirBulkFile[];
   /** Files of OperationOutcomes */
   error: FhirBulkFile[];
@@ -56,7 +63,9 @@ export interface FhirBulkManifest {
 
 /** A resource deleted since _since */
 export interface FhirBulkDeleted {
+  /** Its resource type */
   type: string;
+  /** Its id */
   id: string;
 }
 
@@ -71,6 +80,7 @@ export type FhirBulkStatus =
     }
   | { done: true; manifest: FhirBulkManifest };
 
+/** Options of {@link FhirBulkExport.wait} */
 export interface FhirBulkWaitOptions {
   /** Milliseconds between asks when the server gives no Retry-After (default 2000) */
   interval?: number;
@@ -78,6 +88,7 @@ export interface FhirBulkWaitOptions {
   maxInterval?: number;
   /** Called with each X-Progress */
   onProgress?(progress: string | undefined): void;
+  /** Stops the wait */
   signal?: AbortSignal;
 }
 
@@ -94,6 +105,14 @@ const NDJSON = 'application/fhir+ndjson';
  * ```
  */
 export class FhirBulkExport {
+  /**
+   * Made by `FhirClient.bulkExport()`; made directly, it follows an export
+   * started before.
+   *
+   * @param client - The client the status is asked with
+   * @param statusUrl - The status URL the server gave
+   * @param options - Headers and signal of each request
+   */
   constructor(
     private readonly client: FhirClient,
     /** The status URL the server gave (Content-Location) */
@@ -101,7 +120,12 @@ export class FhirBulkExport {
     private readonly options: FhirRequestOptions = {},
   ) {}
 
-  /** Where it stands: its progress, or its manifest when done */
+  /**
+   * Where it stands: its progress, or its manifest when done.
+   *
+   * @throws `FhirClientError` when the server answers with an error, or with a
+   *   manifest that has no output
+   */
   async status(signal?: AbortSignal): Promise<FhirBulkStatus> {
     const r = await this.client.request('GET', this.statusUrl, {
       ...this.options,
@@ -127,7 +151,14 @@ export class FhirBulkExport {
     };
   }
 
-  /** Asks the status until the export is done, waiting as the server asks; its manifest */
+  /**
+   * Asks the status until the export is done, waiting between asks as the
+   * server asks.
+   *
+   * @returns The manifest
+   * @throws `FhirClientError` as {@link FhirBulkExport.status} does, and the
+   *   signal's reason when the signal aborts
+   */
   async wait(options: FhirBulkWaitOptions = {}): Promise<FhirBulkManifest> {
     const max = options.maxInterval ?? 60_000;
     for (;;) {
@@ -152,8 +183,11 @@ export class FhirBulkExport {
   }
 
   /**
-   * The resources of the manifest's files (of `types` only, when given), a
-   * line at a time, decoded with the client's codec
+   * The resources of the manifest's files, a line at a time, decoded with the
+   * client's codec.
+   *
+   * @param manifest - The manifest of the export
+   * @param options - `types`: the files of these types only
    */
   async *resources<T = any>(
     manifest: FhirBulkManifest,
@@ -188,15 +222,21 @@ export class FhirBulkExport {
   }
 
   /**
-   * The resources of one file. One that needs the token is read through the
-   * client (its interceptors, on its server only); another (a signed URL of
-   * an object store) without them, so the token goes nowhere else.
+   * The resources of one file. When the manifest says the files need the
+   * token, the file is read through the client (its interceptors, on its
+   * server only). Otherwise (a signed URL of an object store) it is read
+   * without them, so the token goes nowhere else.
+   *
+   * @param file - The file
+   * @param manifest - The manifest the file is in
+   * @param signal - Stops the read
+   * @param raw - The resources as parsed JSON, not decoded with the codec
+   * @throws `FhirClientError` when the file cannot be read
    */
   async *read<T = any>(
     file: FhirBulkFile,
     manifest: FhirBulkManifest,
     signal?: AbortSignal,
-    /** As parsed, not decoded with the codec */
     raw = false,
   ): AsyncGenerator<T> {
     signal ??= this.options.signal;
@@ -228,8 +268,11 @@ export class FhirBulkExport {
 }
 
 /**
- * The kick-off: a GET of its path and parameters, or, with `patients`, a
- * POST of a Parameters resource
+ * The kick-off request: a GET of its path and parameters, or, with
+ * `patients`, a POST of a Parameters resource.
+ *
+ * @throws `TypeError` when `patients` is given at the system level, or the
+ *   group id is not a FHIR id
  */
 export function exportRequest(options: FhirBulkExportOptions): {
   method: 'GET' | 'POST';
@@ -257,7 +300,11 @@ export function exportRequest(options: FhirBulkExportOptions): {
   };
 }
 
-/** The kick-off's path and parameters, for a GET */
+/**
+ * The kick-off's path and parameters, for a GET.
+ *
+ * @throws `TypeError` when the group id is not a FHIR id
+ */
 export function exportPath(options: FhirBulkExportOptions): string {
   const level = options.level ?? 'system';
   let path: string;
