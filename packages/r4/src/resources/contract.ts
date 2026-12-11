@@ -23,6 +23,11 @@ import { DomainResource } from './domain-resource.js';
 /** Contract precursor content */
 @FhirBackboneType({ path: 'Contract.contentDefinition' })
 export class ContractContentDefinition extends BackboneElement {
+  /**
+   * Creates a ContractContentDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ContractContentDefinition>) {
     super(init);
   }
@@ -81,6 +86,11 @@ export class ContractContentDefinition extends BackboneElement {
 /** Protection for the Term */
 @FhirBackboneType({ path: 'Contract.term.securityLabel' })
 export class ContractTermSecurityLabel extends BackboneElement {
+  /**
+   * Creates a ContractTermSecurityLabel.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ContractTermSecurityLabel>) {
     super(init);
   }
@@ -127,6 +137,11 @@ export class ContractTermSecurityLabel extends BackboneElement {
 /** Offer Recipient */
 @FhirBackboneType({ path: 'Contract.term.offer.party' })
 export class ContractTermOfferParty extends BackboneElement {
+  /**
+   * Creates a ContractTermOfferParty.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ContractTermOfferParty>) {
     super(init);
   }
@@ -163,6 +178,11 @@ export class ContractTermOfferParty extends BackboneElement {
 /** Response to offer text */
 @FhirBackboneType({ path: 'Contract.term.offer.answer' })
 export class ContractTermOfferAnswer extends BackboneElement {
+  /**
+   * Creates a ContractTermOfferAnswer.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ContractTermOfferAnswer>) {
     super(init);
   }
@@ -232,6 +252,11 @@ export class ContractTermOfferAnswer extends BackboneElement {
 /** Context of the Contract term */
 @FhirBackboneType({ path: 'Contract.term.offer' })
 export class ContractTermOffer extends BackboneElement {
+  /**
+   * Creates a ContractTermOffer.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ContractTermOffer>) {
     super(init);
   }
@@ -302,6 +327,11 @@ export class ContractTermOffer extends BackboneElement {
 /** Circumstance of the asset */
 @FhirBackboneType({ path: 'Contract.term.asset.context' })
 export class ContractTermAssetContext extends BackboneElement {
+  /**
+   * Creates a ContractTermAssetContext.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ContractTermAssetContext>) {
     super(init);
   }
@@ -330,6 +360,11 @@ export class ContractTermAssetContext extends BackboneElement {
 /** Contract Valued Item List */
 @FhirBackboneType({ path: 'Contract.term.asset.valuedItem' })
 export class ContractTermAssetValuedItem extends BackboneElement {
+  /**
+   * Creates a ContractTermAssetValuedItem.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ContractTermAssetValuedItem>) {
     super(init);
   }
@@ -427,6 +462,11 @@ export class ContractTermAssetValuedItem extends BackboneElement {
 /** Contract Term Asset List */
 @FhirBackboneType({ path: 'Contract.term.asset' })
 export class ContractTermAsset extends BackboneElement {
+  /**
+   * Creates a ContractTermAsset.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ContractTermAsset>) {
     super(init);
   }
@@ -532,6 +572,11 @@ export class ContractTermAsset extends BackboneElement {
 /** Entity of the action */
 @FhirBackboneType({ path: 'Contract.term.action.subject' })
 export class ContractTermActionSubject extends BackboneElement {
+  /**
+   * Creates a ContractTermActionSubject.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ContractTermActionSubject>) {
     super(init);
   }
@@ -567,6 +612,11 @@ export class ContractTermActionSubject extends BackboneElement {
 /** Entity being ascribed responsibility */
 @FhirBackboneType({ path: 'Contract.term.action' })
 export class ContractTermAction extends BackboneElement {
+  /**
+   * Creates a ContractTermAction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ContractTermAction>) {
     super(init);
   }
@@ -753,6 +803,11 @@ export class ContractTermAction extends BackboneElement {
 /** Contract Term List */
 @FhirBackboneType({ path: 'Contract.term' })
 export class ContractTerm extends BackboneElement {
+  /**
+   * Creates a ContractTerm.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ContractTerm>) {
     super(init);
   }
@@ -827,6 +882,11 @@ export class ContractTerm extends BackboneElement {
 /** Contract Signatory */
 @FhirBackboneType({ path: 'Contract.signer' })
 export class ContractSigner extends BackboneElement {
+  /**
+   * Creates a ContractSigner.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ContractSigner>) {
     super(init);
   }
@@ -864,6 +924,11 @@ export class ContractSigner extends BackboneElement {
 /** Contract Friendly Language */
 @FhirBackboneType({ path: 'Contract.friendly' })
 export class ContractFriendly extends BackboneElement {
+  /**
+   * Creates a ContractFriendly.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ContractFriendly>) {
     super(init);
   }
@@ -885,6 +950,11 @@ export class ContractFriendly extends BackboneElement {
 /** Contract Legal Language */
 @FhirBackboneType({ path: 'Contract.legal' })
 export class ContractLegal extends BackboneElement {
+  /**
+   * Creates a ContractLegal.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ContractLegal>) {
     super(init);
   }
@@ -906,6 +976,11 @@ export class ContractLegal extends BackboneElement {
 /** Computable Contract Language */
 @FhirBackboneType({ path: 'Contract.rule' })
 export class ContractRule extends BackboneElement {
+  /**
+   * Creates a ContractRule.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ContractRule>) {
     super(init);
   }
@@ -927,8 +1002,14 @@ export class ContractRule extends BackboneElement {
 /** Legally enforceable, formally recorded unilateral or bilateral directive i.e., a policy or agreement. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Contract' })
 export class Contract extends DomainResource {
+  /** Always 'Contract', set by the constructor */
   declare readonly resourceType: 'Contract';
 
+  /**
+   * Creates a Contract.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Contract>) {
     super(init);
   }

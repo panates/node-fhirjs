@@ -33,6 +33,11 @@ import type { Timing } from './timing.js';
     "(type = 'named-event' implies name.exists()) and (type = 'periodic' implies timing.exists()) and (type.startsWith('data-') implies data.exists())",
 })
 export class TriggerDefinition extends Element {
+  /**
+   * Creates a TriggerDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TriggerDefinition>) {
     super(init);
   }

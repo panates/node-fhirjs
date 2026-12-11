@@ -11,6 +11,11 @@ import type { Element } from './element.js';
   url: 'http://hl7.org/fhir/StructureDefinition/ProductShelfLife',
 })
 export class ProductShelfLife extends BackboneType {
+  /**
+   * Creates a ProductShelfLife.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ProductShelfLife>) {
     super(init);
   }

@@ -15,6 +15,11 @@ import { DomainResource } from './domain-resource.js';
 /** Who performed event */
 @FhirBackboneType({ path: 'Immunization.performer' })
 export class ImmunizationPerformer extends BackboneElement {
+  /**
+   * Creates an ImmunizationPerformer.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImmunizationPerformer>) {
     super(init);
   }
@@ -49,6 +54,11 @@ export class ImmunizationPerformer extends BackboneElement {
 /** Patient eligibility for a specific vaccination program */
 @FhirBackboneType({ path: 'Immunization.programEligibility' })
 export class ImmunizationProgramEligibility extends BackboneElement {
+  /**
+   * Creates an ImmunizationProgramEligibility.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImmunizationProgramEligibility>) {
     super(init);
   }
@@ -80,6 +90,11 @@ export class ImmunizationProgramEligibility extends BackboneElement {
 /** Details of a reaction that follows immunization */
 @FhirBackboneType({ path: 'Immunization.reaction' })
 export class ImmunizationReaction extends BackboneElement {
+  /**
+   * Creates an ImmunizationReaction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImmunizationReaction>) {
     super(init);
   }
@@ -102,6 +117,11 @@ export class ImmunizationReaction extends BackboneElement {
 /** Protocol followed by the provider */
 @FhirBackboneType({ path: 'Immunization.protocolApplied' })
 export class ImmunizationProtocolApplied extends BackboneElement {
+  /**
+   * Creates an ImmunizationProtocolApplied.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImmunizationProtocolApplied>) {
     super(init);
   }
@@ -140,8 +160,14 @@ export class ImmunizationProtocolApplied extends BackboneElement {
 /** Describes the event of a patient being administered a vaccine or a record of an immunization as reported by a patient, a clinician or another party. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Immunization' })
 export class Immunization extends DomainResource {
+  /** Always 'Immunization', set by the constructor */
   declare readonly resourceType: 'Immunization';
 
+  /**
+   * Creates an Immunization.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Immunization>) {
     super(init);
   }

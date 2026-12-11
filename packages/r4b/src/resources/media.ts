@@ -14,8 +14,14 @@ import { DomainResource } from './domain-resource.js';
 /** A photo, video, or audio recording acquired or used in healthcare. The actual content may be inline or provided by direct reference. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Media' })
 export class Media extends DomainResource {
+  /** Always 'Media', set by the constructor */
   declare readonly resourceType: 'Media';
 
+  /**
+   * Creates a Media.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Media>) {
     super(init);
   }
@@ -185,7 +191,7 @@ export class Media extends DomainResource {
   declare width?: number;
   declare _width?: Element;
 
-  /** Number of frames if > 1 (photo) */
+  /** Number of frames if \> 1 (photo) */
   @FhirElement({ type: 'positiveInt', summary: true })
   declare frames?: number;
   declare _frames?: Element;

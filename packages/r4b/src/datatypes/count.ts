@@ -14,6 +14,11 @@ import { Quantity } from './quantity.js';
     "(code.exists() or value.empty()) and (system.empty() or system = %ucum) and (code.empty() or code = '1') and (value.empty() or value.hasValue().not() or value.toString().contains('.').not())",
 })
 export class Count extends Quantity {
+  /**
+   * Creates a Count.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Count>) {
     super(init);
   }

@@ -36,6 +36,11 @@ import { DomainResource } from './domain-resource.js';
 /** Whether or not the action is applicable */
 @FhirBackboneType({ path: 'RequestGroup.action.condition' })
 export class RequestGroupActionCondition extends BackboneElement {
+  /**
+   * Creates a RequestGroupActionCondition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RequestGroupActionCondition>) {
     super(init);
   }
@@ -60,6 +65,11 @@ export class RequestGroupActionCondition extends BackboneElement {
 /** Relationship to another action */
 @FhirBackboneType({ path: 'RequestGroup.action.relatedAction' })
 export class RequestGroupActionRelatedAction extends BackboneElement {
+  /**
+   * Creates a RequestGroupActionRelatedAction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RequestGroupActionRelatedAction>) {
     super(init);
   }
@@ -99,6 +109,11 @@ export class RequestGroupActionRelatedAction extends BackboneElement {
   expression: 'resource.exists() != action.exists()',
 })
 export class RequestGroupAction extends BackboneElement {
+  /**
+   * Creates a RequestGroupAction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RequestGroupAction>) {
     super(init);
   }
@@ -267,8 +282,14 @@ export class RequestGroupAction extends BackboneElement {
 /** A group of related requests that can be used to capture intended activities that have inter-dependencies such as "give this medication after that one". */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/RequestGroup' })
 export class RequestGroup extends DomainResource {
+  /** Always 'RequestGroup', set by the constructor */
   declare readonly resourceType: 'RequestGroup';
 
+  /**
+   * Creates a RequestGroup.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RequestGroup>) {
     super(init);
   }

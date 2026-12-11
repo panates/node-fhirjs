@@ -54,6 +54,11 @@ import { Resource } from './resource.js';
     '(part.exists() and value.empty() and resource.empty()) or (part.empty() and (value.exists() xor resource.exists()))',
 })
 export class ParametersParameter extends BackboneElement {
+  /**
+   * Creates a ParametersParameter.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ParametersParameter>) {
     super(init);
   }
@@ -319,8 +324,14 @@ export class ParametersParameter extends BackboneElement {
 /** This resource is used to pass information into and back from an operation (whether invoked directly from REST or within a messaging environment). It is not persisted or allowed to be referenced by other resources except as described in the definition of the Parameters resource. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Parameters' })
 export class Parameters extends Resource {
+  /** Always 'Parameters', set by the constructor */
   declare readonly resourceType: 'Parameters';
 
+  /**
+   * Creates a Parameters.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Parameters>) {
     super(init);
   }

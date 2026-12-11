@@ -10,8 +10,14 @@ import { DomainResource } from './domain-resource.js';
 /** Basic is used for handling concepts not yet defined in FHIR, narrative-only resources that don't map to an existing resource, and custom resources not appropriate for inclusion in the FHIR specification. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Basic' })
 export class Basic extends DomainResource {
+  /** Always 'Basic', set by the constructor */
   declare readonly resourceType: 'Basic';
 
+  /**
+   * Creates a Basic.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Basic>) {
     super(init);
   }

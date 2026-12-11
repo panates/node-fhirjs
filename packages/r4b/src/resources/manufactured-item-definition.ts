@@ -14,6 +14,11 @@ import { DomainResource } from './domain-resource.js';
 /** General characteristics of this item */
 @FhirBackboneType({ path: 'ManufacturedItemDefinition.property' })
 export class ManufacturedItemDefinitionProperty extends BackboneElement {
+  /**
+   * Creates a ManufacturedItemDefinitionProperty.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ManufacturedItemDefinitionProperty>) {
     super(init);
   }
@@ -58,8 +63,14 @@ export class ManufacturedItemDefinitionProperty extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/ManufacturedItemDefinition',
 })
 export class ManufacturedItemDefinition extends DomainResource {
+  /** Always 'ManufacturedItemDefinition', set by the constructor */
   declare readonly resourceType: 'ManufacturedItemDefinition';
 
+  /**
+   * Creates a ManufacturedItemDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ManufacturedItemDefinition>) {
     super(init);
   }

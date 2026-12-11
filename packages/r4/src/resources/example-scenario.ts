@@ -22,6 +22,11 @@ import { DomainResource } from './domain-resource.js';
 /** Actor participating in the resource */
 @FhirBackboneType({ path: 'ExampleScenario.actor' })
 export class ExampleScenarioActor extends BackboneElement {
+  /**
+   * Creates an ExampleScenarioActor.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExampleScenarioActor>) {
     super(init);
   }
@@ -57,6 +62,11 @@ export class ExampleScenarioActor extends BackboneElement {
 /** A specific version of the resource */
 @FhirBackboneType({ path: 'ExampleScenario.instance.version' })
 export class ExampleScenarioInstanceVersion extends BackboneElement {
+  /**
+   * Creates an ExampleScenarioInstanceVersion.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExampleScenarioInstanceVersion>) {
     super(init);
   }
@@ -75,6 +85,11 @@ export class ExampleScenarioInstanceVersion extends BackboneElement {
 /** Resources contained in the instance */
 @FhirBackboneType({ path: 'ExampleScenario.instance.containedInstance' })
 export class ExampleScenarioInstanceContainedInstance extends BackboneElement {
+  /**
+   * Creates an ExampleScenarioInstanceContainedInstance.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExampleScenarioInstanceContainedInstance>) {
     super(init);
   }
@@ -93,6 +108,11 @@ export class ExampleScenarioInstanceContainedInstance extends BackboneElement {
 /** Each resource and each version that is present in the workflow */
 @FhirBackboneType({ path: 'ExampleScenario.instance' })
 export class ExampleScenarioInstance extends BackboneElement {
+  /**
+   * Creates an ExampleScenarioInstance.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExampleScenarioInstance>) {
     super(init);
   }
@@ -136,6 +156,11 @@ export class ExampleScenarioInstance extends BackboneElement {
 /** Each interaction or action */
 @FhirBackboneType({ path: 'ExampleScenario.process.step.operation' })
 export class ExampleScenarioProcessStepOperation extends BackboneElement {
+  /**
+   * Creates an ExampleScenarioProcessStepOperation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExampleScenarioProcessStepOperation>) {
     super(init);
   }
@@ -192,6 +217,11 @@ export class ExampleScenarioProcessStepOperation extends BackboneElement {
 /** Alternate non-typical step action */
 @FhirBackboneType({ path: 'ExampleScenario.process.step.alternative' })
 export class ExampleScenarioProcessStepAlternative extends BackboneElement {
+  /**
+   * Creates an ExampleScenarioProcessStepAlternative.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExampleScenarioProcessStepAlternative>) {
     super(init);
   }
@@ -214,6 +244,11 @@ export class ExampleScenarioProcessStepAlternative extends BackboneElement {
 /** Each step of the process */
 @FhirBackboneType({ path: 'ExampleScenario.process.step' })
 export class ExampleScenarioProcessStep extends BackboneElement {
+  /**
+   * Creates an ExampleScenarioProcessStep.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExampleScenarioProcessStep>) {
     super(init);
   }
@@ -239,6 +274,11 @@ export class ExampleScenarioProcessStep extends BackboneElement {
 /** Each major process - a group of operations */
 @FhirBackboneType({ path: 'ExampleScenario.process' })
 export class ExampleScenarioProcess extends BackboneElement {
+  /**
+   * Creates an ExampleScenarioProcess.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExampleScenarioProcess>) {
     super(init);
   }
@@ -280,8 +320,14 @@ export class ExampleScenarioProcess extends BackboneElement {
   expression: "name.matches('[A-Z]([A-Za-z0-9_]){0,254}')",
 })
 export class ExampleScenario extends DomainResource {
+  /** Always 'ExampleScenario', set by the constructor */
   declare readonly resourceType: 'ExampleScenario';
 
+  /**
+   * Creates an ExampleScenario.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExampleScenario>) {
     super(init);
   }

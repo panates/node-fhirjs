@@ -26,6 +26,11 @@ import { DomainResource } from './domain-resource.js';
 /** Scheduling information for oral diets */
 @FhirBackboneType({ path: 'NutritionOrder.oralDiet.schedule' })
 export class NutritionOrderOralDietSchedule extends BackboneElement {
+  /**
+   * Creates a NutritionOrderOralDietSchedule.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<NutritionOrderOralDietSchedule>) {
     super(init);
   }
@@ -53,6 +58,11 @@ export class NutritionOrderOralDietSchedule extends BackboneElement {
 /** Required nutrient modifications */
 @FhirBackboneType({ path: 'NutritionOrder.oralDiet.nutrient' })
 export class NutritionOrderOralDietNutrient extends BackboneElement {
+  /**
+   * Creates a NutritionOrderOralDietNutrient.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<NutritionOrderOralDietNutrient>) {
     super(init);
   }
@@ -75,6 +85,11 @@ export class NutritionOrderOralDietNutrient extends BackboneElement {
 /** Required texture modifications */
 @FhirBackboneType({ path: 'NutritionOrder.oralDiet.texture' })
 export class NutritionOrderOralDietTexture extends BackboneElement {
+  /**
+   * Creates a NutritionOrderOralDietTexture.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<NutritionOrderOralDietTexture>) {
     super(init);
   }
@@ -103,6 +118,11 @@ export class NutritionOrderOralDietTexture extends BackboneElement {
 /** Oral diet components */
 @FhirBackboneType({ path: 'NutritionOrder.oralDiet' })
 export class NutritionOrderOralDiet extends BackboneElement {
+  /**
+   * Creates a NutritionOrderOralDiet.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<NutritionOrderOralDiet>) {
     super(init);
   }
@@ -151,6 +171,11 @@ export class NutritionOrderOralDiet extends BackboneElement {
 /** Scheduling information for supplements */
 @FhirBackboneType({ path: 'NutritionOrder.supplement.schedule' })
 export class NutritionOrderSupplementSchedule extends BackboneElement {
+  /**
+   * Creates a NutritionOrderSupplementSchedule.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<NutritionOrderSupplementSchedule>) {
     super(init);
   }
@@ -178,6 +203,11 @@ export class NutritionOrderSupplementSchedule extends BackboneElement {
 /** Supplement components */
 @FhirBackboneType({ path: 'NutritionOrder.supplement' })
 export class NutritionOrderSupplement extends BackboneElement {
+  /**
+   * Creates a NutritionOrderSupplement.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<NutritionOrderSupplement>) {
     super(init);
   }
@@ -216,6 +246,11 @@ export class NutritionOrderSupplement extends BackboneElement {
 /** Components to add to the feeding */
 @FhirBackboneType({ path: 'NutritionOrder.enteralFormula.additive' })
 export class NutritionOrderEnteralFormulaAdditive extends BackboneElement {
+  /**
+   * Creates a NutritionOrderEnteralFormulaAdditive.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<NutritionOrderEnteralFormulaAdditive>) {
     super(init);
   }
@@ -246,6 +281,11 @@ export class NutritionOrderEnteralFormulaAdditive extends BackboneElement {
   path: 'NutritionOrder.enteralFormula.administration.schedule',
 })
 export class NutritionOrderEnteralFormulaAdministrationSchedule extends BackboneElement {
+  /**
+   * Creates a NutritionOrderEnteralFormulaAdministrationSchedule.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<NutritionOrderEnteralFormulaAdministrationSchedule>,
   ) {
@@ -275,6 +315,11 @@ export class NutritionOrderEnteralFormulaAdministrationSchedule extends Backbone
 /** Formula feeding instruction as structured data */
 @FhirBackboneType({ path: 'NutritionOrder.enteralFormula.administration' })
 export class NutritionOrderEnteralFormulaAdministration extends BackboneElement {
+  /**
+   * Creates a NutritionOrderEnteralFormulaAdministration.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<NutritionOrderEnteralFormulaAdministration>) {
     super(init);
   }
@@ -299,6 +344,11 @@ export class NutritionOrderEnteralFormulaAdministration extends BackboneElement 
 /** Enteral formula components */
 @FhirBackboneType({ path: 'NutritionOrder.enteralFormula' })
 export class NutritionOrderEnteralFormula extends BackboneElement {
+  /**
+   * Creates a NutritionOrderEnteralFormula.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<NutritionOrderEnteralFormula>) {
     super(init);
   }
@@ -371,8 +421,14 @@ export class NutritionOrderEnteralFormula extends BackboneElement {
     'oralDiet.exists() or supplement.exists() or enteralFormula.exists()',
 })
 export class NutritionOrder extends DomainResource {
+  /** Always 'NutritionOrder', set by the constructor */
   declare readonly resourceType: 'NutritionOrder';
 
+  /**
+   * Creates a NutritionOrder.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<NutritionOrder>) {
     super(init);
   }

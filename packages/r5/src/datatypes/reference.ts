@@ -23,6 +23,11 @@ import type { Identifier } from './identifier.js';
     'reference.exists() or identifier.exists() or display.exists() or extension.exists()',
 })
 export class Reference extends DataType {
+  /**
+   * Creates a Reference.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Reference>) {
     super(init);
   }

@@ -21,6 +21,11 @@ import { DomainResource } from './domain-resource.js';
 /** Who or what participated in the activities related to the condition and how they were involved */
 @FhirBackboneType({ path: 'Condition.participant' })
 export class ConditionParticipant extends BackboneElement {
+  /**
+   * Creates a ConditionParticipant.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConditionParticipant>) {
     super(init);
   }
@@ -63,6 +68,11 @@ export class ConditionParticipant extends BackboneElement {
   expression: 'summary.exists() or assessment.exists()',
 })
 export class ConditionStage extends BackboneElement {
+  /**
+   * Creates a ConditionStage.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConditionStage>) {
     super(init);
   }
@@ -115,8 +125,14 @@ export class ConditionStage extends BackboneElement {
     "abatement.exists() implies (clinicalStatus.coding.where(system='http://terminology.hl7.org/CodeSystem/condition-clinical' and (code='inactive' or code='resolved' or code='remission')).exists())",
 })
 export class Condition extends DomainResource {
+  /** Always 'Condition', set by the constructor */
   declare readonly resourceType: 'Condition';
 
+  /**
+   * Creates a Condition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Condition>) {
     super(init);
   }

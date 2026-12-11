@@ -19,6 +19,11 @@ import { DomainResource } from './domain-resource.js';
 /** The item or items in this listing */
 @FhirBackboneType({ path: 'InventoryReport.inventoryListing.item' })
 export class InventoryReportInventoryListingItem extends BackboneElement {
+  /**
+   * Creates an InventoryReportInventoryListingItem.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<InventoryReportInventoryListingItem>) {
     super(init);
   }
@@ -52,6 +57,11 @@ export class InventoryReportInventoryListingItem extends BackboneElement {
 /** An inventory listing section (grouped by any of the attributes) */
 @FhirBackboneType({ path: 'InventoryReport.inventoryListing' })
 export class InventoryReportInventoryListing extends BackboneElement {
+  /**
+   * Creates an InventoryReportInventoryListing.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<InventoryReportInventoryListing>) {
     super(init);
   }
@@ -83,8 +93,14 @@ export class InventoryReportInventoryListing extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/InventoryReport',
 })
 export class InventoryReport extends DomainResource {
+  /** Always 'InventoryReport', set by the constructor */
   declare readonly resourceType: 'InventoryReport';
 
+  /**
+   * Creates an InventoryReport.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<InventoryReport>) {
     super(init);
   }

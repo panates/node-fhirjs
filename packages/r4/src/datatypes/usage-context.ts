@@ -13,6 +13,11 @@ import type { Reference } from './reference.js';
   url: 'http://hl7.org/fhir/StructureDefinition/UsageContext',
 })
 export class UsageContext extends Element {
+  /**
+   * Creates an UsageContext.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<UsageContext>) {
     super(init);
   }

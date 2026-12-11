@@ -13,6 +13,11 @@ import { DomainResource } from './domain-resource.js';
 /** The case or regulatory procedure for granting or amending a regulated authorization. Note: This area is subject to ongoing review and the workgroup is seeking implementer feedback on its use (see link at bottom of page) */
 @FhirBackboneType({ path: 'RegulatedAuthorization.case' })
 export class RegulatedAuthorizationCase extends BackboneElement {
+  /**
+   * Creates a RegulatedAuthorizationCase.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RegulatedAuthorizationCase>) {
     super(init);
   }
@@ -63,8 +68,14 @@ export class RegulatedAuthorizationCase extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/RegulatedAuthorization',
 })
 export class RegulatedAuthorization extends DomainResource {
+  /** Always 'RegulatedAuthorization', set by the constructor */
   declare readonly resourceType: 'RegulatedAuthorization';
 
+  /**
+   * Creates a RegulatedAuthorization.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RegulatedAuthorization>) {
     super(init);
   }

@@ -17,6 +17,11 @@ import { DomainResource } from './domain-resource.js';
 /** What food or fluid product or item was consumed */
 @FhirBackboneType({ path: 'NutritionIntake.consumedItem' })
 export class NutritionIntakeConsumedItem extends BackboneElement {
+  /**
+   * Creates a NutritionIntakeConsumedItem.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<NutritionIntakeConsumedItem>) {
     super(init);
   }
@@ -77,6 +82,11 @@ export class NutritionIntakeConsumedItem extends BackboneElement {
 /** Total nutrient for the whole meal, product, serving */
 @FhirBackboneType({ path: 'NutritionIntake.ingredientLabel' })
 export class NutritionIntakeIngredientLabel extends BackboneElement {
+  /**
+   * Creates a NutritionIntakeIngredientLabel.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<NutritionIntakeIngredientLabel>) {
     super(init);
   }
@@ -101,6 +111,11 @@ export class NutritionIntakeIngredientLabel extends BackboneElement {
 /** Who was performed in the intake */
 @FhirBackboneType({ path: 'NutritionIntake.performer' })
 export class NutritionIntakePerformer extends BackboneElement {
+  /**
+   * Creates a NutritionIntakePerformer.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<NutritionIntakePerformer>) {
     super(init);
   }
@@ -137,8 +152,14 @@ export class NutritionIntakePerformer extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/NutritionIntake',
 })
 export class NutritionIntake extends DomainResource {
+  /** Always 'NutritionIntake', set by the constructor */
   declare readonly resourceType: 'NutritionIntake';
 
+  /**
+   * Creates a NutritionIntake.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<NutritionIntake>) {
     super(init);
   }

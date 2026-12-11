@@ -7,6 +7,11 @@ import { Element } from './element.js';
 /** Base StructureDefinition for Narrative Type: A human-readable summary of the resource conveying the essential clinical and business information for the resource. */
 @FhirComplexType({ url: 'http://hl7.org/fhir/StructureDefinition/Narrative' })
 export class Narrative extends Element {
+  /**
+   * Creates a Narrative.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Narrative>) {
     super(init);
   }

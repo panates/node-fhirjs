@@ -17,6 +17,11 @@ import { DomainResource } from './domain-resource.js';
 /** How this product was collected */
 @FhirBackboneType({ path: 'BiologicallyDerivedProduct.collection' })
 export class BiologicallyDerivedProductCollection extends BackboneElement {
+  /**
+   * Creates a BiologicallyDerivedProductCollection.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<BiologicallyDerivedProductCollection>) {
     super(init);
   }
@@ -45,6 +50,11 @@ export class BiologicallyDerivedProductCollection extends BackboneElement {
 /** Any processing of the product during collection */
 @FhirBackboneType({ path: 'BiologicallyDerivedProduct.processing' })
 export class BiologicallyDerivedProductProcessing extends BackboneElement {
+  /**
+   * Creates a BiologicallyDerivedProductProcessing.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<BiologicallyDerivedProductProcessing>) {
     super(init);
   }
@@ -81,6 +91,11 @@ export class BiologicallyDerivedProductProcessing extends BackboneElement {
 /** Any manipulation of product post-collection */
 @FhirBackboneType({ path: 'BiologicallyDerivedProduct.manipulation' })
 export class BiologicallyDerivedProductManipulation extends BackboneElement {
+  /**
+   * Creates a BiologicallyDerivedProductManipulation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<BiologicallyDerivedProductManipulation>) {
     super(init);
   }
@@ -103,6 +118,11 @@ export class BiologicallyDerivedProductManipulation extends BackboneElement {
 /** Product storage */
 @FhirBackboneType({ path: 'BiologicallyDerivedProduct.storage' })
 export class BiologicallyDerivedProductStorage extends BackboneElement {
+  /**
+   * Creates a BiologicallyDerivedProductStorage.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<BiologicallyDerivedProductStorage>) {
     super(init);
   }
@@ -138,8 +158,14 @@ export class BiologicallyDerivedProductStorage extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/BiologicallyDerivedProduct',
 })
 export class BiologicallyDerivedProduct extends DomainResource {
+  /** Always 'BiologicallyDerivedProduct', set by the constructor */
   declare readonly resourceType: 'BiologicallyDerivedProduct';
 
+  /**
+   * Creates a BiologicallyDerivedProduct.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<BiologicallyDerivedProduct>) {
     super(init);
   }

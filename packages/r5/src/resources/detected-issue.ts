@@ -17,6 +17,11 @@ import { DomainResource } from './domain-resource.js';
 /** Supporting evidence */
 @FhirBackboneType({ path: 'DetectedIssue.evidence' })
 export class DetectedIssueEvidence extends BackboneElement {
+  /**
+   * Creates a DetectedIssueEvidence.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DetectedIssueEvidence>) {
     super(init);
   }
@@ -40,6 +45,11 @@ export class DetectedIssueEvidence extends BackboneElement {
 /** Step taken to address */
 @FhirBackboneType({ path: 'DetectedIssue.mitigation' })
 export class DetectedIssueMitigation extends BackboneElement {
+  /**
+   * Creates a DetectedIssueMitigation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DetectedIssueMitigation>) {
     super(init);
   }
@@ -75,8 +85,14 @@ export class DetectedIssueMitigation extends BackboneElement {
 /** Indicates an actual or potential clinical issue with or between one or more active or proposed clinical actions for a patient; e.g. Drug-drug interaction, Ineffective treatment frequency, Procedure-condition conflict, gaps in care, etc. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/DetectedIssue' })
 export class DetectedIssue extends DomainResource {
+  /** Always 'DetectedIssue', set by the constructor */
   declare readonly resourceType: 'DetectedIssue';
 
+  /**
+   * Creates a DetectedIssue.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DetectedIssue>) {
     super(init);
   }

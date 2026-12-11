@@ -12,8 +12,14 @@ import { DomainResource } from './domain-resource.js';
 /** A container for slots of time that may be available for booking appointments. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Schedule' })
 export class Schedule extends DomainResource {
+  /** Always 'Schedule', set by the constructor */
   declare readonly resourceType: 'Schedule';
 
+  /**
+   * Creates a Schedule.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Schedule>) {
     super(init);
   }

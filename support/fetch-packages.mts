@@ -56,7 +56,7 @@ async function fetchPackage(name: string, version: string) {
 /**
  * HL7's FHIRPath test suites (FHIR/fhir-test-cases, at a fixed commit) and
  * the inputs their tests read, as the suites name them, into
- * support/fhir-packages/fhirpath-tests@<commit>/<r4|r4b|r5>/. XML inputs are read
+ * `support/fhir-packages/fhirpath-tests@<commit>/<r4|r4b|r5>/`. XML inputs are read
  * with the model by the tests.
  */
 export const FHIRPATH_TESTS = {

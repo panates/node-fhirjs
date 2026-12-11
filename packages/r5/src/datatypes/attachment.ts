@@ -13,6 +13,11 @@ import type { Element } from './element.js';
   expression: 'data.empty() or contentType.exists()',
 })
 export class Attachment extends DataType {
+  /**
+   * Creates an Attachment.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Attachment>) {
     super(init);
   }
@@ -81,7 +86,7 @@ export class Attachment extends DataType {
   declare width?: number;
   declare _width?: Element;
 
-  /** Number of frames if > 1 (photo) */
+  /** Number of frames if \> 1 (photo) */
   @FhirElement({ type: 'positiveInt' })
   declare frames?: number;
   declare _frames?: Element;

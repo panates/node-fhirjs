@@ -13,6 +13,11 @@ import { DomainResource } from './domain-resource.js';
 /** Subject status */
 @FhirBackboneType({ path: 'ResearchSubject.progress' })
 export class ResearchSubjectProgress extends BackboneElement {
+  /**
+   * Creates a ResearchSubjectProgress.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ResearchSubjectProgress>) {
     super(init);
   }
@@ -73,8 +78,14 @@ export class ResearchSubjectProgress extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/ResearchSubject',
 })
 export class ResearchSubject extends DomainResource {
+  /** Always 'ResearchSubject', set by the constructor */
   declare readonly resourceType: 'ResearchSubject';
 
+  /**
+   * Creates a ResearchSubject.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ResearchSubject>) {
     super(init);
   }

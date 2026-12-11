@@ -15,6 +15,11 @@ import { DomainResource } from './domain-resource.js';
 /** Additive associated with container */
 @FhirBackboneType({ path: 'SpecimenDefinition.typeTested.container.additive' })
 export class SpecimenDefinitionTypeTestedContainerAdditive extends BackboneElement {
+  /**
+   * Creates a SpecimenDefinitionTypeTestedContainerAdditive.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SpecimenDefinitionTypeTestedContainerAdditive>) {
     super(init);
   }
@@ -48,6 +53,11 @@ export class SpecimenDefinitionTypeTestedContainerAdditive extends BackboneEleme
 /** The specimen's container */
 @FhirBackboneType({ path: 'SpecimenDefinition.typeTested.container' })
 export class SpecimenDefinitionTypeTestedContainer extends BackboneElement {
+  /**
+   * Creates a SpecimenDefinitionTypeTestedContainer.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SpecimenDefinitionTypeTestedContainer>) {
     super(init);
   }
@@ -116,6 +126,11 @@ export class SpecimenDefinitionTypeTestedContainer extends BackboneElement {
 /** Specimen handling before testing */
 @FhirBackboneType({ path: 'SpecimenDefinition.typeTested.handling' })
 export class SpecimenDefinitionTypeTestedHandling extends BackboneElement {
+  /**
+   * Creates a SpecimenDefinitionTypeTestedHandling.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SpecimenDefinitionTypeTestedHandling>) {
     super(init);
   }
@@ -147,6 +162,11 @@ export class SpecimenDefinitionTypeTestedHandling extends BackboneElement {
 /** Specimen in container intended for testing by lab */
 @FhirBackboneType({ path: 'SpecimenDefinition.typeTested' })
 export class SpecimenDefinitionTypeTested extends BackboneElement {
+  /**
+   * Creates a SpecimenDefinitionTypeTested.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SpecimenDefinitionTypeTested>) {
     super(init);
   }
@@ -213,8 +233,14 @@ export class SpecimenDefinitionTypeTested extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/SpecimenDefinition',
 })
 export class SpecimenDefinition extends DomainResource {
+  /** Always 'SpecimenDefinition', set by the constructor */
   declare readonly resourceType: 'SpecimenDefinition';
 
+  /**
+   * Creates a SpecimenDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SpecimenDefinition>) {
     super(init);
   }

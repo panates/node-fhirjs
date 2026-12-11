@@ -22,6 +22,11 @@ import { DomainResource } from './domain-resource.js';
 /** Population criteria */
 @FhirBackboneType({ path: 'Measure.group.population' })
 export class MeasureGroupPopulation extends BackboneElement {
+  /**
+   * Creates a MeasureGroupPopulation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MeasureGroupPopulation>) {
     super(init);
   }
@@ -49,6 +54,11 @@ export class MeasureGroupPopulation extends BackboneElement {
 /** Stratifier criteria component for the measure */
 @FhirBackboneType({ path: 'Measure.group.stratifier.component' })
 export class MeasureGroupStratifierComponent extends BackboneElement {
+  /**
+   * Creates a MeasureGroupStratifierComponent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MeasureGroupStratifierComponent>) {
     super(init);
   }
@@ -70,6 +80,11 @@ export class MeasureGroupStratifierComponent extends BackboneElement {
 /** Stratifier criteria for the measure */
 @FhirBackboneType({ path: 'Measure.group.stratifier' })
 export class MeasureGroupStratifier extends BackboneElement {
+  /**
+   * Creates a MeasureGroupStratifier.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MeasureGroupStratifier>) {
     super(init);
   }
@@ -95,6 +110,11 @@ export class MeasureGroupStratifier extends BackboneElement {
 /** Population criteria group */
 @FhirBackboneType({ path: 'Measure.group' })
 export class MeasureGroup extends BackboneElement {
+  /**
+   * Creates a MeasureGroup.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MeasureGroup>) {
     super(init);
   }
@@ -120,6 +140,11 @@ export class MeasureGroup extends BackboneElement {
 /** What other data should be reported with the measure */
 @FhirBackboneType({ path: 'Measure.supplementalData' })
 export class MeasureSupplementalData extends BackboneElement {
+  /**
+   * Creates a MeasureSupplementalData.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MeasureSupplementalData>) {
     super(init);
   }
@@ -167,8 +192,14 @@ export class MeasureSupplementalData extends BackboneElement {
     'group.stratifier.all((code | description | criteria).exists() xor component.exists())',
 })
 export class Measure extends DomainResource {
+  /** Always 'Measure', set by the constructor */
   declare readonly resourceType: 'Measure';
 
+  /**
+   * Creates a Measure.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Measure>) {
     super(init);
   }

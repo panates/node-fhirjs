@@ -25,6 +25,11 @@ import { DomainResource } from './domain-resource.js';
 /** The populations in the group */
 @FhirBackboneType({ path: 'MeasureReport.group.population' })
 export class MeasureReportGroupPopulation extends BackboneElement {
+  /**
+   * Creates a MeasureReportGroupPopulation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MeasureReportGroupPopulation>) {
     super(init);
   }
@@ -66,6 +71,11 @@ export class MeasureReportGroupPopulation extends BackboneElement {
 /** Stratifier component values */
 @FhirBackboneType({ path: 'MeasureReport.group.stratifier.stratum.component' })
 export class MeasureReportGroupStratifierStratumComponent extends BackboneElement {
+  /**
+   * Creates a MeasureReportGroupStratifierStratumComponent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MeasureReportGroupStratifierStratumComponent>) {
     super(init);
   }
@@ -156,6 +166,11 @@ export class MeasureReportGroupStratifierStratumComponent extends BackboneElemen
 /** Population results in this stratum */
 @FhirBackboneType({ path: 'MeasureReport.group.stratifier.stratum.population' })
 export class MeasureReportGroupStratifierStratumPopulation extends BackboneElement {
+  /**
+   * Creates a MeasureReportGroupStratifierStratumPopulation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MeasureReportGroupStratifierStratumPopulation>) {
     super(init);
   }
@@ -196,6 +211,11 @@ export class MeasureReportGroupStratifierStratumPopulation extends BackboneEleme
 /** Stratum results, one for each unique value, or set of values, in the stratifier, or stratifier components */
 @FhirBackboneType({ path: 'MeasureReport.group.stratifier.stratum' })
 export class MeasureReportGroupStratifierStratum extends BackboneElement {
+  /**
+   * Creates a MeasureReportGroupStratifierStratum.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MeasureReportGroupStratifierStratum>) {
     super(init);
   }
@@ -304,6 +324,11 @@ export class MeasureReportGroupStratifierStratum extends BackboneElement {
 /** Stratification results */
 @FhirBackboneType({ path: 'MeasureReport.group.stratifier' })
 export class MeasureReportGroupStratifier extends BackboneElement {
+  /**
+   * Creates a MeasureReportGroupStratifier.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MeasureReportGroupStratifier>) {
     super(init);
   }
@@ -331,6 +356,11 @@ export class MeasureReportGroupStratifier extends BackboneElement {
 /** Measure results for each group */
 @FhirBackboneType({ path: 'MeasureReport.group' })
 export class MeasureReportGroup extends BackboneElement {
+  /**
+   * Creates a MeasureReportGroup.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MeasureReportGroup>) {
     super(init);
   }
@@ -426,8 +456,14 @@ export class MeasureReportGroup extends BackboneElement {
     'group.stratifier.stratum.all(value.exists() xor component.exists())',
 })
 export class MeasureReport extends DomainResource {
+  /** Always 'MeasureReport', set by the constructor */
   declare readonly resourceType: 'MeasureReport';
 
+  /**
+   * Creates a MeasureReport.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MeasureReport>) {
     super(init);
   }

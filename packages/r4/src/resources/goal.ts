@@ -28,6 +28,11 @@ import { DomainResource } from './domain-resource.js';
   expression: '(detail.exists() and measure.exists()) or detail.exists().not()',
 })
 export class GoalTarget extends BackboneElement {
+  /**
+   * Creates a GoalTarget.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<GoalTarget>) {
     super(init);
   }
@@ -87,8 +92,14 @@ export class GoalTarget extends BackboneElement {
 /** Describes the intended objective(s) for a patient, group or organization care, for example, weight loss, restoring an activity of daily living, obtaining herd immunity via immunization, meeting a process improvement objective, etc. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Goal' })
 export class Goal extends DomainResource {
+  /** Always 'Goal', set by the constructor */
   declare readonly resourceType: 'Goal';
 
+  /**
+   * Creates a Goal.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Goal>) {
     super(init);
   }

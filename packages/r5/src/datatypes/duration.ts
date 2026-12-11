@@ -13,6 +13,11 @@ import { Quantity } from './quantity.js';
   expression: 'code.exists() implies ((system = %ucum) and value.exists())',
 })
 export class Duration extends Quantity {
+  /**
+   * Creates a Duration.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Duration>) {
     super(init);
   }

@@ -39,6 +39,11 @@ import { DomainResource } from './domain-resource.js';
 /** Whether or not the action is applicable */
 @FhirBackboneType({ path: 'RequestOrchestration.action.condition' })
 export class RequestOrchestrationActionCondition extends BackboneElement {
+  /**
+   * Creates a RequestOrchestrationActionCondition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RequestOrchestrationActionCondition>) {
     super(init);
   }
@@ -70,6 +75,11 @@ export class RequestOrchestrationActionCondition extends BackboneElement {
   expression: 'requirement.exists() xor relatedData.exists()',
 })
 export class RequestOrchestrationActionInput extends BackboneElement {
+  /**
+   * Creates a RequestOrchestrationActionInput.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RequestOrchestrationActionInput>) {
     super(init);
   }
@@ -99,6 +109,11 @@ export class RequestOrchestrationActionInput extends BackboneElement {
   expression: 'requirement.exists() xor relatedData.exists()',
 })
 export class RequestOrchestrationActionOutput extends BackboneElement {
+  /**
+   * Creates a RequestOrchestrationActionOutput.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RequestOrchestrationActionOutput>) {
     super(init);
   }
@@ -121,6 +136,11 @@ export class RequestOrchestrationActionOutput extends BackboneElement {
 /** Relationship to another action */
 @FhirBackboneType({ path: 'RequestOrchestration.action.relatedAction' })
 export class RequestOrchestrationActionRelatedAction extends BackboneElement {
+  /**
+   * Creates a RequestOrchestrationActionRelatedAction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RequestOrchestrationActionRelatedAction>) {
     super(init);
   }
@@ -165,6 +185,11 @@ export class RequestOrchestrationActionRelatedAction extends BackboneElement {
 /** Who should perform the action */
 @FhirBackboneType({ path: 'RequestOrchestration.action.participant' })
 export class RequestOrchestrationActionParticipant extends BackboneElement {
+  /**
+   * Creates a RequestOrchestrationActionParticipant.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RequestOrchestrationActionParticipant>) {
     super(init);
   }
@@ -259,6 +284,11 @@ export class RequestOrchestrationActionParticipant extends BackboneElement {
 /** Dynamic aspects of the definition */
 @FhirBackboneType({ path: 'RequestOrchestration.action.dynamicValue' })
 export class RequestOrchestrationActionDynamicValue extends BackboneElement {
+  /**
+   * Creates a RequestOrchestrationActionDynamicValue.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RequestOrchestrationActionDynamicValue>) {
     super(init);
   }
@@ -282,6 +312,11 @@ export class RequestOrchestrationActionDynamicValue extends BackboneElement {
   expression: 'resource.exists() != action.exists()',
 })
 export class RequestOrchestrationAction extends BackboneElement {
+  /**
+   * Creates a RequestOrchestrationAction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RequestOrchestrationAction>) {
     super(init);
   }
@@ -499,8 +534,14 @@ export class RequestOrchestrationAction extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/RequestOrchestration',
 })
 export class RequestOrchestration extends DomainResource {
+  /** Always 'RequestOrchestration', set by the constructor */
   declare readonly resourceType: 'RequestOrchestration';
 
+  /**
+   * Creates a RequestOrchestration.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RequestOrchestration>) {
     super(init);
   }

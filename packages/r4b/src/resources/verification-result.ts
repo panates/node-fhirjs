@@ -13,6 +13,11 @@ import { DomainResource } from './domain-resource.js';
 /** Information about the primary source(s) involved in validation */
 @FhirBackboneType({ path: 'VerificationResult.primarySource' })
 export class VerificationResultPrimarySource extends BackboneElement {
+  /**
+   * Creates a VerificationResultPrimarySource.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<VerificationResultPrimarySource>) {
     super(init);
   }
@@ -94,6 +99,11 @@ export class VerificationResultPrimarySource extends BackboneElement {
 /** Information about the entity attesting to information */
 @FhirBackboneType({ path: 'VerificationResult.attestation' })
 export class VerificationResultAttestation extends BackboneElement {
+  /**
+   * Creates a VerificationResultAttestation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<VerificationResultAttestation>) {
     super(init);
   }
@@ -153,6 +163,11 @@ export class VerificationResultAttestation extends BackboneElement {
 /** Information about the entity validating information */
 @FhirBackboneType({ path: 'VerificationResult.validator' })
 export class VerificationResultValidator extends BackboneElement {
+  /**
+   * Creates a VerificationResultValidator.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<VerificationResultValidator>) {
     super(init);
   }
@@ -176,8 +191,14 @@ export class VerificationResultValidator extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/VerificationResult',
 })
 export class VerificationResult extends DomainResource {
+  /** Always 'VerificationResult', set by the constructor */
   declare readonly resourceType: 'VerificationResult';
 
+  /**
+   * Creates a VerificationResult.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<VerificationResult>) {
     super(init);
   }

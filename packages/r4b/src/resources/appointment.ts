@@ -28,6 +28,11 @@ import { DomainResource } from './domain-resource.js';
   expression: 'type.exists() or actor.exists()',
 })
 export class AppointmentParticipant extends BackboneElement {
+  /**
+   * Creates an AppointmentParticipant.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AppointmentParticipant>) {
     super(init);
   }
@@ -115,8 +120,14 @@ export class AppointmentParticipant extends BackboneElement {
     "Appointment.cancelationReason.exists() implies (Appointment.status='no-show' or Appointment.status='cancelled')",
 })
 export class Appointment extends DomainResource {
+  /** Always 'Appointment', set by the constructor */
   declare readonly resourceType: 'Appointment';
 
+  /**
+   * Creates an Appointment.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Appointment>) {
     super(init);
   }

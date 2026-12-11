@@ -18,6 +18,11 @@ import { DomainResource } from './domain-resource.js';
 /** Who was involved in the adverse event or the potential adverse event and what they did */
 @FhirBackboneType({ path: 'AdverseEvent.participant' })
 export class AdverseEventParticipant extends BackboneElement {
+  /**
+   * Creates an AdverseEventParticipant.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AdverseEventParticipant>) {
     super(init);
   }
@@ -56,6 +61,11 @@ export class AdverseEventParticipant extends BackboneElement {
 /** Information on the possible cause of the event */
 @FhirBackboneType({ path: 'AdverseEvent.suspectEntity.causality' })
 export class AdverseEventSuspectEntityCausality extends BackboneElement {
+  /**
+   * Creates an AdverseEventSuspectEntityCausality.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AdverseEventSuspectEntityCausality>) {
     super(init);
   }
@@ -100,6 +110,11 @@ export class AdverseEventSuspectEntityCausality extends BackboneElement {
 /** The suspected agent causing the adverse event */
 @FhirBackboneType({ path: 'AdverseEvent.suspectEntity' })
 export class AdverseEventSuspectEntity extends BackboneElement {
+  /**
+   * Creates an AdverseEventSuspectEntity.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AdverseEventSuspectEntity>) {
     super(init);
   }
@@ -141,6 +156,11 @@ export class AdverseEventSuspectEntity extends BackboneElement {
 /** Contributing factors suspected to have increased the probability or severity of the adverse event */
 @FhirBackboneType({ path: 'AdverseEvent.contributingFactor' })
 export class AdverseEventContributingFactor extends BackboneElement {
+  /**
+   * Creates an AdverseEventContributingFactor.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AdverseEventContributingFactor>) {
     super(init);
   }
@@ -190,6 +210,11 @@ export class AdverseEventContributingFactor extends BackboneElement {
 /** Preventive actions that contributed to avoiding the adverse event */
 @FhirBackboneType({ path: 'AdverseEvent.preventiveAction' })
 export class AdverseEventPreventiveAction extends BackboneElement {
+  /**
+   * Creates an AdverseEventPreventiveAction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AdverseEventPreventiveAction>) {
     super(init);
   }
@@ -231,6 +256,11 @@ export class AdverseEventPreventiveAction extends BackboneElement {
 /** Ameliorating actions taken after the adverse event occured in order to reduce the extent of harm */
 @FhirBackboneType({ path: 'AdverseEvent.mitigatingAction' })
 export class AdverseEventMitigatingAction extends BackboneElement {
+  /**
+   * Creates an AdverseEventMitigatingAction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AdverseEventMitigatingAction>) {
     super(init);
   }
@@ -271,6 +301,11 @@ export class AdverseEventMitigatingAction extends BackboneElement {
 /** Supporting information relevant to the event */
 @FhirBackboneType({ path: 'AdverseEvent.supportingInfo' })
 export class AdverseEventSupportingInfo extends BackboneElement {
+  /**
+   * Creates an AdverseEventSupportingInfo.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AdverseEventSupportingInfo>) {
     super(init);
   }
@@ -317,8 +352,14 @@ export class AdverseEventSupportingInfo extends BackboneElement {
 /** An event (i.e. any change to current patient status) that may be related to unintended effects on a patient or research participant. The unintended effects may require additional monitoring, treatment, hospitalization, or may result in death. The AdverseEvent resource also extends to potential or avoided events that could have had such effects. There are two major domains where the AdverseEvent resource is expected to be used. One is in clinical care reported adverse events and the other is in reporting adverse events in clinical research trial management. Adverse events can be reported by healthcare providers, patients, caregivers or by medical products manufacturers. Given the differences between these two concepts, we recommend consulting the domain specific implementation guides when implementing the AdverseEvent Resource. The implementation guides include specific extensions, value sets and constraints. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/AdverseEvent' })
 export class AdverseEvent extends DomainResource {
+  /** Always 'AdverseEvent', set by the constructor */
   declare readonly resourceType: 'AdverseEvent';
 
+  /**
+   * Creates an AdverseEvent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AdverseEvent>) {
     super(init);
   }

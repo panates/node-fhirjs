@@ -1,7 +1,7 @@
 /**
  * Generates the decorated classes of a FHIR version from its core package
  * (StructureDefinitions, ValueSets, CodeSystems) into
- * packages/<version>/src/ (the @fhirjs/<version> package).
+ * `packages/<version>/src/` (the `@fhirjs/<version>` package).
  *
  *   node support/fetch-packages.mts          # once: download the packages
  *   node support/build-models.mts            # every type of R4
@@ -262,7 +262,7 @@ function valueSetCodes(url: string): string[] | undefined {
   return e ? [...new Set(Object.values(e).flat())] : undefined;
 }
 
-/** Value sets of required bindings the package can list: url -> entries */
+/** Value sets of required bindings the package can list, by url */
 const requiredValueSets = new Map<string, VSEntries>();
 /** Required bindings whose value set cannot be listed, by url: count */
 const unresolvedRequired = new Map<string, number>();
@@ -457,9 +457,22 @@ function lit(v: unknown): string {
   return String(v);
 }
 
+function ctorDoc(className: string): string {
+  return (
+    `  /**\n   * Creates ${/^[AEIOU]/.test(className) ? 'an' : 'a'} ${className}.\n   *\n` +
+    `   * @param init - The values of its elements\n   */\n`
+  );
+}
+
 function doc(text: string | undefined, indent = ''): string {
   if (!text) return '';
-  return `${indent}/** ${text.replace(/\*\//g, '* /').replace(/\s+/g, ' ').trim()} */\n`;
+  const text1 = text
+    .replace(/\*\//g, '* /')
+    .replace(/\s+/g, ' ')
+    .trim()
+    // TSDoc reads these as tags or HTML; a backslash keeps them as text
+    .replace(/[<>{}@]/g, c => `\\${c}`);
+  return `${indent}/** ${text1} */\n`;
 }
 
 function tsTypeOf(t: GenElementType, el: GenElement): string {
@@ -611,7 +624,9 @@ for (const [file, list] of files) {
     if (c.typeName === 'Resource') {
       coreValues.add('resourceTypeOf');
       lines.push(
-        `  declare readonly resourceType: string;\n\n` +
+        `  /** The type of the resource, set by the constructor from the class */\n` +
+          `  declare readonly resourceType: string;\n\n` +
+          ctorDoc(c.className) +
           `  constructor(init?: FhirInit<${c.className}>) {\n` +
           (c.base ? `    super();\n` : '') +
           `    const resourceType = resourceTypeOf(new.target);\n` +
@@ -620,13 +635,18 @@ for (const [file, list] of files) {
       );
     } else if (!c.base) {
       lines.push(
-        `  constructor(init?: FhirInit<${c.className}>) {\n    if (init) Object.assign(this, init);\n  }\n`,
+        ctorDoc(c.className) +
+          `  constructor(init?: FhirInit<${c.className}>) {\n    if (init) Object.assign(this, init);\n  }\n`,
       );
     } else {
       if (c.kind === 'resource' && !c.sd.abstract)
-        lines.push(`  declare readonly resourceType: '${c.typeName}';\n\n`);
+        lines.push(
+          `  /** Always '${c.typeName}', set by the constructor */\n` +
+            `  declare readonly resourceType: '${c.typeName}';\n\n`,
+        );
       lines.push(
-        `  constructor(init?: FhirInit<${c.className}>) {\n    super(init);\n  }\n`,
+        ctorDoc(c.className) +
+          `  constructor(init?: FhirInit<${c.className}>) {\n    super(init);\n  }\n`,
       );
     }
 
@@ -734,7 +754,7 @@ for (const [file, list] of files) {
 {
   const out = [HEADER];
   out.push(
-    `/**\n * Codes of the value sets of required bindings, by canonical URL: code system -> codes.\n * Value sets the package cannot list (external code systems, filters) are absent.\n */`,
+    `/**\n * Codes of the value sets of required bindings, by canonical URL, then by code system.\n * Value sets the package cannot list (external code systems, filters) are absent.\n */`,
   );
   out.push(
     `export const ${VERSION}_VALUE_SETS: Record<string, Record<string, string[]>> = {`,

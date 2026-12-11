@@ -24,6 +24,11 @@ import { DomainResource } from './domain-resource.js';
 /** Policies covered by this consent */
 @FhirBackboneType({ path: 'Consent.policy' })
 export class ConsentPolicy extends BackboneElement {
+  /**
+   * Creates a ConsentPolicy.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConsentPolicy>) {
     super(init);
   }
@@ -42,6 +47,11 @@ export class ConsentPolicy extends BackboneElement {
 /** Consent Verified by patient or family */
 @FhirBackboneType({ path: 'Consent.verification' })
 export class ConsentVerification extends BackboneElement {
+  /**
+   * Creates a ConsentVerification.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConsentVerification>) {
     super(init);
   }
@@ -64,6 +74,11 @@ export class ConsentVerification extends BackboneElement {
 /** Who|what controlled by this rule (or group, by role) */
 @FhirBackboneType({ path: 'Consent.provision.actor' })
 export class ConsentProvisionActor extends BackboneElement {
+  /**
+   * Creates a ConsentProvisionActor.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConsentProvisionActor>) {
     super(init);
   }
@@ -100,6 +115,11 @@ export class ConsentProvisionActor extends BackboneElement {
 /** Data controlled by this rule */
 @FhirBackboneType({ path: 'Consent.provision.data' })
 export class ConsentProvisionData extends BackboneElement {
+  /**
+   * Creates a ConsentProvisionData.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConsentProvisionData>) {
     super(init);
   }
@@ -130,6 +150,11 @@ export class ConsentProvisionData extends BackboneElement {
 /** Constraints to the base Consent.policyRule */
 @FhirBackboneType({ path: 'Consent.provision' })
 export class ConsentProvision extends BackboneElement {
+  /**
+   * Creates a ConsentProvision.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConsentProvision>) {
     super(init);
   }
@@ -264,8 +289,14 @@ export class ConsentProvision extends BackboneElement {
     "patient.exists() or scope.coding.where(system='something' and code='treatment').exists().not()",
 })
 export class Consent extends DomainResource {
+  /** Always 'Consent', set by the constructor */
   declare readonly resourceType: 'Consent';
 
+  /**
+   * Creates a Consent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Consent>) {
     super(init);
   }

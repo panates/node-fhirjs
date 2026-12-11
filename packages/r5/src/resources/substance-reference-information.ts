@@ -13,6 +13,11 @@ import { DomainResource } from './domain-resource.js';
 /** Todo */
 @FhirBackboneType({ path: 'SubstanceReferenceInformation.gene' })
 export class SubstanceReferenceInformationGene extends BackboneElement {
+  /**
+   * Creates a SubstanceReferenceInformationGene.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceReferenceInformationGene>) {
     super(init);
   }
@@ -38,6 +43,11 @@ export class SubstanceReferenceInformationGene extends BackboneElement {
 /** Todo */
 @FhirBackboneType({ path: 'SubstanceReferenceInformation.geneElement' })
 export class SubstanceReferenceInformationGeneElement extends BackboneElement {
+  /**
+   * Creates a SubstanceReferenceInformationGeneElement.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceReferenceInformationGeneElement>) {
     super(init);
   }
@@ -63,6 +73,11 @@ export class SubstanceReferenceInformationGeneElement extends BackboneElement {
 /** Todo */
 @FhirBackboneType({ path: 'SubstanceReferenceInformation.target' })
 export class SubstanceReferenceInformationTarget extends BackboneElement {
+  /**
+   * Creates a SubstanceReferenceInformationTarget.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceReferenceInformationTarget>) {
     super(init);
   }
@@ -119,8 +134,14 @@ export class SubstanceReferenceInformationTarget extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/SubstanceReferenceInformation',
 })
 export class SubstanceReferenceInformation extends DomainResource {
+  /** Always 'SubstanceReferenceInformation', set by the constructor */
   declare readonly resourceType: 'SubstanceReferenceInformation';
 
+  /**
+   * Creates a SubstanceReferenceInformation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceReferenceInformation>) {
     super(init);
   }

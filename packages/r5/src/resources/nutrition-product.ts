@@ -17,6 +17,11 @@ import { DomainResource } from './domain-resource.js';
 /** The product's nutritional information expressed by the nutrients */
 @FhirBackboneType({ path: 'NutritionProduct.nutrient' })
 export class NutritionProductNutrient extends BackboneElement {
+  /**
+   * Creates a NutritionProductNutrient.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<NutritionProductNutrient>) {
     super(init);
   }
@@ -40,6 +45,11 @@ export class NutritionProductNutrient extends BackboneElement {
 /** Ingredients contained in this product */
 @FhirBackboneType({ path: 'NutritionProduct.ingredient' })
 export class NutritionProductIngredient extends BackboneElement {
+  /**
+   * Creates a NutritionProductIngredient.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<NutritionProductIngredient>) {
     super(init);
   }
@@ -61,6 +71,11 @@ export class NutritionProductIngredient extends BackboneElement {
 /** Specifies descriptive properties of the nutrition product */
 @FhirBackboneType({ path: 'NutritionProduct.characteristic' })
 export class NutritionProductCharacteristic extends BackboneElement {
+  /**
+   * Creates a NutritionProductCharacteristic.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<NutritionProductCharacteristic>) {
     super(init);
   }
@@ -107,6 +122,11 @@ export class NutritionProductCharacteristic extends BackboneElement {
 /** One or several physical instances or occurrences of the nutrition product */
 @FhirBackboneType({ path: 'NutritionProduct.instance' })
 export class NutritionProductInstance extends BackboneElement {
+  /**
+   * Creates a NutritionProductInstance.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<NutritionProductInstance>) {
     super(init);
   }
@@ -149,8 +169,14 @@ export class NutritionProductInstance extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/NutritionProduct',
 })
 export class NutritionProduct extends DomainResource {
+  /** Always 'NutritionProduct', set by the constructor */
   declare readonly resourceType: 'NutritionProduct';
 
+  /**
+   * Creates a NutritionProduct.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<NutritionProduct>) {
     super(init);
   }

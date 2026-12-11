@@ -25,8 +25,14 @@ import { DomainResource } from './domain-resource.js';
   expression: "name.matches('[A-Z]([A-Za-z0-9_]){0,254}')",
 })
 export class Library extends DomainResource {
+  /** Always 'Library', set by the constructor */
   declare readonly resourceType: 'Library';
 
+  /**
+   * Creates a Library.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Library>) {
     super(init);
   }

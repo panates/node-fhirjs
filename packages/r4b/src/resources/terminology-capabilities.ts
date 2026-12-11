@@ -21,6 +21,11 @@ import { DomainResource } from './domain-resource.js';
 /** Software that is covered by this terminology capability statement */
 @FhirBackboneType({ path: 'TerminologyCapabilities.software' })
 export class TerminologyCapabilitiesSoftware extends BackboneElement {
+  /**
+   * Creates a TerminologyCapabilitiesSoftware.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TerminologyCapabilitiesSoftware>) {
     super(init);
   }
@@ -39,6 +44,11 @@ export class TerminologyCapabilitiesSoftware extends BackboneElement {
 /** If this describes a specific instance */
 @FhirBackboneType({ path: 'TerminologyCapabilities.implementation' })
 export class TerminologyCapabilitiesImplementation extends BackboneElement {
+  /**
+   * Creates a TerminologyCapabilitiesImplementation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TerminologyCapabilitiesImplementation>) {
     super(init);
   }
@@ -57,6 +67,11 @@ export class TerminologyCapabilitiesImplementation extends BackboneElement {
 /** Filter Properties supported */
 @FhirBackboneType({ path: 'TerminologyCapabilities.codeSystem.version.filter' })
 export class TerminologyCapabilitiesCodeSystemVersionFilter extends BackboneElement {
+  /**
+   * Creates a TerminologyCapabilitiesCodeSystemVersionFilter.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TerminologyCapabilitiesCodeSystemVersionFilter>) {
     super(init);
   }
@@ -75,6 +90,11 @@ export class TerminologyCapabilitiesCodeSystemVersionFilter extends BackboneElem
 /** Version of Code System supported */
 @FhirBackboneType({ path: 'TerminologyCapabilities.codeSystem.version' })
 export class TerminologyCapabilitiesCodeSystemVersion extends BackboneElement {
+  /**
+   * Creates a TerminologyCapabilitiesCodeSystemVersion.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TerminologyCapabilitiesCodeSystemVersion>) {
     super(init);
   }
@@ -121,6 +141,11 @@ export class TerminologyCapabilitiesCodeSystemVersion extends BackboneElement {
   expression: 'version.count() > 1 implies version.all(code.exists())',
 })
 export class TerminologyCapabilitiesCodeSystem extends BackboneElement {
+  /**
+   * Creates a TerminologyCapabilitiesCodeSystem.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TerminologyCapabilitiesCodeSystem>) {
     super(init);
   }
@@ -143,6 +168,11 @@ export class TerminologyCapabilitiesCodeSystem extends BackboneElement {
 /** Supported expansion parameter */
 @FhirBackboneType({ path: 'TerminologyCapabilities.expansion.parameter' })
 export class TerminologyCapabilitiesExpansionParameter extends BackboneElement {
+  /**
+   * Creates a TerminologyCapabilitiesExpansionParameter.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TerminologyCapabilitiesExpansionParameter>) {
     super(init);
   }
@@ -161,6 +191,11 @@ export class TerminologyCapabilitiesExpansionParameter extends BackboneElement {
 /** Information about the [ValueSet/$expand](valueset-operation-expand.html) operation */
 @FhirBackboneType({ path: 'TerminologyCapabilities.expansion' })
 export class TerminologyCapabilitiesExpansion extends BackboneElement {
+  /**
+   * Creates a TerminologyCapabilitiesExpansion.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TerminologyCapabilitiesExpansion>) {
     super(init);
   }
@@ -193,6 +228,11 @@ export class TerminologyCapabilitiesExpansion extends BackboneElement {
 /** Information about the [ValueSet/$validate-code](valueset-operation-validate-code.html) operation */
 @FhirBackboneType({ path: 'TerminologyCapabilities.validateCode' })
 export class TerminologyCapabilitiesValidateCode extends BackboneElement {
+  /**
+   * Creates a TerminologyCapabilitiesValidateCode.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TerminologyCapabilitiesValidateCode>) {
     super(init);
   }
@@ -206,6 +246,11 @@ export class TerminologyCapabilitiesValidateCode extends BackboneElement {
 /** Information about the [ConceptMap/$translate](conceptmap-operation-translate.html) operation */
 @FhirBackboneType({ path: 'TerminologyCapabilities.translation' })
 export class TerminologyCapabilitiesTranslation extends BackboneElement {
+  /**
+   * Creates a TerminologyCapabilitiesTranslation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TerminologyCapabilitiesTranslation>) {
     super(init);
   }
@@ -219,6 +264,11 @@ export class TerminologyCapabilitiesTranslation extends BackboneElement {
 /** Information about the [ConceptMap/$closure](conceptmap-operation-closure.html) operation */
 @FhirBackboneType({ path: 'TerminologyCapabilities.closure' })
 export class TerminologyCapabilitiesClosure extends BackboneElement {
+  /**
+   * Creates a TerminologyCapabilitiesClosure.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TerminologyCapabilitiesClosure>) {
     super(init);
   }
@@ -272,8 +322,14 @@ export class TerminologyCapabilitiesClosure extends BackboneElement {
     "(kind!='requirements') or (implementation.exists().not() and software.exists().not())",
 })
 export class TerminologyCapabilities extends DomainResource {
+  /** Always 'TerminologyCapabilities', set by the constructor */
   declare readonly resourceType: 'TerminologyCapabilities';
 
+  /**
+   * Creates a TerminologyCapabilities.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TerminologyCapabilities>) {
     super(init);
   }

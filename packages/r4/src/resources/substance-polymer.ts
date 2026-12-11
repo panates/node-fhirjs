@@ -11,6 +11,11 @@ import { DomainResource } from './domain-resource.js';
 /** Todo */
 @FhirBackboneType({ path: 'SubstancePolymer.monomerSet.startingMaterial' })
 export class SubstancePolymerMonomerSetStartingMaterial extends BackboneElement {
+  /**
+   * Creates a SubstancePolymerMonomerSetStartingMaterial.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstancePolymerMonomerSetStartingMaterial>) {
     super(init);
   }
@@ -36,6 +41,11 @@ export class SubstancePolymerMonomerSetStartingMaterial extends BackboneElement 
 /** Todo */
 @FhirBackboneType({ path: 'SubstancePolymer.monomerSet' })
 export class SubstancePolymerMonomerSet extends BackboneElement {
+  /**
+   * Creates a SubstancePolymerMonomerSet.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstancePolymerMonomerSet>) {
     super(init);
   }
@@ -58,6 +68,11 @@ export class SubstancePolymerMonomerSet extends BackboneElement {
   path: 'SubstancePolymer.repeat.repeatUnit.degreeOfPolymerisation',
 })
 export class SubstancePolymerRepeatRepeatUnitDegreeOfPolymerisation extends BackboneElement {
+  /**
+   * Creates a SubstancePolymerRepeatRepeatUnitDegreeOfPolymerisation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<SubstancePolymerRepeatRepeatUnitDegreeOfPolymerisation>,
   ) {
@@ -78,6 +93,11 @@ export class SubstancePolymerRepeatRepeatUnitDegreeOfPolymerisation extends Back
   path: 'SubstancePolymer.repeat.repeatUnit.structuralRepresentation',
 })
 export class SubstancePolymerRepeatRepeatUnitStructuralRepresentation extends BackboneElement {
+  /**
+   * Creates a SubstancePolymerRepeatRepeatUnitStructuralRepresentation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<SubstancePolymerRepeatRepeatUnitStructuralRepresentation>,
   ) {
@@ -101,6 +121,11 @@ export class SubstancePolymerRepeatRepeatUnitStructuralRepresentation extends Ba
 /** Todo */
 @FhirBackboneType({ path: 'SubstancePolymer.repeat.repeatUnit' })
 export class SubstancePolymerRepeatRepeatUnit extends BackboneElement {
+  /**
+   * Creates a SubstancePolymerRepeatRepeatUnit.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstancePolymerRepeatRepeatUnit>) {
     super(init);
   }
@@ -138,6 +163,11 @@ export class SubstancePolymerRepeatRepeatUnit extends BackboneElement {
 /** Todo */
 @FhirBackboneType({ path: 'SubstancePolymer.repeat' })
 export class SubstancePolymerRepeat extends BackboneElement {
+  /**
+   * Creates a SubstancePolymerRepeat.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstancePolymerRepeat>) {
     super(init);
   }
@@ -170,8 +200,14 @@ export class SubstancePolymerRepeat extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/SubstancePolymer',
 })
 export class SubstancePolymer extends DomainResource {
+  /** Always 'SubstancePolymer', set by the constructor */
   declare readonly resourceType: 'SubstancePolymer';
 
+  /**
+   * Creates a SubstancePolymer.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstancePolymer>) {
     super(init);
   }

@@ -13,6 +13,11 @@ import { Element } from './element.js';
     'start.hasValue().not() or end.hasValue().not() or (start <= end)',
 })
 export class Period extends Element {
+  /**
+   * Creates a Period.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Period>) {
     super(init);
   }

@@ -22,6 +22,11 @@ import type { Quantity } from './quantity.js';
     'lowNumerator.hasValue().not() or highNumerator.hasValue().not()  or (lowNumerator.lowBoundary() <= highNumerator.highBoundary())',
 })
 export class RatioRange extends DataType {
+  /**
+   * Creates a RatioRange.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RatioRange>) {
     super(init);
   }

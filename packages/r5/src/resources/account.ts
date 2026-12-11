@@ -20,6 +20,11 @@ import { DomainResource } from './domain-resource.js';
 /** The party(s) that are responsible for covering the payment of this account, and what order should they be applied to the account */
 @FhirBackboneType({ path: 'Account.coverage' })
 export class AccountCoverage extends BackboneElement {
+  /**
+   * Creates an AccountCoverage.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AccountCoverage>) {
     super(init);
   }
@@ -42,6 +47,11 @@ export class AccountCoverage extends BackboneElement {
 /** The parties ultimately responsible for balancing the Account */
 @FhirBackboneType({ path: 'Account.guarantor' })
 export class AccountGuarantor extends BackboneElement {
+  /**
+   * Creates an AccountGuarantor.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AccountGuarantor>) {
     super(init);
   }
@@ -75,6 +85,11 @@ export class AccountGuarantor extends BackboneElement {
     'condition.reference.empty().not() implies dateOfDiagnosis.empty()',
 })
 export class AccountDiagnosis extends BackboneElement {
+  /**
+   * Creates an AccountDiagnosis.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AccountDiagnosis>) {
     super(init);
   }
@@ -132,6 +147,11 @@ export class AccountDiagnosis extends BackboneElement {
   expression: 'code.reference.empty().not() implies dateOfService.empty()',
 })
 export class AccountProcedure extends BackboneElement {
+  /**
+   * Creates an AccountProcedure.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AccountProcedure>) {
     super(init);
   }
@@ -180,6 +200,11 @@ export class AccountProcedure extends BackboneElement {
 /** Other associated accounts related to this account */
 @FhirBackboneType({ path: 'Account.relatedAccount' })
 export class AccountRelatedAccount extends BackboneElement {
+  /**
+   * Creates an AccountRelatedAccount.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AccountRelatedAccount>) {
     super(init);
   }
@@ -202,6 +227,11 @@ export class AccountRelatedAccount extends BackboneElement {
 /** Calculated account balance(s) */
 @FhirBackboneType({ path: 'Account.balance' })
 export class AccountBalance extends BackboneElement {
+  /**
+   * Creates an AccountBalance.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AccountBalance>) {
     super(init);
   }
@@ -239,8 +269,14 @@ export class AccountBalance extends BackboneElement {
 /** A financial tool for tracking value accrued for a particular purpose. In the healthcare field, used to track charges for a patient, cost centers, etc. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Account' })
 export class Account extends DomainResource {
+  /** Always 'Account', set by the constructor */
   declare readonly resourceType: 'Account';
 
+  /**
+   * Creates an Account.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Account>) {
     super(init);
   }

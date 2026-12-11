@@ -17,6 +17,11 @@ import type { Timing } from './timing.js';
 /** Amount of medication administered, to be administered or typical amount to be administered */
 @FhirBackboneType({ path: 'Dosage.doseAndRate' })
 export class DosageDoseAndRate extends Element {
+  /**
+   * Creates a DosageDoseAndRate.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DosageDoseAndRate>) {
     super(init);
   }
@@ -62,6 +67,11 @@ export class DosageDoseAndRate extends Element {
   expression: 'asNeededFor.empty() or asNeeded.empty() or asNeeded',
 })
 export class Dosage extends BackboneType {
+  /**
+   * Creates a Dosage.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Dosage>) {
     super(init);
   }

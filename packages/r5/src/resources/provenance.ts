@@ -42,6 +42,11 @@ import { DomainResource } from './domain-resource.js';
     'who.resolve().ofType(Organization).exists() and onBehalfOf.resolve().ofType(PractitionerRole).organization.resolve().exists() implies who.resolve() != onBehalfOf.resolve().organization.resolve()',
 })
 export class ProvenanceAgent extends BackboneElement {
+  /**
+   * Creates a ProvenanceAgent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ProvenanceAgent>) {
     super(init);
   }
@@ -102,6 +107,11 @@ export class ProvenanceAgent extends BackboneElement {
 /** An entity used in this activity */
 @FhirBackboneType({ path: 'Provenance.entity' })
 export class ProvenanceEntity extends BackboneElement {
+  /**
+   * Creates a ProvenanceEntity.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ProvenanceEntity>) {
     super(init);
   }
@@ -136,8 +146,14 @@ export class ProvenanceEntity extends BackboneElement {
 /** Provenance of a resource is a record that describes entities and processes involved in producing and delivering or otherwise influencing that resource. Provenance provides a critical foundation for assessing authenticity, enabling trust, and allowing reproducibility. Provenance assertions are a form of contextual metadata and can themselves become important records with their own provenance. Provenance statement indicates clinical significance in terms of confidence in authenticity, reliability, and trustworthiness, integrity, and stage in lifecycle (e.g. Document Completion - has the artifact been legally authenticated), all of which may impact security, privacy, and trust policies. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Provenance' })
 export class Provenance extends DomainResource {
+  /** Always 'Provenance', set by the constructor */
   declare readonly resourceType: 'Provenance';
 
+  /**
+   * Creates a Provenance.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Provenance>) {
     super(init);
   }

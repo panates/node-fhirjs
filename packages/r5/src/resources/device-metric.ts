@@ -18,6 +18,11 @@ import { DomainResource } from './domain-resource.js';
 /** Describes the calibrations that have been performed or that are required to be performed */
 @FhirBackboneType({ path: 'DeviceMetric.calibration' })
 export class DeviceMetricCalibration extends BackboneElement {
+  /**
+   * Creates a DeviceMetricCalibration.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceMetricCalibration>) {
     super(init);
   }
@@ -53,8 +58,14 @@ export class DeviceMetricCalibration extends BackboneElement {
 /** Describes a measurement, calculation or setting capability of a device. The DeviceMetric resource is derived from the ISO/IEEE 11073-10201 Domain Information Model standard, but is more widely applicable. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/DeviceMetric' })
 export class DeviceMetric extends DomainResource {
+  /** Always 'DeviceMetric', set by the constructor */
   declare readonly resourceType: 'DeviceMetric';
 
+  /**
+   * Creates a DeviceMetric.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceMetric>) {
     super(init);
   }

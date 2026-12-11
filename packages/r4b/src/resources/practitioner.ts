@@ -17,6 +17,11 @@ import { DomainResource } from './domain-resource.js';
 /** Certification, licenses, or training pertaining to the provision of care */
 @FhirBackboneType({ path: 'Practitioner.qualification' })
 export class PractitionerQualification extends BackboneElement {
+  /**
+   * Creates a PractitionerQualification.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PractitionerQualification>) {
     super(init);
   }
@@ -48,8 +53,14 @@ export class PractitionerQualification extends BackboneElement {
 /** A person who is directly or indirectly involved in the provisioning of healthcare. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Practitioner' })
 export class Practitioner extends DomainResource {
+  /** Always 'Practitioner', set by the constructor */
   declare readonly resourceType: 'Practitioner';
 
+  /**
+   * Creates a Practitioner.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Practitioner>) {
     super(init);
   }

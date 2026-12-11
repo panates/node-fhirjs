@@ -25,8 +25,14 @@ import { DomainResource } from './domain-resource.js';
   expression: "name.matches('[A-Z]([A-Za-z0-9_]){0,254}')",
 })
 export class EventDefinition extends DomainResource {
+  /** Always 'EventDefinition', set by the constructor */
   declare readonly resourceType: 'EventDefinition';
 
+  /**
+   * Creates an EventDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EventDefinition>) {
     super(init);
   }

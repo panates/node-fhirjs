@@ -10,6 +10,11 @@ import { DomainResource } from './domain-resource.js';
 /** Many complex materials are fractions of parts of plants, animals, or minerals. Fraction elements are often necessary to define both Substances and Specified Group 1 Substances. For substances derived from Plants, fraction information will be captured at the Substance information level ( . Oils, Juices and Exudates). Additional information for Extracts, such as extraction solvent composition, will be captured at the Specified Substance Group 1 information level. For plasma-derived products fraction information will be captured at the Substance and the Specified Substance Group 1 levels */
 @FhirBackboneType({ path: 'SubstanceSourceMaterial.fractionDescription' })
 export class SubstanceSourceMaterialFractionDescription extends BackboneElement {
+  /**
+   * Creates a SubstanceSourceMaterialFractionDescription.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceSourceMaterialFractionDescription>) {
     super(init);
   }
@@ -27,6 +32,11 @@ export class SubstanceSourceMaterialFractionDescription extends BackboneElement 
 /** 4.9.13.6.1 Author type (Conditional) */
 @FhirBackboneType({ path: 'SubstanceSourceMaterial.organism.author' })
 export class SubstanceSourceMaterialOrganismAuthor extends BackboneElement {
+  /**
+   * Creates a SubstanceSourceMaterialOrganismAuthor.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceSourceMaterialOrganismAuthor>) {
     super(init);
   }
@@ -44,6 +54,11 @@ export class SubstanceSourceMaterialOrganismAuthor extends BackboneElement {
 /** 4.9.13.8.1 Hybrid species maternal organism ID (Optional) */
 @FhirBackboneType({ path: 'SubstanceSourceMaterial.organism.hybrid' })
 export class SubstanceSourceMaterialOrganismHybrid extends BackboneElement {
+  /**
+   * Creates a SubstanceSourceMaterialOrganismHybrid.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceSourceMaterialOrganismHybrid>) {
     super(init);
   }
@@ -76,6 +91,11 @@ export class SubstanceSourceMaterialOrganismHybrid extends BackboneElement {
 /** 4.9.13.7.1 Kingdom (Conditional) */
 @FhirBackboneType({ path: 'SubstanceSourceMaterial.organism.organismGeneral' })
 export class SubstanceSourceMaterialOrganismOrganismGeneral extends BackboneElement {
+  /**
+   * Creates a SubstanceSourceMaterialOrganismOrganismGeneral.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceSourceMaterialOrganismOrganismGeneral>) {
     super(init);
   }
@@ -100,6 +120,11 @@ export class SubstanceSourceMaterialOrganismOrganismGeneral extends BackboneElem
 /** This subclause describes the organism which the substance is derived from. For vaccines, the parent organism shall be specified based on these subclause elements. As an example, full taxonomy will be described for the Substance Name: ., Leaf */
 @FhirBackboneType({ path: 'SubstanceSourceMaterial.organism' })
 export class SubstanceSourceMaterialOrganism extends BackboneElement {
+  /**
+   * Creates a SubstanceSourceMaterialOrganism.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceSourceMaterialOrganism>) {
     super(init);
   }
@@ -148,6 +173,11 @@ export class SubstanceSourceMaterialOrganism extends BackboneElement {
 /** To do */
 @FhirBackboneType({ path: 'SubstanceSourceMaterial.partDescription' })
 export class SubstanceSourceMaterialPartDescription extends BackboneElement {
+  /**
+   * Creates a SubstanceSourceMaterialPartDescription.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceSourceMaterialPartDescription>) {
     super(init);
   }
@@ -166,8 +196,14 @@ export class SubstanceSourceMaterialPartDescription extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/SubstanceSourceMaterial',
 })
 export class SubstanceSourceMaterial extends DomainResource {
+  /** Always 'SubstanceSourceMaterial', set by the constructor */
   declare readonly resourceType: 'SubstanceSourceMaterial';
 
+  /**
+   * Creates a SubstanceSourceMaterial.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceSourceMaterial>) {
     super(init);
   }

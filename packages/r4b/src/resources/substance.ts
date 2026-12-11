@@ -14,6 +14,11 @@ import { DomainResource } from './domain-resource.js';
 /** If this describes a specific package/container of the substance */
 @FhirBackboneType({ path: 'Substance.instance' })
 export class SubstanceInstance extends BackboneElement {
+  /**
+   * Creates a SubstanceInstance.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceInstance>) {
     super(init);
   }
@@ -35,6 +40,11 @@ export class SubstanceInstance extends BackboneElement {
 /** Composition information about the substance */
 @FhirBackboneType({ path: 'Substance.ingredient' })
 export class SubstanceIngredient extends BackboneElement {
+  /**
+   * Creates a SubstanceIngredient.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceIngredient>) {
     super(init);
   }
@@ -74,8 +84,14 @@ export class SubstanceIngredient extends BackboneElement {
 /** A homogeneous material with a definite composition. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Substance' })
 export class Substance extends DomainResource {
+  /** Always 'Substance', set by the constructor */
   declare readonly resourceType: 'Substance';
 
+  /**
+   * Creates a Substance.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Substance>) {
     super(init);
   }

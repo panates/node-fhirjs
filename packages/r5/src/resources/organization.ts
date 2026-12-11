@@ -18,6 +18,11 @@ import { DomainResource } from './domain-resource.js';
 /** Qualifications, certifications, accreditations, licenses, training, etc. pertaining to the provision of care */
 @FhirBackboneType({ path: 'Organization.qualification' })
 export class OrganizationQualification extends BackboneElement {
+  /**
+   * Creates an OrganizationQualification.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<OrganizationQualification>) {
     super(init);
   }
@@ -49,8 +54,14 @@ export class OrganizationQualification extends BackboneElement {
   expression: '(identifier.count() + name.count()) > 0',
 })
 export class Organization extends DomainResource {
+  /** Always 'Organization', set by the constructor */
   declare readonly resourceType: 'Organization';
 
+  /**
+   * Creates an Organization.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Organization>) {
     super(init);
   }

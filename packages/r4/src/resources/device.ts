@@ -19,6 +19,11 @@ import { DomainResource } from './domain-resource.js';
 /** Unique Device Identifier (UDI) Barcode string */
 @FhirBackboneType({ path: 'Device.udiCarrier' })
 export class DeviceUdiCarrier extends BackboneElement {
+  /**
+   * Creates a DeviceUdiCarrier.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceUdiCarrier>) {
     super(init);
   }
@@ -63,6 +68,11 @@ export class DeviceUdiCarrier extends BackboneElement {
 /** The name of the device as given by the manufacturer */
 @FhirBackboneType({ path: 'Device.deviceName' })
 export class DeviceDeviceName extends BackboneElement {
+  /**
+   * Creates a DeviceDeviceName.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceDeviceName>) {
     super(init);
   }
@@ -88,6 +98,11 @@ export class DeviceDeviceName extends BackboneElement {
 /** The capabilities supported on a device, the standards to which the device conforms for a particular purpose, and used for the communication */
 @FhirBackboneType({ path: 'Device.specialization' })
 export class DeviceSpecialization extends BackboneElement {
+  /**
+   * Creates a DeviceSpecialization.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceSpecialization>) {
     super(init);
   }
@@ -105,6 +120,11 @@ export class DeviceSpecialization extends BackboneElement {
 /** The actual design of the device or software version running on the device */
 @FhirBackboneType({ path: 'Device.version' })
 export class DeviceVersion extends BackboneElement {
+  /**
+   * Creates a DeviceVersion.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceVersion>) {
     super(init);
   }
@@ -126,6 +146,11 @@ export class DeviceVersion extends BackboneElement {
 /** The actual configuration settings of a device as it actually operates, e.g., regulation status, time properties */
 @FhirBackboneType({ path: 'Device.property' })
 export class DeviceProperty extends BackboneElement {
+  /**
+   * Creates a DeviceProperty.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceProperty>) {
     super(init);
   }
@@ -146,8 +171,14 @@ export class DeviceProperty extends BackboneElement {
 /** A type of a manufactured item that is used in the provision of healthcare without being substantially changed through that activity. The device may be a medical or non-medical device. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Device' })
 export class Device extends DomainResource {
+  /** Always 'Device', set by the constructor */
   declare readonly resourceType: 'Device';
 
+  /**
+   * Creates a Device.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Device>) {
     super(init);
   }

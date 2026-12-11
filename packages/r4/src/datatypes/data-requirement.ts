@@ -23,6 +23,11 @@ import type { Reference } from './reference.js';
   expression: 'path.exists() xor searchParam.exists()',
 })
 export class DataRequirementCodeFilter extends Element {
+  /**
+   * Creates a DataRequirementCodeFilter.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DataRequirementCodeFilter>) {
     super(init);
   }
@@ -56,6 +61,11 @@ export class DataRequirementCodeFilter extends Element {
   expression: 'path.exists() xor searchParam.exists()',
 })
 export class DataRequirementDateFilter extends Element {
+  /**
+   * Creates a DataRequirementDateFilter.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DataRequirementDateFilter>) {
     super(init);
   }
@@ -87,6 +97,11 @@ export class DataRequirementDateFilter extends Element {
 /** Order of the results */
 @FhirBackboneType({ path: 'DataRequirement.sort' })
 export class DataRequirementSort extends Element {
+  /**
+   * Creates a DataRequirementSort.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DataRequirementSort>) {
     super(init);
   }
@@ -115,6 +130,11 @@ export class DataRequirementSort extends Element {
   url: 'http://hl7.org/fhir/StructureDefinition/DataRequirement',
 })
 export class DataRequirement extends Element {
+  /**
+   * Creates a DataRequirement.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DataRequirement>) {
     super(init);
   }

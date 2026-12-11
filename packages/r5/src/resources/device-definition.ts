@@ -30,6 +30,11 @@ import { DomainResource } from './domain-resource.js';
   path: 'DeviceDefinition.udiDeviceIdentifier.marketDistribution',
 })
 export class DeviceDefinitionUdiDeviceIdentifierMarketDistribution extends BackboneElement {
+  /**
+   * Creates a DeviceDefinitionUdiDeviceIdentifierMarketDistribution.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<DeviceDefinitionUdiDeviceIdentifierMarketDistribution>,
   ) {
@@ -49,6 +54,11 @@ export class DeviceDefinitionUdiDeviceIdentifierMarketDistribution extends Backb
 /** Unique Device Identifier (UDI) Barcode string */
 @FhirBackboneType({ path: 'DeviceDefinition.udiDeviceIdentifier' })
 export class DeviceDefinitionUdiDeviceIdentifier extends BackboneElement {
+  /**
+   * Creates a DeviceDefinitionUdiDeviceIdentifier.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceDefinitionUdiDeviceIdentifier>) {
     super(init);
   }
@@ -79,6 +89,11 @@ export class DeviceDefinitionUdiDeviceIdentifier extends BackboneElement {
 /** Regulatory identifier(s) associated with this device */
 @FhirBackboneType({ path: 'DeviceDefinition.regulatoryIdentifier' })
 export class DeviceDefinitionRegulatoryIdentifier extends BackboneElement {
+  /**
+   * Creates a DeviceDefinitionRegulatoryIdentifier.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceDefinitionRegulatoryIdentifier>) {
     super(init);
   }
@@ -115,6 +130,11 @@ export class DeviceDefinitionRegulatoryIdentifier extends BackboneElement {
 /** The name or names of the device as given by the manufacturer */
 @FhirBackboneType({ path: 'DeviceDefinition.deviceName' })
 export class DeviceDefinitionDeviceName extends BackboneElement {
+  /**
+   * Creates a DeviceDefinitionDeviceName.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceDefinitionDeviceName>) {
     super(init);
   }
@@ -141,6 +161,11 @@ export class DeviceDefinitionDeviceName extends BackboneElement {
 /** What kind of device or device system this is */
 @FhirBackboneType({ path: 'DeviceDefinition.classification' })
 export class DeviceDefinitionClassification extends BackboneElement {
+  /**
+   * Creates a DeviceDefinitionClassification.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceDefinitionClassification>) {
     super(init);
   }
@@ -165,6 +190,11 @@ export class DeviceDefinitionClassification extends BackboneElement {
 /** Identifies the standards, specifications, or formal guidances for the capabilities supported by the device */
 @FhirBackboneType({ path: 'DeviceDefinition.conformsTo' })
 export class DeviceDefinitionConformsTo extends BackboneElement {
+  /**
+   * Creates a DeviceDefinitionConformsTo.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceDefinitionConformsTo>) {
     super(init);
   }
@@ -205,6 +235,11 @@ export class DeviceDefinitionConformsTo extends BackboneElement {
 /** A device, part of the current one */
 @FhirBackboneType({ path: 'DeviceDefinition.hasPart' })
 export class DeviceDefinitionHasPart extends BackboneElement {
+  /**
+   * Creates a DeviceDefinitionHasPart.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceDefinitionHasPart>) {
     super(init);
   }
@@ -227,6 +262,11 @@ export class DeviceDefinitionHasPart extends BackboneElement {
 /** An organization that distributes the packaged device */
 @FhirBackboneType({ path: 'DeviceDefinition.packaging.distributor' })
 export class DeviceDefinitionPackagingDistributor extends BackboneElement {
+  /**
+   * Creates a DeviceDefinitionPackagingDistributor.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceDefinitionPackagingDistributor>) {
     super(init);
   }
@@ -244,6 +284,11 @@ export class DeviceDefinitionPackagingDistributor extends BackboneElement {
 /** Information about the packaging of the device, i.e. how the device is packaged */
 @FhirBackboneType({ path: 'DeviceDefinition.packaging' })
 export class DeviceDefinitionPackaging extends BackboneElement {
+  /**
+   * Creates a DeviceDefinitionPackaging.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceDefinitionPackaging>) {
     super(init);
   }
@@ -277,6 +322,11 @@ export class DeviceDefinitionPackaging extends BackboneElement {
 /** The version of the device or software */
 @FhirBackboneType({ path: 'DeviceDefinition.version' })
 export class DeviceDefinitionVersion extends BackboneElement {
+  /**
+   * Creates a DeviceDefinitionVersion.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceDefinitionVersion>) {
     super(init);
   }
@@ -298,6 +348,11 @@ export class DeviceDefinitionVersion extends BackboneElement {
 /** Inherent, essentially fixed, characteristics of this kind of device, e.g., time properties, size, etc */
 @FhirBackboneType({ path: 'DeviceDefinition.property' })
 export class DeviceDefinitionProperty extends BackboneElement {
+  /**
+   * Creates a DeviceDefinitionProperty.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceDefinitionProperty>) {
     super(init);
   }
@@ -348,6 +403,11 @@ export class DeviceDefinitionProperty extends BackboneElement {
 /** An associated device, attached to, used with, communicating with or linking a previous or new device model to the focal device */
 @FhirBackboneType({ path: 'DeviceDefinition.link' })
 export class DeviceDefinitionLink extends BackboneElement {
+  /**
+   * Creates a DeviceDefinitionLink.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceDefinitionLink>) {
     super(init);
   }
@@ -375,6 +435,11 @@ export class DeviceDefinitionLink extends BackboneElement {
 /** A substance used to create the material(s) of which the device is made */
 @FhirBackboneType({ path: 'DeviceDefinition.material' })
 export class DeviceDefinitionMaterial extends BackboneElement {
+  /**
+   * Creates a DeviceDefinitionMaterial.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceDefinitionMaterial>) {
     super(init);
   }
@@ -397,6 +462,11 @@ export class DeviceDefinitionMaterial extends BackboneElement {
 /** Information aimed at providing directions for the usage of this model of device */
 @FhirBackboneType({ path: 'DeviceDefinition.guideline' })
 export class DeviceDefinitionGuideline extends BackboneElement {
+  /**
+   * Creates a DeviceDefinitionGuideline.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceDefinitionGuideline>) {
     super(init);
   }
@@ -435,6 +505,11 @@ export class DeviceDefinitionGuideline extends BackboneElement {
 /** Tracking of latest field safety corrective action */
 @FhirBackboneType({ path: 'DeviceDefinition.correctiveAction' })
 export class DeviceDefinitionCorrectiveAction extends BackboneElement {
+  /**
+   * Creates a DeviceDefinitionCorrectiveAction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceDefinitionCorrectiveAction>) {
     super(init);
   }
@@ -464,6 +539,11 @@ export class DeviceDefinitionCorrectiveAction extends BackboneElement {
 /** Billing code or reference associated with the device */
 @FhirBackboneType({ path: 'DeviceDefinition.chargeItem' })
 export class DeviceDefinitionChargeItem extends BackboneElement {
+  /**
+   * Creates a DeviceDefinitionChargeItem.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceDefinitionChargeItem>) {
     super(init);
   }
@@ -494,8 +574,14 @@ export class DeviceDefinitionChargeItem extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/DeviceDefinition',
 })
 export class DeviceDefinition extends DomainResource {
+  /** Always 'DeviceDefinition', set by the constructor */
   declare readonly resourceType: 'DeviceDefinition';
 
+  /**
+   * Creates a DeviceDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceDefinition>) {
     super(init);
   }

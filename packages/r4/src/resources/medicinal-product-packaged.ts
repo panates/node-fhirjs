@@ -15,6 +15,11 @@ import { DomainResource } from './domain-resource.js';
 /** Batch numbering */
 @FhirBackboneType({ path: 'MedicinalProductPackaged.batchIdentifier' })
 export class MedicinalProductPackagedBatchIdentifier extends BackboneElement {
+  /**
+   * Creates a MedicinalProductPackagedBatchIdentifier.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductPackagedBatchIdentifier>) {
     super(init);
   }
@@ -31,6 +36,11 @@ export class MedicinalProductPackagedBatchIdentifier extends BackboneElement {
 /** A packaging item, as a contained for medicine, possibly with other packaging items within */
 @FhirBackboneType({ path: 'MedicinalProductPackaged.packageItem' })
 export class MedicinalProductPackagedPackageItem extends BackboneElement {
+  /**
+   * Creates a MedicinalProductPackagedPackageItem.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductPackagedPackageItem>) {
     super(init);
   }
@@ -108,8 +118,14 @@ export class MedicinalProductPackagedPackageItem extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/MedicinalProductPackaged',
 })
 export class MedicinalProductPackaged extends DomainResource {
+  /** Always 'MedicinalProductPackaged', set by the constructor */
   declare readonly resourceType: 'MedicinalProductPackaged';
 
+  /**
+   * Creates a MedicinalProductPackaged.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductPackaged>) {
     super(init);
   }

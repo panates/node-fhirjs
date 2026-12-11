@@ -13,8 +13,14 @@ import { DomainResource } from './domain-resource.js';
   url: 'http://hl7.org/fhir/StructureDefinition/ResearchSubject',
 })
 export class ResearchSubject extends DomainResource {
+  /** Always 'ResearchSubject', set by the constructor */
   declare readonly resourceType: 'ResearchSubject';
 
+  /**
+   * Creates a ResearchSubject.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ResearchSubject>) {
     super(init);
   }

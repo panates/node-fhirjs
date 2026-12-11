@@ -23,6 +23,11 @@ import { DomainResource } from './domain-resource.js';
 /** Prior or corollary claims */
 @FhirBackboneType({ path: 'ExplanationOfBenefit.related' })
 export class ExplanationOfBenefitRelated extends BackboneElement {
+  /**
+   * Creates an ExplanationOfBenefitRelated.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExplanationOfBenefitRelated>) {
     super(init);
   }
@@ -49,6 +54,11 @@ export class ExplanationOfBenefitRelated extends BackboneElement {
 /** Event information */
 @FhirBackboneType({ path: 'ExplanationOfBenefit.event' })
 export class ExplanationOfBenefitEvent extends BackboneElement {
+  /**
+   * Creates an ExplanationOfBenefitEvent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExplanationOfBenefitEvent>) {
     super(init);
   }
@@ -77,6 +87,11 @@ export class ExplanationOfBenefitEvent extends BackboneElement {
 /** Recipient of benefits payable */
 @FhirBackboneType({ path: 'ExplanationOfBenefit.payee' })
 export class ExplanationOfBenefitPayee extends BackboneElement {
+  /**
+   * Creates an ExplanationOfBenefitPayee.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExplanationOfBenefitPayee>) {
     super(init);
   }
@@ -108,6 +123,11 @@ export class ExplanationOfBenefitPayee extends BackboneElement {
 /** Care Team members */
 @FhirBackboneType({ path: 'ExplanationOfBenefit.careTeam' })
 export class ExplanationOfBenefitCareTeam extends BackboneElement {
+  /**
+   * Creates an ExplanationOfBenefitCareTeam.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExplanationOfBenefitCareTeam>) {
     super(init);
   }
@@ -154,6 +174,11 @@ export class ExplanationOfBenefitCareTeam extends BackboneElement {
 /** Supporting information */
 @FhirBackboneType({ path: 'ExplanationOfBenefit.supportingInfo' })
 export class ExplanationOfBenefitSupportingInfo extends BackboneElement {
+  /**
+   * Creates an ExplanationOfBenefitSupportingInfo.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExplanationOfBenefitSupportingInfo>) {
     super(init);
   }
@@ -233,6 +258,11 @@ export class ExplanationOfBenefitSupportingInfo extends BackboneElement {
 /** Pertinent diagnosis information */
 @FhirBackboneType({ path: 'ExplanationOfBenefit.diagnosis' })
 export class ExplanationOfBenefitDiagnosis extends BackboneElement {
+  /**
+   * Creates an ExplanationOfBenefitDiagnosis.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExplanationOfBenefitDiagnosis>) {
     super(init);
   }
@@ -292,6 +322,11 @@ export class ExplanationOfBenefitDiagnosis extends BackboneElement {
 /** Clinical procedures performed */
 @FhirBackboneType({ path: 'ExplanationOfBenefit.procedure' })
 export class ExplanationOfBenefitProcedure extends BackboneElement {
+  /**
+   * Creates an ExplanationOfBenefitProcedure.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExplanationOfBenefitProcedure>) {
     super(init);
   }
@@ -350,6 +385,11 @@ export class ExplanationOfBenefitProcedure extends BackboneElement {
 /** Patient insurance information */
 @FhirBackboneType({ path: 'ExplanationOfBenefit.insurance' })
 export class ExplanationOfBenefitInsurance extends BackboneElement {
+  /**
+   * Creates an ExplanationOfBenefitInsurance.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExplanationOfBenefitInsurance>) {
     super(init);
   }
@@ -377,6 +417,11 @@ export class ExplanationOfBenefitInsurance extends BackboneElement {
 /** Details of the event */
 @FhirBackboneType({ path: 'ExplanationOfBenefit.accident' })
 export class ExplanationOfBenefitAccident extends BackboneElement {
+  /**
+   * Creates an ExplanationOfBenefitAccident.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExplanationOfBenefitAccident>) {
     super(init);
   }
@@ -412,6 +457,11 @@ export class ExplanationOfBenefitAccident extends BackboneElement {
 /** Anatomical location */
 @FhirBackboneType({ path: 'ExplanationOfBenefit.item.bodySite' })
 export class ExplanationOfBenefitItemBodySite extends BackboneElement {
+  /**
+   * Creates an ExplanationOfBenefitItemBodySite.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExplanationOfBenefitItemBodySite>) {
     super(init);
   }
@@ -444,6 +494,11 @@ export class ExplanationOfBenefitItemBodySite extends BackboneElement {
 /** Adjudication results */
 @FhirBackboneType({ path: 'ExplanationOfBenefit.item.reviewOutcome' })
 export class ExplanationOfBenefitItemReviewOutcome extends BackboneElement {
+  /**
+   * Creates an ExplanationOfBenefitItemReviewOutcome.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExplanationOfBenefitItemReviewOutcome>) {
     super(init);
   }
@@ -482,6 +537,11 @@ export class ExplanationOfBenefitItemReviewOutcome extends BackboneElement {
 /** Adjudication details */
 @FhirBackboneType({ path: 'ExplanationOfBenefit.item.adjudication' })
 export class ExplanationOfBenefitItemAdjudication extends BackboneElement {
+  /**
+   * Creates an ExplanationOfBenefitItemAdjudication.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExplanationOfBenefitItemAdjudication>) {
     super(init);
   }
@@ -519,6 +579,11 @@ export class ExplanationOfBenefitItemAdjudication extends BackboneElement {
 /** Additional items */
 @FhirBackboneType({ path: 'ExplanationOfBenefit.item.detail.subDetail' })
 export class ExplanationOfBenefitItemDetailSubDetail extends BackboneElement {
+  /**
+   * Creates an ExplanationOfBenefitItemDetailSubDetail.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExplanationOfBenefitItemDetailSubDetail>) {
     super(init);
   }
@@ -640,6 +705,11 @@ export class ExplanationOfBenefitItemDetailSubDetail extends BackboneElement {
 /** Additional items */
 @FhirBackboneType({ path: 'ExplanationOfBenefit.item.detail' })
 export class ExplanationOfBenefitItemDetail extends BackboneElement {
+  /**
+   * Creates an ExplanationOfBenefitItemDetail.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExplanationOfBenefitItemDetail>) {
     super(init);
   }
@@ -765,6 +835,11 @@ export class ExplanationOfBenefitItemDetail extends BackboneElement {
 /** Product or service provided */
 @FhirBackboneType({ path: 'ExplanationOfBenefit.item' })
 export class ExplanationOfBenefitItem extends BackboneElement {
+  /**
+   * Creates an ExplanationOfBenefitItem.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExplanationOfBenefitItem>) {
     super(init);
   }
@@ -976,6 +1051,11 @@ export class ExplanationOfBenefitItem extends BackboneElement {
 /** Anatomical location */
 @FhirBackboneType({ path: 'ExplanationOfBenefit.addItem.bodySite' })
 export class ExplanationOfBenefitAddItemBodySite extends BackboneElement {
+  /**
+   * Creates an ExplanationOfBenefitAddItemBodySite.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExplanationOfBenefitAddItemBodySite>) {
     super(init);
   }
@@ -1008,6 +1088,11 @@ export class ExplanationOfBenefitAddItemBodySite extends BackboneElement {
 /** Insurer added line items */
 @FhirBackboneType({ path: 'ExplanationOfBenefit.addItem.detail.subDetail' })
 export class ExplanationOfBenefitAddItemDetailSubDetail extends BackboneElement {
+  /**
+   * Creates an ExplanationOfBenefitAddItemDetailSubDetail.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExplanationOfBenefitAddItemDetailSubDetail>) {
     super(init);
   }
@@ -1099,6 +1184,11 @@ export class ExplanationOfBenefitAddItemDetailSubDetail extends BackboneElement 
 /** Insurer added line items */
 @FhirBackboneType({ path: 'ExplanationOfBenefit.addItem.detail' })
 export class ExplanationOfBenefitAddItemDetail extends BackboneElement {
+  /**
+   * Creates an ExplanationOfBenefitAddItemDetail.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExplanationOfBenefitAddItemDetail>) {
     super(init);
   }
@@ -1194,6 +1284,11 @@ export class ExplanationOfBenefitAddItemDetail extends BackboneElement {
 /** Insurer added line items */
 @FhirBackboneType({ path: 'ExplanationOfBenefit.addItem' })
 export class ExplanationOfBenefitAddItem extends BackboneElement {
+  /**
+   * Creates an ExplanationOfBenefitAddItem.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExplanationOfBenefitAddItem>) {
     super(init);
   }
@@ -1385,6 +1480,11 @@ export class ExplanationOfBenefitAddItem extends BackboneElement {
 /** Adjudication totals */
 @FhirBackboneType({ path: 'ExplanationOfBenefit.total' })
 export class ExplanationOfBenefitTotal extends BackboneElement {
+  /**
+   * Creates an ExplanationOfBenefitTotal.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExplanationOfBenefitTotal>) {
     super(init);
   }
@@ -1409,6 +1509,11 @@ export class ExplanationOfBenefitTotal extends BackboneElement {
 /** Payment Details */
 @FhirBackboneType({ path: 'ExplanationOfBenefit.payment' })
 export class ExplanationOfBenefitPayment extends BackboneElement {
+  /**
+   * Creates an ExplanationOfBenefitPayment.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExplanationOfBenefitPayment>) {
     super(init);
   }
@@ -1454,6 +1559,11 @@ export class ExplanationOfBenefitPayment extends BackboneElement {
 /** Note concerning adjudication */
 @FhirBackboneType({ path: 'ExplanationOfBenefit.processNote' })
 export class ExplanationOfBenefitProcessNote extends BackboneElement {
+  /**
+   * Creates an ExplanationOfBenefitProcessNote.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExplanationOfBenefitProcessNote>) {
     super(init);
   }
@@ -1492,6 +1602,11 @@ export class ExplanationOfBenefitProcessNote extends BackboneElement {
 /** Benefit Summary */
 @FhirBackboneType({ path: 'ExplanationOfBenefit.benefitBalance.financial' })
 export class ExplanationOfBenefitBenefitBalanceFinancial extends BackboneElement {
+  /**
+   * Creates an ExplanationOfBenefitBenefitBalanceFinancial.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExplanationOfBenefitBenefitBalanceFinancial>) {
     super(init);
   }
@@ -1534,6 +1649,11 @@ export class ExplanationOfBenefitBenefitBalanceFinancial extends BackboneElement
 /** Balance by Benefit Category */
 @FhirBackboneType({ path: 'ExplanationOfBenefit.benefitBalance' })
 export class ExplanationOfBenefitBenefitBalance extends BackboneElement {
+  /**
+   * Creates an ExplanationOfBenefitBenefitBalance.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExplanationOfBenefitBenefitBalance>) {
     super(init);
   }
@@ -1607,8 +1727,14 @@ export class ExplanationOfBenefitBenefitBalance extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/ExplanationOfBenefit',
 })
 export class ExplanationOfBenefit extends DomainResource {
+  /** Always 'ExplanationOfBenefit', set by the constructor */
   declare readonly resourceType: 'ExplanationOfBenefit';
 
+  /**
+   * Creates an ExplanationOfBenefit.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExplanationOfBenefit>) {
     super(init);
   }

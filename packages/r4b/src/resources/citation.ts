@@ -25,6 +25,11 @@ import { DomainResource } from './domain-resource.js';
 /** A human-readable display of the citation */
 @FhirBackboneType({ path: 'Citation.summary' })
 export class CitationSummary extends BackboneElement {
+  /**
+   * Creates a CitationSummary.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CitationSummary>) {
     super(init);
   }
@@ -48,6 +53,11 @@ export class CitationSummary extends BackboneElement {
 /** The assignment to an organizing scheme */
 @FhirBackboneType({ path: 'Citation.classification' })
 export class CitationClassification extends BackboneElement {
+  /**
+   * Creates a CitationClassification.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CitationClassification>) {
     super(init);
   }
@@ -77,6 +87,11 @@ export class CitationClassification extends BackboneElement {
 /** An effective date or period for a status of the citation */
 @FhirBackboneType({ path: 'Citation.statusDate' })
 export class CitationStatusDate extends BackboneElement {
+  /**
+   * Creates a CitationStatusDate.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CitationStatusDate>) {
     super(init);
   }
@@ -105,6 +120,11 @@ export class CitationStatusDate extends BackboneElement {
 /** Artifact related to the Citation Resource */
 @FhirBackboneType({ path: 'Citation.relatesTo' })
 export class CitationRelatesTo extends BackboneElement {
+  /**
+   * Creates a CitationRelatesTo.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CitationRelatesTo>) {
     super(init);
   }
@@ -157,6 +177,11 @@ export class CitationRelatesTo extends BackboneElement {
 /** The defined version of the cited artifact */
 @FhirBackboneType({ path: 'Citation.citedArtifact.version' })
 export class CitationCitedArtifactVersion extends BackboneElement {
+  /**
+   * Creates a CitationCitedArtifactVersion.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CitationCitedArtifactVersion>) {
     super(init);
   }
@@ -174,6 +199,11 @@ export class CitationCitedArtifactVersion extends BackboneElement {
 /** An effective date or period for a status of the cited artifact */
 @FhirBackboneType({ path: 'Citation.citedArtifact.statusDate' })
 export class CitationCitedArtifactStatusDate extends BackboneElement {
+  /**
+   * Creates a CitationCitedArtifactStatusDate.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CitationCitedArtifactStatusDate>) {
     super(init);
   }
@@ -202,6 +232,11 @@ export class CitationCitedArtifactStatusDate extends BackboneElement {
 /** The title details of the article or artifact */
 @FhirBackboneType({ path: 'Citation.citedArtifact.title' })
 export class CitationCitedArtifactTitle extends BackboneElement {
+  /**
+   * Creates a CitationCitedArtifactTitle.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CitationCitedArtifactTitle>) {
     super(init);
   }
@@ -236,6 +271,11 @@ export class CitationCitedArtifactTitle extends BackboneElement {
 /** Summary of the article or artifact */
 @FhirBackboneType({ path: 'Citation.citedArtifact.abstract' })
 export class CitationCitedArtifactAbstract extends BackboneElement {
+  /**
+   * Creates a CitationCitedArtifactAbstract.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CitationCitedArtifactAbstract>) {
     super(init);
   }
@@ -274,6 +314,11 @@ export class CitationCitedArtifactAbstract extends BackboneElement {
 /** The component of the article or artifact */
 @FhirBackboneType({ path: 'Citation.citedArtifact.part' })
 export class CitationCitedArtifactPart extends BackboneElement {
+  /**
+   * Creates a CitationCitedArtifactPart.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CitationCitedArtifactPart>) {
     super(init);
   }
@@ -301,6 +346,11 @@ export class CitationCitedArtifactPart extends BackboneElement {
 /** The artifact related to the cited artifact */
 @FhirBackboneType({ path: 'Citation.citedArtifact.relatesTo' })
 export class CitationCitedArtifactRelatesTo extends BackboneElement {
+  /**
+   * Creates a CitationCitedArtifactRelatesTo.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CitationCitedArtifactRelatesTo>) {
     super(init);
   }
@@ -355,6 +405,11 @@ export class CitationCitedArtifactRelatesTo extends BackboneElement {
   path: 'Citation.citedArtifact.publicationForm.publishedIn',
 })
 export class CitationCitedArtifactPublicationFormPublishedIn extends BackboneElement {
+  /**
+   * Creates a CitationCitedArtifactPublicationFormPublishedIn.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<CitationCitedArtifactPublicationFormPublishedIn>,
   ) {
@@ -395,6 +450,11 @@ export class CitationCitedArtifactPublicationFormPublishedIn extends BackboneEle
   path: 'Citation.citedArtifact.publicationForm.periodicRelease.dateOfPublication',
 })
 export class CitationCitedArtifactPublicationFormPeriodicReleaseDateOfPublication extends BackboneElement {
+  /**
+   * Creates a CitationCitedArtifactPublicationFormPeriodicReleaseDateOfPublication.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<CitationCitedArtifactPublicationFormPeriodicReleaseDateOfPublication>,
   ) {
@@ -437,6 +497,11 @@ export class CitationCitedArtifactPublicationFormPeriodicReleaseDateOfPublicatio
   path: 'Citation.citedArtifact.publicationForm.periodicRelease',
 })
 export class CitationCitedArtifactPublicationFormPeriodicRelease extends BackboneElement {
+  /**
+   * Creates a CitationCitedArtifactPublicationFormPeriodicRelease.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<CitationCitedArtifactPublicationFormPeriodicRelease>,
   ) {
@@ -473,6 +538,11 @@ export class CitationCitedArtifactPublicationFormPeriodicRelease extends Backbon
 /** If multiple, used to represent alternative forms of the article that are not separate citations */
 @FhirBackboneType({ path: 'Citation.citedArtifact.publicationForm' })
 export class CitationCitedArtifactPublicationForm extends BackboneElement {
+  /**
+   * Creates a CitationCitedArtifactPublicationForm.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CitationCitedArtifactPublicationForm>) {
     super(init);
   }
@@ -540,6 +610,11 @@ export class CitationCitedArtifactPublicationForm extends BackboneElement {
 /** Used for any URL for the article or artifact cited */
 @FhirBackboneType({ path: 'Citation.citedArtifact.webLocation' })
 export class CitationCitedArtifactWebLocation extends BackboneElement {
+  /**
+   * Creates a CitationCitedArtifactWebLocation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CitationCitedArtifactWebLocation>) {
     super(init);
   }
@@ -565,6 +640,11 @@ export class CitationCitedArtifactWebLocation extends BackboneElement {
   path: 'Citation.citedArtifact.classification.whoClassified',
 })
 export class CitationCitedArtifactClassificationWhoClassified extends BackboneElement {
+  /**
+   * Creates a CitationCitedArtifactClassificationWhoClassified.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<CitationCitedArtifactClassificationWhoClassified>,
   ) {
@@ -597,6 +677,11 @@ export class CitationCitedArtifactClassificationWhoClassified extends BackboneEl
 /** The assignment to an organizing scheme */
 @FhirBackboneType({ path: 'Citation.citedArtifact.classification' })
 export class CitationCitedArtifactClassification extends BackboneElement {
+  /**
+   * Creates a CitationCitedArtifactClassification.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CitationCitedArtifactClassification>) {
     super(init);
   }
@@ -633,6 +718,11 @@ export class CitationCitedArtifactClassification extends BackboneElement {
   path: 'Citation.citedArtifact.contributorship.entry.affiliationInfo',
 })
 export class CitationCitedArtifactContributorshipEntryAffiliationInfo extends BackboneElement {
+  /**
+   * Creates a CitationCitedArtifactContributorshipEntryAffiliationInfo.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<CitationCitedArtifactContributorshipEntryAffiliationInfo>,
   ) {
@@ -659,6 +749,11 @@ export class CitationCitedArtifactContributorshipEntryAffiliationInfo extends Ba
   path: 'Citation.citedArtifact.contributorship.entry.contributionInstance',
 })
 export class CitationCitedArtifactContributorshipEntryContributionInstance extends BackboneElement {
+  /**
+   * Creates a CitationCitedArtifactContributorshipEntryContributionInstance.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<CitationCitedArtifactContributorshipEntryContributionInstance>,
   ) {
@@ -686,6 +781,11 @@ export class CitationCitedArtifactContributorshipEntryContributionInstance exten
 /** An individual entity named in the list */
 @FhirBackboneType({ path: 'Citation.citedArtifact.contributorship.entry' })
 export class CitationCitedArtifactContributorshipEntry extends BackboneElement {
+  /**
+   * Creates a CitationCitedArtifactContributorshipEntry.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CitationCitedArtifactContributorshipEntry>) {
     super(init);
   }
@@ -765,6 +865,11 @@ export class CitationCitedArtifactContributorshipEntry extends BackboneElement {
 /** Used to record a display of the author/contributor list without separate coding for each list member */
 @FhirBackboneType({ path: 'Citation.citedArtifact.contributorship.summary' })
 export class CitationCitedArtifactContributorshipSummary extends BackboneElement {
+  /**
+   * Creates a CitationCitedArtifactContributorshipSummary.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CitationCitedArtifactContributorshipSummary>) {
     super(init);
   }
@@ -808,6 +913,11 @@ export class CitationCitedArtifactContributorshipSummary extends BackboneElement
 /** Attribution of authors and other contributors */
 @FhirBackboneType({ path: 'Citation.citedArtifact.contributorship' })
 export class CitationCitedArtifactContributorship extends BackboneElement {
+  /**
+   * Creates a CitationCitedArtifactContributorship.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CitationCitedArtifactContributorship>) {
     super(init);
   }
@@ -832,6 +942,11 @@ export class CitationCitedArtifactContributorship extends BackboneElement {
 /** The article or artifact being described */
 @FhirBackboneType({ path: 'Citation.citedArtifact' })
 export class CitationCitedArtifact extends BackboneElement {
+  /**
+   * Creates a CitationCitedArtifact.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CitationCitedArtifact>) {
     super(init);
   }
@@ -916,8 +1031,14 @@ export class CitationCitedArtifact extends BackboneElement {
     "name.exists() implies name.matches('[A-Z]([A-Za-z0-9_]){0,254}')",
 })
 export class Citation extends DomainResource {
+  /** Always 'Citation', set by the constructor */
   declare readonly resourceType: 'Citation';
 
+  /**
+   * Creates a Citation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Citation>) {
     super(init);
   }

@@ -20,6 +20,11 @@ import { DomainResource } from './domain-resource.js';
 /** How a resource is related to the compartment */
 @FhirBackboneType({ path: 'CompartmentDefinition.resource' })
 export class CompartmentDefinitionResource extends BackboneElement {
+  /**
+   * Creates a CompartmentDefinitionResource.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CompartmentDefinitionResource>) {
     super(init);
   }
@@ -61,8 +66,14 @@ export class CompartmentDefinitionResource extends BackboneElement {
     "name.exists() implies name.matches('[A-Z]([A-Za-z0-9_]){0,254}')",
 })
 export class CompartmentDefinition extends DomainResource {
+  /** Always 'CompartmentDefinition', set by the constructor */
   declare readonly resourceType: 'CompartmentDefinition';
 
+  /**
+   * Creates a CompartmentDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CompartmentDefinition>) {
     super(init);
   }

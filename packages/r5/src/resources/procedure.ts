@@ -31,6 +31,11 @@ import { DomainResource } from './domain-resource.js';
     'onBehalfOf.exists() and actor.resolve().exists() implies actor.resolve().where($this is Practitioner or $this is PractitionerRole).empty()',
 })
 export class ProcedurePerformer extends BackboneElement {
+  /**
+   * Creates a ProcedurePerformer.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ProcedurePerformer>) {
     super(init);
   }
@@ -76,6 +81,11 @@ export class ProcedurePerformer extends BackboneElement {
 /** Manipulated, implanted, or removed device */
 @FhirBackboneType({ path: 'Procedure.focalDevice' })
 export class ProcedureFocalDevice extends BackboneElement {
+  /**
+   * Creates a ProcedureFocalDevice.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ProcedureFocalDevice>) {
     super(init);
   }
@@ -98,8 +108,14 @@ export class ProcedureFocalDevice extends BackboneElement {
 /** An action that is or was performed on or for a patient, practitioner, device, organization, or location. For example, this can be a physical intervention on a patient like an operation, or less invasive like long term services, counseling, or hypnotherapy. This can be a quality or safety inspection for a location, organization, or device. This can be an accreditation procedure on a practitioner for licensing. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Procedure' })
 export class Procedure extends DomainResource {
+  /** Always 'Procedure', set by the constructor */
   declare readonly resourceType: 'Procedure';
 
+  /**
+   * Creates a Procedure.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Procedure>) {
     super(init);
   }

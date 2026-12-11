@@ -21,6 +21,11 @@ import { DomainResource } from './domain-resource.js';
 /** Who performed event */
 @FhirBackboneType({ path: 'MedicationDispense.performer' })
 export class MedicationDispensePerformer extends BackboneElement {
+  /**
+   * Creates a MedicationDispensePerformer.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationDispensePerformer>) {
     super(init);
   }
@@ -56,6 +61,11 @@ export class MedicationDispensePerformer extends BackboneElement {
 /** Whether a substitution was performed on the dispense */
 @FhirBackboneType({ path: 'MedicationDispense.substitution' })
 export class MedicationDispenseSubstitution extends BackboneElement {
+  /**
+   * Creates a MedicationDispenseSubstitution.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationDispenseSubstitution>) {
     super(init);
   }
@@ -108,8 +118,14 @@ export class MedicationDispenseSubstitution extends BackboneElement {
     'whenHandedOver.empty() or whenPrepared.empty() or whenHandedOver >= whenPrepared',
 })
 export class MedicationDispense extends DomainResource {
+  /** Always 'MedicationDispense', set by the constructor */
   declare readonly resourceType: 'MedicationDispense';
 
+  /**
+   * Creates a MedicationDispense.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationDispense>) {
     super(init);
   }

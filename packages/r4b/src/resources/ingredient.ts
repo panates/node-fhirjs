@@ -23,6 +23,11 @@ import { DomainResource } from './domain-resource.js';
 /** An organization that manufactures this ingredient */
 @FhirBackboneType({ path: 'Ingredient.manufacturer' })
 export class IngredientManufacturer extends BackboneElement {
+  /**
+   * Creates an IngredientManufacturer.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<IngredientManufacturer>) {
     super(init);
   }
@@ -53,6 +58,11 @@ export class IngredientManufacturer extends BackboneElement {
 /** Strength expressed in terms of a reference substance */
 @FhirBackboneType({ path: 'Ingredient.substance.strength.referenceStrength' })
 export class IngredientSubstanceStrengthReferenceStrength extends BackboneElement {
+  /**
+   * Creates an IngredientSubstanceStrengthReferenceStrength.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<IngredientSubstanceStrengthReferenceStrength>) {
     super(init);
   }
@@ -103,6 +113,11 @@ export class IngredientSubstanceStrengthReferenceStrength extends BackboneElemen
 /** The quantity of substance, per presentation, or per volume or mass, and type of quantity */
 @FhirBackboneType({ path: 'Ingredient.substance.strength' })
 export class IngredientSubstanceStrength extends BackboneElement {
+  /**
+   * Creates an IngredientSubstanceStrength.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<IngredientSubstanceStrength>) {
     super(init);
   }
@@ -166,6 +181,11 @@ export class IngredientSubstanceStrength extends BackboneElement {
 /** The substance that comprises this ingredient */
 @FhirBackboneType({ path: 'Ingredient.substance' })
 export class IngredientSubstance extends BackboneElement {
+  /**
+   * Creates an IngredientSubstance.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<IngredientSubstance>) {
     super(init);
   }
@@ -199,8 +219,14 @@ export class IngredientSubstance extends BackboneElement {
     "(Ingredient.allergenicIndicator.where(value='true').count() + Ingredient.substance.code.reference.count())  < 2",
 })
 export class Ingredient extends DomainResource {
+  /** Always 'Ingredient', set by the constructor */
   declare readonly resourceType: 'Ingredient';
 
+  /**
+   * Creates an Ingredient.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Ingredient>) {
     super(init);
   }

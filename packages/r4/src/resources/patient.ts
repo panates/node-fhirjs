@@ -30,6 +30,11 @@ import { DomainResource } from './domain-resource.js';
     'name.exists() or telecom.exists() or address.exists() or organization.exists()',
 })
 export class PatientContact extends BackboneElement {
+  /**
+   * Creates a PatientContact.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PatientContact>) {
     super(init);
   }
@@ -80,6 +85,11 @@ export class PatientContact extends BackboneElement {
 /** A language which may be used to communicate with the patient about his or her health */
 @FhirBackboneType({ path: 'Patient.communication' })
 export class PatientCommunication extends BackboneElement {
+  /**
+   * Creates a PatientCommunication.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PatientCommunication>) {
     super(init);
   }
@@ -104,6 +114,11 @@ export class PatientCommunication extends BackboneElement {
 /** Link to another patient resource that concerns the same actual person */
 @FhirBackboneType({ path: 'Patient.link' })
 export class PatientLink extends BackboneElement {
+  /**
+   * Creates a PatientLink.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PatientLink>) {
     super(init);
   }
@@ -134,8 +149,14 @@ export class PatientLink extends BackboneElement {
 /** Demographics and other administrative information about an individual or animal receiving care or other health-related services. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Patient' })
 export class Patient extends DomainResource {
+  /** Always 'Patient', set by the constructor */
   declare readonly resourceType: 'Patient';
 
+  /**
+   * Creates a Patient.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Patient>) {
     super(init);
   }

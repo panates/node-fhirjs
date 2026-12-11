@@ -20,6 +20,11 @@ import { DomainResource } from './domain-resource.js';
 /** Computable version of the backing policy */
 @FhirBackboneType({ path: 'Consent.policyBasis' })
 export class ConsentPolicyBasis extends BackboneElement {
+  /**
+   * Creates a ConsentPolicyBasis.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConsentPolicyBasis>) {
     super(init);
   }
@@ -37,6 +42,11 @@ export class ConsentPolicyBasis extends BackboneElement {
 /** Consent Verified by patient or family */
 @FhirBackboneType({ path: 'Consent.verification' })
 export class ConsentVerification extends BackboneElement {
+  /**
+   * Creates a ConsentVerification.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConsentVerification>) {
     super(init);
   }
@@ -76,6 +86,11 @@ export class ConsentVerification extends BackboneElement {
 /** Who|what controlled by this provision (or group, by role) */
 @FhirBackboneType({ path: 'Consent.provision.actor' })
 export class ConsentProvisionActor extends BackboneElement {
+  /**
+   * Creates a ConsentProvisionActor.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConsentProvisionActor>) {
     super(init);
   }
@@ -110,6 +125,11 @@ export class ConsentProvisionActor extends BackboneElement {
 /** Data controlled by this provision */
 @FhirBackboneType({ path: 'Consent.provision.data' })
 export class ConsentProvisionData extends BackboneElement {
+  /**
+   * Creates a ConsentProvisionData.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConsentProvisionData>) {
     super(init);
   }
@@ -140,6 +160,11 @@ export class ConsentProvisionData extends BackboneElement {
 /** Constraints to the base Consent.policyRule/Consent.policy */
 @FhirBackboneType({ path: 'Consent.provision' })
 export class ConsentProvision extends BackboneElement {
+  /**
+   * Creates a ConsentProvision.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConsentProvision>) {
     super(init);
   }
@@ -244,8 +269,14 @@ export class ConsentProvision extends BackboneElement {
 /** A record of a healthcare consumer’s choices or choices made on their behalf by a third party, which permits or denies identified recipient(s) or recipient role(s) to perform one or more actions within a given policy context, for specific purposes and periods of time. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Consent' })
 export class Consent extends DomainResource {
+  /** Always 'Consent', set by the constructor */
   declare readonly resourceType: 'Consent';
 
+  /**
+   * Creates a Consent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Consent>) {
     super(init);
   }

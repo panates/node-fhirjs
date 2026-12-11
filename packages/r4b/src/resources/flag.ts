@@ -12,8 +12,14 @@ import { DomainResource } from './domain-resource.js';
 /** Prospective warnings of potential issues when providing care to the patient. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Flag' })
 export class Flag extends DomainResource {
+  /** Always 'Flag', set by the constructor */
   declare readonly resourceType: 'Flag';
 
+  /**
+   * Creates a Flag.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Flag>) {
     super(init);
   }

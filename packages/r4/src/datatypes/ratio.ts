@@ -15,6 +15,11 @@ import type { Quantity } from './quantity.js';
     '(numerator.empty() xor denominator.exists()) and (numerator.exists() or extension.exists())',
 })
 export class Ratio extends Element {
+  /**
+   * Creates a Ratio.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Ratio>) {
     super(init);
   }

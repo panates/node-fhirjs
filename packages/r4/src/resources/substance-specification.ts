@@ -15,6 +15,11 @@ import { DomainResource } from './domain-resource.js';
 /** Moiety, for structural modifications */
 @FhirBackboneType({ path: 'SubstanceSpecification.moiety' })
 export class SubstanceSpecificationMoiety extends BackboneElement {
+  /**
+   * Creates a SubstanceSpecificationMoiety.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceSpecificationMoiety>) {
     super(init);
   }
@@ -58,6 +63,11 @@ export class SubstanceSpecificationMoiety extends BackboneElement {
 /** General specifications for this substance, including how it is related to other substances */
 @FhirBackboneType({ path: 'SubstanceSpecification.property' })
 export class SubstanceSpecificationProperty extends BackboneElement {
+  /**
+   * Creates a SubstanceSpecificationProperty.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceSpecificationProperty>) {
     super(init);
   }
@@ -107,6 +117,11 @@ export class SubstanceSpecificationProperty extends BackboneElement {
   path: 'SubstanceSpecification.structure.isotope.molecularWeight',
 })
 export class SubstanceSpecificationStructureIsotopeMolecularWeight extends BackboneElement {
+  /**
+   * Creates a SubstanceSpecificationStructureIsotopeMolecularWeight.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<SubstanceSpecificationStructureIsotopeMolecularWeight>,
   ) {
@@ -129,6 +144,11 @@ export class SubstanceSpecificationStructureIsotopeMolecularWeight extends Backb
 /** Applicable for single substances that contain a radionuclide or a non-natural isotopic ratio */
 @FhirBackboneType({ path: 'SubstanceSpecification.structure.isotope' })
 export class SubstanceSpecificationStructureIsotope extends BackboneElement {
+  /**
+   * Creates a SubstanceSpecificationStructureIsotope.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceSpecificationStructureIsotope>) {
     super(init);
   }
@@ -160,6 +180,11 @@ export class SubstanceSpecificationStructureIsotope extends BackboneElement {
 /** Molecular structural representation */
 @FhirBackboneType({ path: 'SubstanceSpecification.structure.representation' })
 export class SubstanceSpecificationStructureRepresentation extends BackboneElement {
+  /**
+   * Creates a SubstanceSpecificationStructureRepresentation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceSpecificationStructureRepresentation>) {
     super(init);
   }
@@ -181,6 +206,11 @@ export class SubstanceSpecificationStructureRepresentation extends BackboneEleme
 /** Structural information */
 @FhirBackboneType({ path: 'SubstanceSpecification.structure' })
 export class SubstanceSpecificationStructure extends BackboneElement {
+  /**
+   * Creates a SubstanceSpecificationStructure.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceSpecificationStructure>) {
     super(init);
   }
@@ -239,6 +269,11 @@ export class SubstanceSpecificationStructure extends BackboneElement {
 /** Codes associated with the substance */
 @FhirBackboneType({ path: 'SubstanceSpecification.code' })
 export class SubstanceSpecificationCode extends BackboneElement {
+  /**
+   * Creates a SubstanceSpecificationCode.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceSpecificationCode>) {
     super(init);
   }
@@ -274,6 +309,11 @@ export class SubstanceSpecificationCode extends BackboneElement {
 /** Details of the official nature of this name */
 @FhirBackboneType({ path: 'SubstanceSpecification.name.official' })
 export class SubstanceSpecificationNameOfficial extends BackboneElement {
+  /**
+   * Creates a SubstanceSpecificationNameOfficial.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceSpecificationNameOfficial>) {
     super(init);
   }
@@ -295,6 +335,11 @@ export class SubstanceSpecificationNameOfficial extends BackboneElement {
 /** Names applicable to this substance */
 @FhirBackboneType({ path: 'SubstanceSpecification.name' })
 export class SubstanceSpecificationName extends BackboneElement {
+  /**
+   * Creates a SubstanceSpecificationName.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceSpecificationName>) {
     super(init);
   }
@@ -358,6 +403,11 @@ export class SubstanceSpecificationName extends BackboneElement {
 /** A link between this substance and another, with details of the relationship */
 @FhirBackboneType({ path: 'SubstanceSpecification.relationship' })
 export class SubstanceSpecificationRelationship extends BackboneElement {
+  /**
+   * Creates a SubstanceSpecificationRelationship.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceSpecificationRelationship>) {
     super(init);
   }
@@ -428,8 +478,14 @@ export class SubstanceSpecificationRelationship extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/SubstanceSpecification',
 })
 export class SubstanceSpecification extends DomainResource {
+  /** Always 'SubstanceSpecification', set by the constructor */
   declare readonly resourceType: 'SubstanceSpecification';
 
+  /**
+   * Creates a SubstanceSpecification.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceSpecification>) {
     super(init);
   }

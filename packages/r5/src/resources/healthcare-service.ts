@@ -14,6 +14,11 @@ import { DomainResource } from './domain-resource.js';
 /** Specific eligibility requirements required to use the service */
 @FhirBackboneType({ path: 'HealthcareService.eligibility' })
 export class HealthcareServiceEligibility extends BackboneElement {
+  /**
+   * Creates a HealthcareServiceEligibility.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<HealthcareServiceEligibility>) {
     super(init);
   }
@@ -28,13 +33,19 @@ export class HealthcareServiceEligibility extends BackboneElement {
   declare _comment?: Element;
 }
 
-/** The details of a healthcare service available at a location or in a catalog. In the case where there is a hierarchy of services (for example, Lab -> Pathology -> Wound Cultures), this can be represented using a set of linked HealthcareServices. */
+/** The details of a healthcare service available at a location or in a catalog. In the case where there is a hierarchy of services (for example, Lab -\> Pathology -\> Wound Cultures), this can be represented using a set of linked HealthcareServices. */
 @FhirResource({
   url: 'http://hl7.org/fhir/StructureDefinition/HealthcareService',
 })
 export class HealthcareService extends DomainResource {
+  /** Always 'HealthcareService', set by the constructor */
   declare readonly resourceType: 'HealthcareService';
 
+  /**
+   * Creates a HealthcareService.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<HealthcareService>) {
     super(init);
   }

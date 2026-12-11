@@ -16,6 +16,11 @@ import { DomainResource } from './domain-resource.js';
 /** The people who performed the procedure */
 @FhirBackboneType({ path: 'Procedure.performer' })
 export class ProcedurePerformer extends BackboneElement {
+  /**
+   * Creates a ProcedurePerformer.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ProcedurePerformer>) {
     super(init);
   }
@@ -55,6 +60,11 @@ export class ProcedurePerformer extends BackboneElement {
 /** Manipulated, implanted, or removed device */
 @FhirBackboneType({ path: 'Procedure.focalDevice' })
 export class ProcedureFocalDevice extends BackboneElement {
+  /**
+   * Creates a ProcedureFocalDevice.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ProcedureFocalDevice>) {
     super(init);
   }
@@ -77,8 +87,14 @@ export class ProcedureFocalDevice extends BackboneElement {
 /** An action that is or was performed on or for a patient. This can be a physical intervention like an operation, or less invasive like long term services, counseling, or hypnotherapy. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Procedure' })
 export class Procedure extends DomainResource {
+  /** Always 'Procedure', set by the constructor */
   declare readonly resourceType: 'Procedure';
 
+  /**
+   * Creates a Procedure.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Procedure>) {
     super(init);
   }

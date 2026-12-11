@@ -12,6 +12,11 @@ import { Element } from './element.js';
   expression: 'data.empty() or contentType.exists()',
 })
 export class Attachment extends Element {
+  /**
+   * Creates an Attachment.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Attachment>) {
     super(init);
   }
