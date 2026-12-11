@@ -66,15 +66,18 @@ export class MemoryStore implements FhirStore {
     search: async (type, query) => this._search(type, query),
   };
 
+  /** The same for every type: every interaction, every version kept, chains, ids accepted */
   capabilities(): StoreCapabilities {
     return CAPABILITIES;
   }
 
+  /** The current version; one with no `resource` when deleted; undefined when there never was one */
   async read(type: string, id: string): Promise<StoredResource | undefined> {
     await this._turn;
     return this._read(type, id);
   }
 
+  /** A version by its versionId; undefined when there is no such version */
   async vread(
     type: string,
     id: string,
@@ -84,6 +87,11 @@ export class MemoryStore implements FhirStore {
     return this._vread(type, id, versionId);
   }
 
+  /**
+   * Stores a new resource, with the id it has or a new UUID.
+   *
+   * @throws FhirServerError(409) when a resource with that id exists
+   */
   async create(
     type: string,
     resource: Record<string, any>,
@@ -92,6 +100,12 @@ export class MemoryStore implements FhirStore {
     return this._create(type, resource);
   }
 
+  /**
+   * Replaces a resource, or creates it when the id does not exist or was
+   * deleted.
+   *
+   * @throws FhirServerError(412) when `ifMatch` is not the current version
+   */
   async update(
     type: string,
     id: string,
@@ -102,6 +116,11 @@ export class MemoryStore implements FhirStore {
     return this._update(type, id, resource, ifMatch);
   }
 
+  /**
+   * Deletes a resource; undefined when there is none.
+   *
+   * @throws FhirServerError(412) when `ifMatch` is not the current version
+   */
   async delete(
     type: string,
     id: string,
@@ -111,6 +130,7 @@ export class MemoryStore implements FhirStore {
     return this._delete(type, id, ifMatch);
   }
 
+  /** Versions, newest first: of an instance, a type, or all (type undefined) */
   async history(
     type: string | undefined,
     id: string | undefined,
@@ -120,6 +140,7 @@ export class MemoryStore implements FhirStore {
     return this._history(type, id, query);
   }
 
+  /** The current resources of a type that match a search, a page of them */
   async search(
     type: string,
     query: SearchQuery,
@@ -128,6 +149,10 @@ export class MemoryStore implements FhirStore {
     return this._search(type, query);
   }
 
+  /**
+   * Runs `work` alone: other requests wait until it ends. Its writes are
+   * undone when it throws.
+   */
   async transaction<T>(work: (tx: FhirStore) => Promise<T>): Promise<T> {
     const before = this._turn;
     let end!: () => void;

@@ -7,6 +7,7 @@ import {
   invalidToken,
 } from './security.js';
 
+/** The options of a JwtAuthenticator */
 export interface JwtAuthenticatorOptions {
   /** The issuer of the tokens (the authorization server); one of them, when several */
   issuer: string | readonly string[];
@@ -24,6 +25,7 @@ export interface JwtAuthenticatorOptions {
   clockSkew?: number;
   /** The realm of the WWW-Authenticate challenge (default 'fhir') */
   realm?: string;
+  /** The fetch that reads the issuer's OpenID configuration and keys (default the global fetch) */
   fetch?: typeof fetch;
 }
 
@@ -33,13 +35,28 @@ export interface JwtAuthenticatorOptions {
  * context of its claims (patient, encounter, fhirUser).
  */
 export class JwtAuthenticator implements FhirAuthenticator {
+  /** The WWW-Authenticate challenge of a 401: 'Bearer realm="fhir"' */
   readonly challenge: string;
   private readonly _keys = new Map<string, JwksClient>();
 
-  constructor(readonly options: JwtAuthenticatorOptions) {
+  /** @param options - The issuer, the audience and how tokens are verified */
+  constructor(
+    /** The options it was made with */
+    readonly options: JwtAuthenticatorOptions,
+  ) {
     this.challenge = `Bearer realm="${options.realm ?? 'fhir'}"`;
   }
 
+  /**
+   * The caller of a request with a Bearer token.
+   *
+   * @param request - The HTTP request
+   * @param info - The server's base URL, the default audience
+   * @returns The principal of a valid token; undefined when the request has
+   *   no Bearer token
+   * @throws FhirServerError(401) when the token is not valid (signature,
+   *   issuer, audience, expiry)
+   */
   async authenticate(
     request: Request,
     info: FhirAuthenticationInfo,
@@ -97,16 +114,19 @@ function unverifiedIssuer(token: string): string | undefined {
   }
 }
 
+/** The options of an IntrospectionAuthenticator */
 export interface IntrospectionAuthenticatorOptions {
   /** The authorization server's introspection endpoint (RFC 7662) */
   endpoint: string;
   /** The server's own client at the authorization server */
   clientId: string;
+  /** The secret of that client, sent with HTTP Basic authentication */
   clientSecret: string;
   /** How long an answer is kept, in milliseconds (default 60 s; never past the token's exp) */
   cacheTtl?: number;
   /** The realm of the WWW-Authenticate challenge (default 'fhir') */
   realm?: string;
+  /** The fetch that calls the endpoint (default the global fetch) */
   fetch?: typeof fetch;
 }
 
@@ -116,17 +136,36 @@ export interface IntrospectionAuthenticatorOptions {
  * answers are kept a short time.
  */
 export class IntrospectionAuthenticator implements FhirAuthenticator {
+  /** The WWW-Authenticate challenge of a 401: 'Bearer realm="fhir"' */
   readonly challenge: string;
   private readonly _cache = new Map<
     string,
     { principal?: FhirPrincipal; until: number }
   >();
 
-  constructor(readonly options: IntrospectionAuthenticatorOptions) {
+  /**
+   * @param options - The endpoint, the server's client and the cache time
+   * @throws JwtError when the endpoint is not https (http is taken only for
+   *   localhost)
+   */
+  constructor(
+    /** The options it was made with */
+    readonly options: IntrospectionAuthenticatorOptions,
+  ) {
     checkHttps(options.endpoint, 'introspection endpoint');
     this.challenge = `Bearer realm="${options.realm ?? 'fhir'}"`;
   }
 
+  /**
+   * The caller of a request with a Bearer token, from the introspection
+   * answer (kept in a cache).
+   *
+   * @param request - The HTTP request
+   * @returns The principal of an active token; undefined when the request
+   *   has no Bearer token
+   * @throws FhirServerError(401) when the token is not active
+   * @throws Error when the endpoint does not answer 2xx with a JSON object
+   */
   async authenticate(request: Request): Promise<FhirPrincipal | undefined> {
     const token = bearerTokenOf(request);
     if (!token) return;

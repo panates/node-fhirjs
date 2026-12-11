@@ -10,6 +10,7 @@ import type {
 import type { SearchQuery } from './search-query.js';
 import type { FhirRequestContext } from './security.js';
 
+/** The stores of a RoutingStore */
 export interface RoutingStoreOptions {
   /** The store of the types that have none of their own in `routes`; it runs transactions */
   store?: FhirStore;
@@ -35,10 +36,16 @@ export interface RoutingStoreOptions {
  * ```
  */
 export class RoutingStore implements FhirStore {
+  /**
+   * Runs `work` in a transaction of the default store. The other stores can
+   * be read in it, and a write to them throws FhirServerError(400).
+   * Undefined when the default store has no transactions.
+   */
   readonly transaction?: FhirStore['transaction'];
   private readonly _default?: FhirStore;
   private readonly _routes: Record<string, FhirStore>;
 
+  /** @param options - The default store and the stores by type */
   constructor(options: RoutingStoreOptions) {
     this._default = options.store;
     this._routes = { ...options.routes };
@@ -69,6 +76,10 @@ export class RoutingStore implements FhirStore {
       : this._default;
   }
 
+  /**
+   * The capabilities of the type's store. Chains go only to the types of the
+   * same store.
+   */
   capabilities(type: string): StoreCapabilities | undefined {
     const store = this.storeOf(type);
     const caps = store?.capabilities(type);
@@ -82,6 +93,7 @@ export class RoutingStore implements FhirStore {
     };
   }
 
+  /** Reads from the type's store; throws FhirServerError(405) when it cannot */
   async read(
     type: string,
     id: string,
@@ -95,6 +107,7 @@ export class RoutingStore implements FhirStore {
     );
   }
 
+  /** Reads a version from the type's store; throws FhirServerError(405) when it cannot */
   async vread(
     type: string,
     id: string,
@@ -110,6 +123,7 @@ export class RoutingStore implements FhirStore {
     );
   }
 
+  /** Creates in the type's store; throws FhirServerError(405) when it cannot */
   async create(
     type: string,
     resource: Record<string, any>,
@@ -123,6 +137,7 @@ export class RoutingStore implements FhirStore {
     );
   }
 
+  /** Updates in the type's store; throws FhirServerError(405) when it cannot */
   async update(
     type: string,
     id: string,
@@ -140,6 +155,7 @@ export class RoutingStore implements FhirStore {
     );
   }
 
+  /** Deletes in the type's store; throws FhirServerError(405) when it cannot */
   async delete(
     type: string,
     id: string,
@@ -155,6 +171,7 @@ export class RoutingStore implements FhirStore {
     );
   }
 
+  /** Searches the type's store; throws FhirServerError(405) when it cannot */
   async search(
     type: string,
     query: SearchQuery,
@@ -168,6 +185,11 @@ export class RoutingStore implements FhirStore {
     );
   }
 
+  /**
+   * The history of the type's store; for the whole server (type undefined),
+   * the histories of all stores merged, newest first. Throws
+   * FhirServerError(405) when a store has no history.
+   */
   async history(
     type: string | undefined,
     id: string | undefined,
