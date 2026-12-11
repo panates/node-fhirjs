@@ -38,8 +38,14 @@ export const TRUE = Raw('true') as unknown as Cond;
 export const FALSE = Raw('false') as unknown as Cond;
 
 /**
- * A column of a row: its name, or an SQL expression of the row's alias
- * (`a => \`(select t.name from tests t where t.code = ${a}.code)\``)
+ * A column of a row: its name, or a function that gives an SQL expression
+ * on the row's alias.
+ *
+ * @example
+ * ```ts
+ * const testName: Column = a =>
+ *   `(select t.name from tests t where t.code = ${a}.code)`;
+ * ```
  */
 export type Column = string | ((alias: string) => string);
 
