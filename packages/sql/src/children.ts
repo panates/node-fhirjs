@@ -53,15 +53,30 @@ export interface SqlChild {
 
 /** A search parameter over the rows of a child */
 export interface ChildParam extends ParamSql {
+  /** The child's name (or path), the parameter on one of its rows, and the SQL that limits the rows */
   child: { name: string; param: ParamSql; where?: (alias: string) => string };
 }
 
 /**
  * A parameter answered from the rows of the child `name`: a resource
  * matches when one of its rows does, and has a value when one of its rows
- * has. `where` limits the rows (`a => \`${a}.system = 'phone'\``). Sorted by
- * the lowest of its rows' keys ascending, the highest descending. A child
- * of a child is named by its path: `addresses.lines`.
+ * has. Sorted by the lowest of its rows' keys ascending, the highest
+ * descending. Use it in the `params` of a `SqlStore` table only.
+ *
+ * @param name - The child, as named in the table's `children`; a child of
+ *   a child by its path: `addresses.lines`
+ * @param param - The parameter on one row of the child
+ * @param where - SQL that limits the rows, on the alias of a row
+ * @returns The parameter, which the store resolves
+ *
+ * @example
+ * ```ts
+ * const phone = child(
+ *   'telecoms',
+ *   token(code('value')),
+ *   a => `${a}.kind = 'phone'`,
+ * );
+ * ```
  */
 export function child(
   name: string,
@@ -79,6 +94,7 @@ export function child(
   };
 }
 
+/** The options of `childTable()` */
 export interface ChildTableOptions {
   /** The table, with its schema if need be */
   table: string;
@@ -123,7 +139,12 @@ const quoteKey = (row: Row, key: readonly string[]) =>
  * A child in a table with a foreign key to the parent's id. Writes match
  * the resource's rows to the table's by `key`: the same key is updated, a
  * new one inserted, one gone deleted. Without a key, the parent's rows are
- * deleted and inserted again.
+ * deleted and inserted again. The child's `write()` throws
+ * FhirServerError 422 when two rows of the resource have the same key.
+ *
+ * @param options - The table and how its rows map
+ * @returns The child, for a table's `children`
+ * @throws TypeError when `children` is given without `id`
  */
 export function childTable(options: ChildTableOptions): SqlChild {
   const { table, fk, key, id } = options;

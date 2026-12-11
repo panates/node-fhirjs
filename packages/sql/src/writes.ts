@@ -73,6 +73,14 @@ export function decimalValue(value: unknown): number | string | undefined {
   return isRaw(value) ? (value as any).rawJSON : (value as number);
 }
 
+/**
+ * The error (422, `not-supported`) for a written resource whose elements
+ * the database did not keep.
+ *
+ * @param type - The resource type
+ * @param paths - The elements lost, as `lostElements()` gives them
+ * @returns The error, to throw
+ */
 export function notKept(type: string, paths: string[]): FhirServerError {
   return new FhirServerError(
     422,

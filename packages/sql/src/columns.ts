@@ -33,26 +33,46 @@ import type { SqlDialect } from './dialect.js';
 /** An sqb condition */
 export type Cond = Serializable;
 
+/** A condition that always holds (`1 = 1`) */
 // comparisons, not boolean literals: Oracle has none before 23ai
 export const TRUE = Raw('1 = 1') as unknown as Cond;
+/** A condition that never holds (`1 = 0`) */
 export const FALSE = Raw('1 = 0') as unknown as Cond;
 
 /**
- * A column of a row: its name, or an SQL expression of the row's alias
- * (`a => \`(select t.name from tests t where t.code = ${a}.code)\``)
+ * A column of a row: its name, or a function that gives an SQL expression
+ * on the row's alias.
+ *
+ * @example
+ * ```ts
+ * const testName: Column = a =>
+ *   `(select t.name from tests t where t.code = ${a}.code)`;
+ * ```
  */
 export type Column = string | ((alias: string) => string);
 
 /** The parameters of a query, named p0, p1, ... */
 export class SqlParams {
+  /** The values of the parameters added so far, by name */
   readonly values: Record<string, unknown> = {};
   private _n = 0;
 
+  /**
+   * Adds a parameter for sqb's builder.
+   *
+   * @param value - The value of the parameter
+   * @returns The parameter, to use in a condition
+   */
   add(value: unknown) {
     return Param(this.name(value));
   }
 
-  /** A parameter's name, for SQL written as text (`:p3`) */
+  /**
+   * Adds a parameter for SQL written as text.
+   *
+   * @param value - The value of the parameter
+   * @returns Its name: `p3` for `:p3` in the SQL
+   */
   name(value: unknown): string {
     const name = `p${this._n++}`;
     this.values[name] = value;
@@ -62,8 +82,11 @@ export class SqlParams {
 
 /** Where a parameter is translated: the row's alias, the query's parameters, the dialect */
 export interface SqlContext {
+  /** The alias of the row in the query */
   alias: string;
+  /** The parameters of the query */
   params: SqlParams;
+  /** The SQL of the database */
   dialect: SqlDialect;
   /** The zone of the times in columns without one (the store's `timeZone`) */
   timeZone?: string;
@@ -108,6 +131,7 @@ function refuse(what: string): never {
 
 /** A code of a token: its system (none for a primitive code), and where it is */
 export interface Coding {
+  /** The code system; none for a primitive code */
   system?: string;
   /** The column it is in; none for a constant */
   column?: Column;
@@ -263,9 +287,11 @@ export interface DateSql {
   lo: string;
   /** The end of the range, the latest instant where it is open */
   hi: string;
+  /** The condition that the row has a value */
   present: Cond;
-  /** The earliest and the latest instant it has, null when it has none */
+  /** The earliest instant it has (the sort key ascending), null when it has none */
   first: string;
+  /** The latest instant it has (the sort key descending), null when it has none */
   last: string;
 }
 

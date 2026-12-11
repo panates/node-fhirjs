@@ -49,6 +49,7 @@ import {
 } from './mapping.js';
 import { type EmrSql, postgresSql } from './sql.js';
 
+/** The options of `EmrStore` */
 export interface EmrStoreOptions {
   /** An sqb client of the EMR's database */
   client: SqbClient;
@@ -56,7 +57,16 @@ export interface EmrStoreOptions {
   sql?: EmrSql;
 }
 
+/**
+ * The facade: a `SqlStore` over the EMR's tables, with Patient, Encounter
+ * and Observation read, searched and written.
+ */
 export class EmrStore extends SqlStore {
+  /**
+   * Describes the EMR's tables to the store.
+   *
+   * @param options - The client of the EMR's database, and its SQL
+   */
   constructor(options: EmrStoreOptions) {
     const sql = options.sql ?? postgresSql;
     super({

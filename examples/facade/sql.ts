@@ -5,7 +5,9 @@
  */
 import { oracle, postgres, type SqlDialect } from '@fhirjs/sql';
 
+/** The SQL of one of the EMR's databases, for the select lists and writes */
 export interface EmrSql {
+  /** The `@fhirjs/sql` dialect, for the store */
   readonly dialect: SqlDialect;
   /** A column as text */
   text(column: string): string;
@@ -40,11 +42,11 @@ export const postgresSql: EmrSql = {
 };
 
 /**
- * Oracle: booleans are NUMBER(1). sqb binds a Date as the process's wall
- * time: a date is the local midnight of its day, an instant the Date
- * itself, which the session (in the process's zone) reads back into the
- * instant.
+ * Oracle: booleans are NUMBER(1). A date is written as a Date at the local
+ * midnight of its day, an instant as a Date.
  */
+// sqb binds a Date as the process's wall time: the session (in the process's
+// zone) reads it back into the instant
 export const oracleSql: EmrSql = {
   dialect: oracle,
   text: c => `to_char(${c})`,

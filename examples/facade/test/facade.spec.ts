@@ -3,8 +3,8 @@
  * searches on a server over the facade (SQL) and on a server over the same
  * resources matched by FHIRPath (as the memory store matches) must find the
  * same resources, in the same order. Runs on PostgreSQL (FHIR_PG_URL,
- * postgres://postgres@localhost:5432/postgres) and Oracle (FHIR_ORA_URL,
- * oracle://user:password@host:1521/service), each skipped without its URL:
+ * `postgres://postgres@localhost:5432/postgres`) and Oracle (FHIR_ORA_URL,
+ * `oracle://user:password@host:1521/service`), each skipped without its URL:
  * the same tables, descriptions and searches on both.
  */
 import { FhirContext } from '@fhirjs/core';

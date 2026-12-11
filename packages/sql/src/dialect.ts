@@ -12,12 +12,18 @@ export interface DialectParams {
   name(value: unknown): string;
 }
 
+/**
+ * The SQL that differs from one database to another, as the store writes
+ * it: `postgres` and `oracle` are the two this package has. Most members
+ * take and give SQL text.
+ */
 export interface SqlDialect {
   /** sqb's name of the dialect, for SQL generated with sqb's builder */
   readonly name: 'postgres' | 'oracle';
   /**
-   * How sqb names the fields of a row: Oracle gives unquoted names upper-
-   * case (`NAME`), and the descriptions read them as written (`row.name`)
+   * How sqb names the fields of a row. `lowercase` for Oracle, which gives
+   * unquoted names in upper case (`NAME`): the descriptions read them as
+   * written (`row.name`).
    */
   readonly fieldNaming?: 'lowercase';
   /** Text with case and accents removed, as the memory store compares strings */
@@ -33,8 +39,9 @@ export interface SqlDialect {
   dayStart(expr: string): string;
   /** An instant plus some milliseconds or days */
   plus(expr: string, amount: number, unit: 'millisecond' | 'day'): string;
-  /** The instants before and after every other */
+  /** The instant before every other, for a period without a start */
   readonly minInstant: string;
+  /** The instant after every other, for a period without an end */
   readonly maxInstant: string;
   /** An expression as text */
   text(expr: string): string;
@@ -129,9 +136,10 @@ const PLAIN =
 /**
  * An instant as a Temporal.ZonedDateTime in a zone, which sqb binds through
  * TO_TIMESTAMP_TZ with its offset: a column without a zone keeps the wall
- * time of that zone, one with a zone the instant. sqb knows a Temporal value
- * by its tag and reads its text, so this needs no Temporal of its own.
+ * time of that zone, one with a zone the instant.
  */
+// sqb knows a Temporal value by its tag and reads its text, so this needs no
+// Temporal of its own
 function zoned(ms: number, timeZone: string) {
   const text = `${zonedText(ms, timeZone)}[${timeZone}]`;
   return {

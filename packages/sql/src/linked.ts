@@ -18,6 +18,7 @@ import type { SqlDialect } from './dialect.js';
 type Row = Record<string, any>;
 type Ctor = new (...args: any[]) => any;
 
+/** The options of `linked()` */
 export interface LinkedOptions {
   /** The order of a parent's rows: properties of the child's entity, `-` before one for descending */
   sort?: readonly string[];
@@ -123,6 +124,18 @@ export type LinkedChild = SqlChild & {
  * A link of more than one hop (`toMany(Care).toOne(Doctor)`, through a
  * table between) is read through the parent's entity, as sqb follows it,
  * and searched; it is not written (`rows` is refused).
+ *
+ * The child reads and writes with sqb's Repository on the store's
+ * connection, so it works only in a `SqlStore`.
+ *
+ * @param parent - The parent's entity class
+ * @param field - The name of its `toMany` link field
+ * @param options - The order of the rows, and how they are written
+ * @returns The child, for a table's `children`, with `column()`
+ * @throws TypeError when the store prepares the child (not when `linked()`
+ *   is called): `parent` is not an entity with the link `field`, the link
+ *   is not toMany, a link of more than one hop has `rows`, or a child
+ *   written by `key` has no primary key
  */
 export function linked(
   parent: Ctor,

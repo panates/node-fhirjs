@@ -5,13 +5,21 @@
  * deceased one, accents, results with and without a unit or an encounter).
  */
 
+/** The seed rows, by table; dates and instants as ISO text */
 export interface Rows {
+  /** The patients */
   patients: Record<string, unknown>[];
+  /** The patients' phones and emails */
   patient_telecoms: Record<string, unknown>[];
+  /** The patients' home and work addresses */
   patient_addresses: Record<string, unknown>[];
+  /** The encounters */
   encounters: Record<string, unknown>[];
+  /** The encounters' diagnoses */
   encounter_diagnoses: Record<string, unknown>[];
+  /** The lab tests, by code */
   lab_tests: Record<string, unknown>[];
+  /** The lab results */
   lab_results: Record<string, unknown>[];
 }
 
@@ -27,6 +35,11 @@ function random(seed: number): () => number {
 const hours = (iso: string, h: number) =>
   new Date(Date.parse(iso) + h * 3600_000).toISOString();
 
+/**
+ * The seed rows, the same on every call.
+ *
+ * @returns The rows of each table
+ */
 export function seedRows(): Rows {
   const rnd = random(42);
   const pick = <T>(xs: readonly T[]) => xs[Math.floor(rnd() * xs.length)];

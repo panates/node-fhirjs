@@ -1,36 +1,46 @@
-import { decimalValue, onlyElements, referenceId } from '@fhirjs/sql';
-import type { EmrSql } from './sql.js';
-
 /**
  * The rows of the EMR as FHIR resources, and back. Each select list gives the columns
  * as text where the driver would give a type of its own (dates, numbers, booleans),
  * so that the mapping does not depend on the driver; the SQL of that, and the
  * values a write binds, come from the database's EmrSql (sql.ts).
  */
+import { decimalValue, onlyElements, referenceId } from '@fhirjs/sql';
+import type { EmrSql } from './sql.js';
 
+/** The code system of LOINC: the lab tests */
 export const LOINC = 'http://loinc.org';
+/** The code system of UCUM: the units of the lab results */
 export const UCUM = 'http://unitsofmeasure.org';
+/** The code system of ICD-10: the diagnoses */
 export const ICD10 = 'http://hl7.org/fhir/sid/icd-10';
+/** The identifier system of the EMR's medical record numbers */
 export const MRN = 'urn:example:mrn';
+/** The identifier system of the national id numbers */
 export const NATIONAL_ID = 'urn:example:national-id';
+/** The code system of an encounter's class */
 export const ACT_CODE = 'http://terminology.hl7.org/CodeSystem/v3-ActCode';
+/** The code system of an observation's category */
 export const CATEGORY =
   'http://terminology.hl7.org/CodeSystem/observation-category';
+/** The code system of a lab result's flag (high, low, normal) */
 export const INTERPRETATION =
   'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation';
 
+/** The EMR's genders (M, F, O, U) to FHIR's */
 export const GENDER: Record<string, string> = {
   M: 'male',
   F: 'female',
   O: 'other',
   U: 'unknown',
 };
+/** The EMR's encounter statuses to FHIR's */
 export const ENCOUNTER_STATUS: Record<string, string> = {
   planned: 'planned',
   in_progress: 'in-progress',
   finished: 'finished',
   cancelled: 'cancelled',
 };
+/** The EMR's encounter kinds to the code and display of FHIR's class */
 export const ENCOUNTER_CLASS: Record<string, [string, string]> = {
   inpatient: ['IMP', 'inpatient encounter'],
   outpatient: ['AMB', 'ambulatory'],
@@ -55,6 +65,12 @@ const compact = <T extends Record<string, any>>(o: T): T => {
   return o;
 };
 
+/**
+ * The select list of a patient's row.
+ *
+ * @param sql - The database's SQL
+ * @returns The list, on the alias of the row
+ */
 export const patientColumns = (sql: EmrSql) => (a: string) => `
   ${sql.text(`${a}.id`)} as id, ${a}.mrn, ${a}.national_id, ${a}.first_name, ${a}.middle_name,
   ${a}.last_name, ${a}.gender, ${sql.date(`${a}.birth_date`)} as birth_date,
@@ -66,13 +82,25 @@ export const telecomColumns = (a: string) => `${a}.kind, ${a}.value`;
 
 /** A patient's addresses, home then work: read by addresses.ts */
 export interface AddressRow {
+  /** The address's use */
   kind: 'home' | 'work';
+  /** The first line of the address */
   line: string | null;
+  /** The city */
   city: string | null;
+  /** The postal code */
   postal_code: string | null;
+  /** The country */
   country: string | null;
 }
 
+/**
+ * A patient's row to its Patient.
+ *
+ * @param r - The row, as `patientColumns` selects it
+ * @param children - The rows of `telecoms` and `addresses`
+ * @returns The Patient
+ */
 export function patientOf(
   r: Row,
   children: Record<string, Row[]>,
@@ -108,12 +136,25 @@ export function patientOf(
   });
 }
 
+/**
+ * The select list of an encounter's row.
+ *
+ * @param sql - The database's SQL
+ * @returns The list, on the alias of the row
+ */
 export const encounterColumns = (sql: EmrSql) => (a: string) => `
   ${sql.text(`${a}.id`)} as id, ${a}.encounter_no, ${sql.text(`${a}.patient_id`)} as patient_id, ${a}.kind,
   ${a}.status, ${sql.instant(`${a}.admitted_at`)} as admitted_at,
   ${sql.instant(`${a}.discharged_at`)} as discharged_at, ${a}.department, ${a}.physician,
   ${sql.instant(`${a}.updated_at`)} as updated_at`;
 
+/**
+ * An encounter's row to its Encounter.
+ *
+ * @param r - The row, as `encounterColumns` selects it
+ * @param children - The rows of `diagnoses`
+ * @returns The Encounter
+ */
 export function encounterOf(
   r: Row,
   children: Record<string, Row[]>,
@@ -141,6 +182,13 @@ export function encounterOf(
   });
 }
 
+/**
+ * The select list of a lab result's row, with the test's name from
+ * `lab_tests`.
+ *
+ * @param sql - The database's SQL
+ * @returns The list, on the alias of the row
+ */
 export const observationColumns = (sql: EmrSql) => (a: string) => `
   ${sql.text(`${a}.id`)} as id, ${sql.text(`${a}.patient_id`)} as patient_id,
   ${sql.text(`${a}.encounter_id`)} as encounter_id, ${a}.test_code,
@@ -160,6 +208,12 @@ const quantity = (value: number | null, unit: string | null) =>
         code: unit,
       });
 
+/**
+ * A lab result's row to its Observation.
+ *
+ * @param r - The row, as `observationColumns` selects it
+ * @returns The Observation
+ */
 export function observationOf(r: Row): Record<string, any> {
   return compact({
     resourceType: 'Observation',
@@ -221,6 +275,13 @@ const codingOf = (concept: any, system: string): string | undefined =>
 const dated = (value: string | undefined, of: (v: string) => unknown) =>
   value ? of(value) : null;
 
+/**
+ * A Patient to the columns of its row, for writes.
+ *
+ * @param sql - The database's SQL, for the values a write binds
+ * @returns The table's `row()`, which throws FhirServerError 422 for an
+ *   element the table does not keep
+ */
 export const patientRow =
   (sql: EmrSql) =>
   (r: Row): Row => {
@@ -251,6 +312,14 @@ export const patientRow =
     };
   };
 
+/**
+ * An Encounter to the columns of its row, for writes.
+ *
+ * @param sql - The database's SQL, for the values a write binds
+ * @returns The table's `row()`, which throws FhirServerError 422 for an
+ *   element the table does not keep or a subject that is not a Patient of
+ *   this server
+ */
 export const encounterRow =
   (sql: EmrSql) =>
   (r: Row): Row => {
@@ -311,6 +380,14 @@ export function addressRows(r: Row): AddressRow[] {
   }));
 }
 
+/**
+ * An Observation to the columns of its row, for writes.
+ *
+ * @param sql - The database's SQL, for the values a write binds
+ * @returns The table's `row()`, which throws FhirServerError 422 for an
+ *   element the table does not keep or a reference that is not to this
+ *   server
+ */
 export const observationRow =
   (sql: EmrSql) =>
   (r: Row): Row => {

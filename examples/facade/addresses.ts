@@ -8,6 +8,11 @@ import { FhirServerError } from '@fhirjs/server';
 import type { SqlChild } from '@fhirjs/sql';
 import { addressRows } from './mapping.js';
 
+/**
+ * The `addresses` child of the Patient table: reads and writes the rows of
+ * `patient_addresses`, and joins them for searches. A write throws
+ * FhirServerError 422 for two addresses of the same use.
+ */
 export const addresses: SqlChild = {
   async read(parentIds, db) {
     if (!parentIds.length) return new Map();

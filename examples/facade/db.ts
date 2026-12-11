@@ -1,7 +1,7 @@
 /**
  * The EMR's database for the tests: its tables made and seeded on
  * PostgreSQL (FHIR_PG_URL, a schema of its own) or Oracle (FHIR_ORA_URL,
- * oracle://user:password@host:1521/service, the user's own schema).
+ * `oracle://user:password@host:1521/service`, the user's own schema).
  */
 import '@sqb/oracle';
 import '@sqb/postgres';
@@ -11,8 +11,11 @@ import { SqbClient } from '@sqb/connect';
 import { seedRows } from './seed.js';
 import { type EmrSql, oracleSql, postgresSql } from './sql.js';
 
+/** One of the EMR's databases, for the tests */
 export interface EmrDatabase {
+  /** Which database it is */
   name: 'postgres' | 'oracle';
+  /** Its SQL, for the store */
   sql: EmrSql;
   /** Makes the EMR's tables with the seed rows; a client of them */
   setUp(): Promise<{ client: SqbClient; tearDown(): Promise<void> }>;
