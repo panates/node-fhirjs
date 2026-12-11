@@ -1,6 +1,6 @@
 /**
  * The databases the specs run on: PostgreSQL with FHIR_PG_URL, Oracle with
- * FHIR_ORA_URL (oracle://user:password@host:1521/service). A spec runs once
+ * FHIR_ORA_URL (`oracle://user:password@host:1521/service`). A spec runs once
  * for each database it has a URL for; what differs between them (column
  * types, literals, the SQL of a description's select list) comes from here.
  */
