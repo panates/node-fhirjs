@@ -22,7 +22,7 @@ const outcome = (code: string, diagnostics: string) => ({
 
 export class TestFhirServer {
   readonly requests: RecordedRequest[] = [];
-  /** type/id -> versions (JSON), the last current; null: deleted */
+  /** Versions (JSON) by `type/id`, the last current; null: deleted */
   readonly store = new Map<string, (Record<string, any> | null)[]>();
   /** Answer create and update without a body (Prefer: return=minimal servers) */
   minimal = false;

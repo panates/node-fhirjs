@@ -1,5 +1,5 @@
 /**
- * The client's Bulk Data export, against @fhirjs/server's $export: the
+ * The client's Bulk Data export, against `@fhirjs/server`'s $export: the
  * kick-off, the wait as Retry-After says, the files as resources; a group,
  * the caller's token, a signed URL read without it, a cancel; a status
  * asked too often (429), an abort, lines split across chunks.
