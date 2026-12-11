@@ -1,5 +1,6 @@
 import { JwtError } from './jwt-error.js';
 
+/** Options of {@link JwksClient} */
 export interface JwksClientOptions {
   /** Where the JWK Set is: the authorization server's jwks_uri */
   jwksUri?: string;
@@ -17,12 +18,15 @@ export interface JwksClientOptions {
    * them again each time.
    */
   minRefetchInterval?: number;
+  /** The fetch to use (default: the global one) */
   fetch?: typeof fetch;
 }
 
 /** The header fields a key is chosen by */
 export interface JwkSelector {
+  /** The key's id; any key when not given */
   kid?: string;
+  /** The algorithm the token is signed with */
   alg: string;
 }
 
@@ -37,13 +41,22 @@ export class JwksClient {
   private _reading?: Promise<JsonWebKey[]>;
   private _jwksUri?: string;
 
+  /**
+   * @param options - Where the keys are, and how long they are kept
+   * @throws `TypeError` when neither `jwksUri` nor `issuer` is given
+   */
   constructor(readonly options: JwksClientOptions) {
     if (!options.jwksUri && !options.issuer)
       throw new TypeError('JwksClient: jwksUri or issuer is needed');
     this._jwksUri = options.jwksUri;
   }
 
-  /** The keys of the set; read again when `reload`, or when kept too long */
+  /**
+   * The keys of the set. They are read again when `reload` is true, or when
+   * they were kept longer than `cacheTtl`.
+   *
+   * @throws `JwtError` with code `key` when the set cannot be read
+   */
   async keys(reload = false): Promise<JsonWebKey[]> {
     const ttl = this.options.cacheTtl ?? 3_600_000;
     if (this._keys && !reload && Date.now() - this._readAt < ttl)
@@ -53,9 +66,14 @@ export class JwksClient {
   }
 
   /**
-   * The key a token's header names: by kid (when it has one) and an alg the
-   * key is not limited away from; never a key for encryption. Reads the set
-   * again once when it has none, at most every minRefetchInterval.
+   * The key a token's header names: the key with its kid (when it has one)
+   * whose alg, when the key has one, is the header's alg. A key for
+   * encryption is never given. When the set has no such key, it is read again
+   * once, at most every `minRefetchInterval`.
+   *
+   * @param header - The kid and alg of the token's header
+   * @returns The key, or undefined when the set has none
+   * @throws `JwtError` with code `key` when the set cannot be read
    */
   async keyFor(header: JwkSelector): Promise<JsonWebKey | undefined> {
     const pick = (keys: JsonWebKey[]) =>
@@ -100,7 +118,15 @@ export class JwksClient {
   }
 }
 
-/** https only, but for this machine (development) */
+/**
+ * Checks that a URL is https. Plain http is taken only for this machine
+ * (`localhost`, `127.0.0.1`, `[::1]`), for development.
+ *
+ * @param url - The URL to check
+ * @param what - What the URL is, for the error message
+ * @returns The URL
+ * @throws `JwtError` with code `key` when the URL is not https
+ */
 export function checkHttps(url: string, what: string): string {
   const u = new URL(url);
   const local =
