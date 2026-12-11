@@ -17,6 +17,11 @@ import { DomainResource } from './domain-resource.js';
 /** A product specific contact, person (in a role), or an organization */
 @FhirBackboneType({ path: 'MedicinalProductDefinition.contact' })
 export class MedicinalProductDefinitionContact extends BackboneElement {
+  /**
+   * Creates a MedicinalProductDefinitionContact.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductDefinitionContact>) {
     super(init);
   }
@@ -45,6 +50,11 @@ export class MedicinalProductDefinitionContact extends BackboneElement {
 /** Coding words or phrases of the name */
 @FhirBackboneType({ path: 'MedicinalProductDefinition.name.namePart' })
 export class MedicinalProductDefinitionNameNamePart extends BackboneElement {
+  /**
+   * Creates a MedicinalProductDefinitionNameNamePart.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductDefinitionNameNamePart>) {
     super(init);
   }
@@ -70,6 +80,11 @@ export class MedicinalProductDefinitionNameNamePart extends BackboneElement {
 /** Country and jurisdiction where the name applies */
 @FhirBackboneType({ path: 'MedicinalProductDefinition.name.countryLanguage' })
 export class MedicinalProductDefinitionNameCountryLanguage extends BackboneElement {
+  /**
+   * Creates a MedicinalProductDefinitionNameCountryLanguage.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductDefinitionNameCountryLanguage>) {
     super(init);
   }
@@ -113,6 +128,11 @@ export class MedicinalProductDefinitionNameCountryLanguage extends BackboneEleme
 /** The product's name, including full name and possibly coded parts */
 @FhirBackboneType({ path: 'MedicinalProductDefinition.name' })
 export class MedicinalProductDefinitionName extends BackboneElement {
+  /**
+   * Creates a MedicinalProductDefinitionName.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductDefinitionName>) {
     super(init);
   }
@@ -153,6 +173,11 @@ export class MedicinalProductDefinitionName extends BackboneElement {
 /** Reference to another product, e.g. for linking authorised to investigational product */
 @FhirBackboneType({ path: 'MedicinalProductDefinition.crossReference' })
 export class MedicinalProductDefinitionCrossReference extends BackboneElement {
+  /**
+   * Creates a MedicinalProductDefinitionCrossReference.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductDefinitionCrossReference>) {
     super(init);
   }
@@ -182,6 +207,11 @@ export class MedicinalProductDefinitionCrossReference extends BackboneElement {
 /** A manufacturing or administrative process for the medicinal product */
 @FhirBackboneType({ path: 'MedicinalProductDefinition.operation' })
 export class MedicinalProductDefinitionOperation extends BackboneElement {
+  /**
+   * Creates a MedicinalProductDefinitionOperation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductDefinitionOperation>) {
     super(init);
   }
@@ -223,6 +253,11 @@ export class MedicinalProductDefinitionOperation extends BackboneElement {
 /** Key product features such as "sugar free", "modified release" */
 @FhirBackboneType({ path: 'MedicinalProductDefinition.characteristic' })
 export class MedicinalProductDefinitionCharacteristic extends BackboneElement {
+  /**
+   * Creates a MedicinalProductDefinitionCharacteristic.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductDefinitionCharacteristic>) {
     super(init);
   }
@@ -267,8 +302,14 @@ export class MedicinalProductDefinitionCharacteristic extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/MedicinalProductDefinition',
 })
 export class MedicinalProductDefinition extends DomainResource {
+  /** Always 'MedicinalProductDefinition', set by the constructor */
   declare readonly resourceType: 'MedicinalProductDefinition';
 
+  /**
+   * Creates a MedicinalProductDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductDefinition>) {
     super(init);
   }

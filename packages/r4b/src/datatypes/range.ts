@@ -13,6 +13,11 @@ import type { Quantity } from './quantity.js';
   expression: 'low.empty() or high.empty() or (low <= high)',
 })
 export class Range extends Element {
+  /**
+   * Creates a Range.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Range>) {
     super(init);
   }

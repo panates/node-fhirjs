@@ -16,6 +16,11 @@ import { DomainResource } from './domain-resource.js';
 /** How device is being used */
 @FhirBackboneType({ path: 'DeviceUsage.adherence' })
 export class DeviceUsageAdherence extends BackboneElement {
+  /**
+   * Creates a DeviceUsageAdherence.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceUsageAdherence>) {
     super(init);
   }
@@ -47,8 +52,14 @@ export class DeviceUsageAdherence extends BackboneElement {
 /** A record of a device being used by a patient where the record is the result of a report from the patient or a clinician. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/DeviceUsage' })
 export class DeviceUsage extends DomainResource {
+  /** Always 'DeviceUsage', set by the constructor */
   declare readonly resourceType: 'DeviceUsage';
 
+  /**
+   * Creates a DeviceUsage.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceUsage>) {
     super(init);
   }

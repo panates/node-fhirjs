@@ -9,6 +9,11 @@ import { Element } from './element.js';
   url: 'http://hl7.org/fhir/StructureDefinition/ContactDetail',
 })
 export class ContactDetail extends Element {
+  /**
+   * Creates a ContactDetail.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ContactDetail>) {
     super(init);
   }

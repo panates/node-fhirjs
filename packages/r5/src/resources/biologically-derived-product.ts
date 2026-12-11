@@ -17,6 +17,11 @@ import { DomainResource } from './domain-resource.js';
 /** How this product was collected */
 @FhirBackboneType({ path: 'BiologicallyDerivedProduct.collection' })
 export class BiologicallyDerivedProductCollection extends BackboneElement {
+  /**
+   * Creates a BiologicallyDerivedProductCollection.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<BiologicallyDerivedProductCollection>) {
     super(init);
   }
@@ -45,6 +50,11 @@ export class BiologicallyDerivedProductCollection extends BackboneElement {
 /** A property that is specific to this BiologicallyDerviedProduct instance */
 @FhirBackboneType({ path: 'BiologicallyDerivedProduct.property' })
 export class BiologicallyDerivedProductProperty extends BackboneElement {
+  /**
+   * Creates a BiologicallyDerivedProductProperty.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<BiologicallyDerivedProductProperty>) {
     super(init);
   }
@@ -106,8 +116,14 @@ export class BiologicallyDerivedProductProperty extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/BiologicallyDerivedProduct',
 })
 export class BiologicallyDerivedProduct extends DomainResource {
+  /** Always 'BiologicallyDerivedProduct', set by the constructor */
   declare readonly resourceType: 'BiologicallyDerivedProduct';
 
+  /**
+   * Creates a BiologicallyDerivedProduct.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<BiologicallyDerivedProduct>) {
     super(init);
   }

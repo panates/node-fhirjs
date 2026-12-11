@@ -27,6 +27,11 @@ import { DomainResource } from './domain-resource.js';
 /** Set of qualified values for observation results */
 @FhirBackboneType({ path: 'ObservationDefinition.qualifiedValue' })
 export class ObservationDefinitionQualifiedValue extends BackboneElement {
+  /**
+   * Creates an ObservationDefinitionQualifiedValue.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ObservationDefinitionQualifiedValue>) {
     super(init);
   }
@@ -122,6 +127,11 @@ export class ObservationDefinitionQualifiedValue extends BackboneElement {
     "permittedUnit.exists() implies (permittedDataType = 'Quantity').exists()",
 })
 export class ObservationDefinitionComponent extends BackboneElement {
+  /**
+   * Creates an ObservationDefinitionComponent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ObservationDefinitionComponent>) {
     super(init);
   }
@@ -185,8 +195,14 @@ export class ObservationDefinitionComponent extends BackboneElement {
     "permittedUnit.exists() implies (permittedDataType = 'Quantity').exists()",
 })
 export class ObservationDefinition extends DomainResource {
+  /** Always 'ObservationDefinition', set by the constructor */
   declare readonly resourceType: 'ObservationDefinition';
 
+  /**
+   * Creates an ObservationDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ObservationDefinition>) {
     super(init);
   }

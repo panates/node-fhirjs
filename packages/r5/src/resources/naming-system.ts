@@ -25,6 +25,11 @@ import { DomainResource } from './domain-resource.js';
 /** Unique identifiers used for system */
 @FhirBackboneType({ path: 'NamingSystem.uniqueId' })
 export class NamingSystemUniqueId extends BackboneElement {
+  /**
+   * Creates a NamingSystemUniqueId.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<NamingSystemUniqueId>) {
     super(init);
   }
@@ -99,8 +104,14 @@ export class NamingSystemUniqueId extends BackboneElement {
     "uniqueId.where(authoritative = 'true').select(type.toString() & period.start.toString() & period.end.toString()).isDistinct()",
 })
 export class NamingSystem extends DomainResource {
+  /** Always 'NamingSystem', set by the constructor */
   declare readonly resourceType: 'NamingSystem';
 
+  /**
+   * Creates a NamingSystem.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<NamingSystem>) {
     super(init);
   }

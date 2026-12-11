@@ -10,6 +10,11 @@ import type { Range } from './range.js';
 /** Reference range of possible or expected values */
 @FhirBackboneType({ path: 'SubstanceAmount.referenceRange' })
 export class SubstanceAmountReferenceRange extends Element {
+  /**
+   * Creates a SubstanceAmountReferenceRange.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceAmountReferenceRange>) {
     super(init);
   }
@@ -28,6 +33,11 @@ export class SubstanceAmountReferenceRange extends Element {
   url: 'http://hl7.org/fhir/StructureDefinition/SubstanceAmount',
 })
 export class SubstanceAmount extends BackboneElement {
+  /**
+   * Creates a SubstanceAmount.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceAmount>) {
     super(init);
   }

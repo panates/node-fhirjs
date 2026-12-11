@@ -64,6 +64,11 @@ export class ProfileBuilder {
   private readonly byId = new Map<string, any>();
   private readonly children = new Map<string, any[]>();
 
+  /**
+   * @param model - The model the types are registered in
+   * @param sd - The StructureDefinition, with its snapshot
+   * @param warn - Called with a message for each part it skips or cannot check
+   */
   constructor(
     private readonly model: FhirModel,
     private readonly sd: any,

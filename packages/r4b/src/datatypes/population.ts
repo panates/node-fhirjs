@@ -8,6 +8,11 @@ import type { Range } from './range.js';
 /** Base StructureDefinition for Population Type: A populatioof people with some set of grouping criteria. */
 @FhirComplexType({ url: 'http://hl7.org/fhir/StructureDefinition/Population' })
 export class Population extends BackboneElement {
+  /**
+   * Creates a Population.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Population>) {
     super(init);
   }

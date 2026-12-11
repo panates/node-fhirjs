@@ -56,6 +56,11 @@ import type { UsageContext } from './usage-context.js';
 /** Element values that are used to distinguish the slices */
 @FhirBackboneType({ path: 'ElementDefinition.slicing.discriminator' })
 export class ElementDefinitionSlicingDiscriminator extends Element {
+  /**
+   * Creates an ElementDefinitionSlicingDiscriminator.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ElementDefinitionSlicingDiscriminator>) {
     super(init);
   }
@@ -82,6 +87,11 @@ export class ElementDefinitionSlicingDiscriminator extends Element {
 /** This element is sliced - slices follow */
 @FhirBackboneType({ path: 'ElementDefinition.slicing' })
 export class ElementDefinitionSlicing extends Element {
+  /**
+   * Creates an ElementDefinitionSlicing.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ElementDefinitionSlicing>) {
     super(init);
   }
@@ -121,6 +131,11 @@ export class ElementDefinitionSlicing extends Element {
 /** Base definition information for tools */
 @FhirBackboneType({ path: 'ElementDefinition.base' })
 export class ElementDefinitionBase extends Element {
+  /**
+   * Creates an ElementDefinitionBase.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ElementDefinitionBase>) {
     super(init);
   }
@@ -159,6 +174,11 @@ export class ElementDefinitionBase extends Element {
     "(code='Reference' or code = 'canonical' or code = 'CodeableReference') or targetProfile.empty()",
 })
 export class ElementDefinitionType extends Element {
+  /**
+   * Creates an ElementDefinitionType.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ElementDefinitionType>) {
     super(init);
   }
@@ -225,6 +245,11 @@ export class ElementDefinitionType extends Element {
 /** Example value (as defined for type) */
 @FhirBackboneType({ path: 'ElementDefinition.example' })
 export class ElementDefinitionExample extends Element {
+  /**
+   * Creates an ElementDefinitionExample.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ElementDefinitionExample>) {
     super(init);
   }
@@ -587,6 +612,11 @@ export class ElementDefinitionExample extends Element {
   expression: "(severity = 'error') implies suppress.empty()",
 })
 export class ElementDefinitionConstraint extends Element {
+  /**
+   * Creates an ElementDefinitionConstraint.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ElementDefinitionConstraint>) {
     super(init);
   }
@@ -642,6 +672,11 @@ export class ElementDefinitionConstraint extends Element {
 /** Additional Bindings - more rules about the binding */
 @FhirBackboneType({ path: 'ElementDefinition.binding.additional' })
 export class ElementDefinitionBindingAdditional extends Element {
+  /**
+   * Creates an ElementDefinitionBindingAdditional.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ElementDefinitionBindingAdditional>) {
     super(init);
   }
@@ -705,6 +740,11 @@ export class ElementDefinitionBindingAdditional extends Element {
   expression: 'description.exists() or valueSet.exists()',
 })
 export class ElementDefinitionBinding extends Element {
+  /**
+   * Creates an ElementDefinitionBinding.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ElementDefinitionBinding>) {
     super(init);
   }
@@ -744,6 +784,11 @@ export class ElementDefinitionBinding extends Element {
 /** Map element to another set of definitions */
 @FhirBackboneType({ path: 'ElementDefinition.mapping' })
 export class ElementDefinitionMapping extends Element {
+  /**
+   * Creates an ElementDefinitionMapping.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ElementDefinitionMapping>) {
     super(init);
   }
@@ -902,6 +947,11 @@ export class ElementDefinitionMapping extends Element {
   expression: 'mustHaveValue.value implies valueAlternatives.empty()',
 })
 export class ElementDefinition extends BackboneType {
+  /**
+   * Creates an ElementDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ElementDefinition>) {
     super(init);
   }

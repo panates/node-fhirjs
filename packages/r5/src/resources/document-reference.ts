@@ -24,6 +24,11 @@ import { DomainResource } from './domain-resource.js';
 /** Attests to accuracy of the document */
 @FhirBackboneType({ path: 'DocumentReference.attester' })
 export class DocumentReferenceAttester extends BackboneElement {
+  /**
+   * Creates a DocumentReferenceAttester.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DocumentReferenceAttester>) {
     super(init);
   }
@@ -61,6 +66,11 @@ export class DocumentReferenceAttester extends BackboneElement {
 /** Relationships to other documents */
 @FhirBackboneType({ path: 'DocumentReference.relatesTo' })
 export class DocumentReferenceRelatesTo extends BackboneElement {
+  /**
+   * Creates a DocumentReferenceRelatesTo.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DocumentReferenceRelatesTo>) {
     super(init);
   }
@@ -90,6 +100,11 @@ export class DocumentReferenceRelatesTo extends BackboneElement {
 /** Content profile rules for the document */
 @FhirBackboneType({ path: 'DocumentReference.content.profile' })
 export class DocumentReferenceContentProfile extends BackboneElement {
+  /**
+   * Creates a DocumentReferenceContentProfile.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DocumentReferenceContentProfile>) {
     super(init);
   }
@@ -139,6 +154,11 @@ export class DocumentReferenceContentProfile extends BackboneElement {
 /** Document referenced */
 @FhirBackboneType({ path: 'DocumentReference.content' })
 export class DocumentReferenceContent extends BackboneElement {
+  /**
+   * Creates a DocumentReferenceContent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DocumentReferenceContent>) {
     super(init);
   }
@@ -175,8 +195,14 @@ export class DocumentReferenceContent extends BackboneElement {
     'practiceSetting.empty() or context.where(resolve() is Encounter).empty()',
 })
 export class DocumentReference extends DomainResource {
+  /** Always 'DocumentReference', set by the constructor */
   declare readonly resourceType: 'DocumentReference';
 
+  /**
+   * Creates a DocumentReference.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DocumentReference>) {
     super(init);
   }

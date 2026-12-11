@@ -47,6 +47,11 @@ import { Resource } from './resource.js';
   expression: 'text.`div`.exists()',
 })
 export class DomainResource extends Resource {
+  /**
+   * Creates a DomainResource.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DomainResource>) {
     super(init);
   }

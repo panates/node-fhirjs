@@ -18,6 +18,11 @@ import { DomainResource } from './domain-resource.js';
 /** Link to a resource that concerns the same actual person */
 @FhirBackboneType({ path: 'Person.link' })
 export class PersonLink extends BackboneElement {
+  /**
+   * Creates a PersonLink.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PersonLink>) {
     super(init);
   }
@@ -45,8 +50,14 @@ export class PersonLink extends BackboneElement {
 /** Demographics and administrative information about a person independent of a specific health-related context. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Person' })
 export class Person extends DomainResource {
+  /** Always 'Person', set by the constructor */
   declare readonly resourceType: 'Person';
 
+  /**
+   * Creates a Person.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Person>) {
     super(init);
   }

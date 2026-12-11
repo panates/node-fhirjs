@@ -22,6 +22,11 @@ import type { Quantity } from './quantity.js';
     'lowNumerator.empty() or highNumerator.empty() or (lowNumerator <= highNumerator)',
 })
 export class RatioRange extends Element {
+  /**
+   * Creates a RatioRange.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RatioRange>) {
     super(init);
   }

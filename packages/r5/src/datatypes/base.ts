@@ -8,6 +8,11 @@ import { FhirComplexType } from '@fhirjs/core';
   abstract: true,
 })
 export class Base {
+  /**
+   * Creates a Base.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Base>) {
     if (init) Object.assign(this, init);
   }

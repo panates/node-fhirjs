@@ -65,7 +65,7 @@ function checkOperation(raw: unknown, i: number): Operation {
   return op;
 }
 
-/** The tokens of a JSON Pointer ('/name/0/given' -> ['name', '0', 'given']) */
+/** The tokens of a JSON Pointer (`'/name/0/given'` gives `['name', '0', 'given']`) */
 function pointer(
   path: string,
   bad: (why: string) => Error = m => new PatchError(m),

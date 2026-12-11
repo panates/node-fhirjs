@@ -14,6 +14,11 @@ import type { Identifier } from './identifier.js';
     "reference.startsWith('#').not() or (reference.substring(1).trace('url') in %rootResource.contained.id.trace('ids'))",
 })
 export class Reference extends Element {
+  /**
+   * Creates a Reference.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Reference>) {
     super(init);
   }

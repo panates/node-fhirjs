@@ -10,6 +10,11 @@ import type { Reference } from './reference.js';
 /** Base StructureDefinition for Identifier Type: An identifier - identifies some entity uniquely and unambiguously. Typically this is used for business identifiers. */
 @FhirComplexType({ url: 'http://hl7.org/fhir/StructureDefinition/Identifier' })
 export class Identifier extends Element {
+  /**
+   * Creates an Identifier.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Identifier>) {
     super(init);
   }

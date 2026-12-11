@@ -22,6 +22,11 @@ import { DomainResource } from './domain-resource.js';
 /** Who or what participated in the activities related to the family member history and how they were involved */
 @FhirBackboneType({ path: 'FamilyMemberHistory.participant' })
 export class FamilyMemberHistoryParticipant extends BackboneElement {
+  /**
+   * Creates a FamilyMemberHistoryParticipant.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<FamilyMemberHistoryParticipant>) {
     super(init);
   }
@@ -58,6 +63,11 @@ export class FamilyMemberHistoryParticipant extends BackboneElement {
 /** Condition that the related person had */
 @FhirBackboneType({ path: 'FamilyMemberHistory.condition' })
 export class FamilyMemberHistoryCondition extends BackboneElement {
+  /**
+   * Creates a FamilyMemberHistoryCondition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<FamilyMemberHistoryCondition>) {
     super(init);
   }
@@ -113,6 +123,11 @@ export class FamilyMemberHistoryCondition extends BackboneElement {
 /** Procedures that the related person had */
 @FhirBackboneType({ path: 'FamilyMemberHistory.procedure' })
 export class FamilyMemberHistoryProcedure extends BackboneElement {
+  /**
+   * Creates a FamilyMemberHistoryProcedure.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<FamilyMemberHistoryProcedure>) {
     super(init);
   }
@@ -193,8 +208,14 @@ export class FamilyMemberHistoryProcedure extends BackboneElement {
   expression: 'age.empty() or deceased.empty()',
 })
 export class FamilyMemberHistory extends DomainResource {
+  /** Always 'FamilyMemberHistory', set by the constructor */
   declare readonly resourceType: 'FamilyMemberHistory';
 
+  /**
+   * Creates a FamilyMemberHistory.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<FamilyMemberHistory>) {
     super(init);
   }

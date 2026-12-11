@@ -7,6 +7,7 @@ export type FhirStoreInteraction =
 
 /** What a store declares for a resource type */
 export interface StoreCapabilities {
+  /** The interactions it answers for the type */
   interactions: readonly FhirStoreInteraction[];
   /**
    * 'all': every version is kept (vread, history); 'current': the current
@@ -37,7 +38,9 @@ export interface StoreCapabilities {
 
 /** A resource as a store keeps it */
 export interface StoredResource {
+  /** The resource type */
   type: string;
+  /** The logical id */
   id: string;
   /** Its JSON form, with id and meta; undefined for a deleted resource */
   resource?: Record<string, any>;
@@ -49,9 +52,11 @@ export interface StoredResource {
 
 /** A version written: how it came to be */
 export interface StoredVersion extends StoredResource {
+  /** The HTTP method that wrote it: POST to create, PUT to update, DELETE to delete */
   method: 'POST' | 'PUT' | 'DELETE';
 }
 
+/** What a history asks of a store: since when, and which page */
 export interface HistoryQuery {
   /** _since: versions written at or after this instant */
   since?: string;
@@ -63,7 +68,9 @@ export interface HistoryQuery {
 
 /** A page of results, and how many there are in all when the store knows */
 export interface StorePage<T> {
+  /** The results of the page */
   items: T[];
+  /** How many there are in all; undefined when the store does not know */
   total?: number;
 }
 
@@ -89,6 +96,7 @@ export interface FhirStore {
     id: string,
     context?: FhirRequestContext,
   ): Promise<StoredResource | undefined>;
+  /** A version of a resource by its versionId; undefined when there is no such version */
   vread?(
     type: string,
     id: string,

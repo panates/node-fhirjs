@@ -17,6 +17,11 @@ import { DomainResource } from './domain-resource.js';
 /** The physical feature of a specimen */
 @FhirBackboneType({ path: 'Specimen.feature' })
 export class SpecimenFeature extends BackboneElement {
+  /**
+   * Creates a SpecimenFeature.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SpecimenFeature>) {
     super(init);
   }
@@ -41,6 +46,11 @@ export class SpecimenFeature extends BackboneElement {
 /** Collection details */
 @FhirBackboneType({ path: 'Specimen.collection' })
 export class SpecimenCollection extends BackboneElement {
+  /**
+   * Creates a SpecimenCollection.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SpecimenCollection>) {
     super(init);
   }
@@ -127,6 +137,11 @@ export class SpecimenCollection extends BackboneElement {
 /** Processing and processing step details */
 @FhirBackboneType({ path: 'Specimen.processing' })
 export class SpecimenProcessing extends BackboneElement {
+  /**
+   * Creates a SpecimenProcessing.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SpecimenProcessing>) {
     super(init);
   }
@@ -163,6 +178,11 @@ export class SpecimenProcessing extends BackboneElement {
 /** Direct container of specimen (tube/slide, etc.) */
 @FhirBackboneType({ path: 'Specimen.container' })
 export class SpecimenContainer extends BackboneElement {
+  /**
+   * Creates a SpecimenContainer.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SpecimenContainer>) {
     super(init);
   }
@@ -183,8 +203,14 @@ export class SpecimenContainer extends BackboneElement {
 /** A sample to be used for analysis. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Specimen' })
 export class Specimen extends DomainResource {
+  /** Always 'Specimen', set by the constructor */
   declare readonly resourceType: 'Specimen';
 
+  /**
+   * Creates a Specimen.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Specimen>) {
     super(init);
   }

@@ -37,6 +37,11 @@ import { DomainResource } from './domain-resource.js';
   expression: 'genomeAssembly.exists() xor sequence.exists()',
 })
 export class MolecularSequenceRelativeStartingSequence extends BackboneElement {
+  /**
+   * Creates a MolecularSequenceRelativeStartingSequence.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MolecularSequenceRelativeStartingSequence>) {
     super(init);
   }
@@ -120,6 +125,11 @@ export class MolecularSequenceRelativeStartingSequence extends BackboneElement {
 /** Changes in sequence from the starting sequence */
 @FhirBackboneType({ path: 'MolecularSequence.relative.edit' })
 export class MolecularSequenceRelativeEdit extends BackboneElement {
+  /**
+   * Creates a MolecularSequenceRelativeEdit.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MolecularSequenceRelativeEdit>) {
     super(init);
   }
@@ -148,6 +158,11 @@ export class MolecularSequenceRelativeEdit extends BackboneElement {
 /** A sequence defined relative to another sequence */
 @FhirBackboneType({ path: 'MolecularSequence.relative' })
 export class MolecularSequenceRelative extends BackboneElement {
+  /**
+   * Creates a MolecularSequenceRelative.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MolecularSequenceRelative>) {
     super(init);
   }
@@ -191,8 +206,14 @@ export class MolecularSequenceRelative extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/MolecularSequence',
 })
 export class MolecularSequence extends DomainResource {
+  /** Always 'MolecularSequence', set by the constructor */
   declare readonly resourceType: 'MolecularSequence';
 
+  /**
+   * Creates a MolecularSequence.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MolecularSequence>) {
     super(init);
   }

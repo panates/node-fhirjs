@@ -12,6 +12,11 @@ import type { Quantity } from './quantity.js';
   url: 'http://hl7.org/fhir/StructureDefinition/ProdCharacteristic',
 })
 export class ProdCharacteristic extends BackboneElement {
+  /**
+   * Creates a ProdCharacteristic.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ProdCharacteristic>) {
     super(init);
   }

@@ -35,6 +35,11 @@ import { DomainResource } from './domain-resource.js';
   expression: "operator = 'exists' implies (answer is Boolean)",
 })
 export class QuestionnaireItemEnableWhen extends BackboneElement {
+  /**
+   * Creates a QuestionnaireItemEnableWhen.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<QuestionnaireItemEnableWhen>) {
     super(init);
   }
@@ -44,7 +49,7 @@ export class QuestionnaireItemEnableWhen extends BackboneElement {
   declare question: string;
   declare _question?: Element;
 
-  /** exists | = | != | > | < | >= | <= */
+  /** exists | = | != | \> | \< | \>= | \<= */
   @FhirElement({
     type: 'code',
     min: 1,
@@ -189,6 +194,11 @@ export class QuestionnaireItemEnableWhen extends BackboneElement {
 /** Permitted answer */
 @FhirBackboneType({ path: 'Questionnaire.item.answerOption' })
 export class QuestionnaireItemAnswerOption extends BackboneElement {
+  /**
+   * Creates a QuestionnaireItemAnswerOption.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<QuestionnaireItemAnswerOption>) {
     super(init);
   }
@@ -279,6 +289,11 @@ export class QuestionnaireItemAnswerOption extends BackboneElement {
 /** Initial value(s) when item is first rendered */
 @FhirBackboneType({ path: 'Questionnaire.item.initial' })
 export class QuestionnaireItemInitial extends BackboneElement {
+  /**
+   * Creates a QuestionnaireItemInitial.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<QuestionnaireItemInitial>) {
     super(init);
   }
@@ -511,6 +526,11 @@ export class QuestionnaireItemInitial extends BackboneElement {
   expression: 'repeats=true or initial.count() <= 1',
 })
 export class QuestionnaireItem extends BackboneElement {
+  /**
+   * Creates a QuestionnaireItem.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<QuestionnaireItem>) {
     super(init);
   }
@@ -633,8 +653,14 @@ export class QuestionnaireItem extends BackboneElement {
   expression: 'descendants().linkId.isDistinct()',
 })
 export class Questionnaire extends DomainResource {
+  /** Always 'Questionnaire', set by the constructor */
   declare readonly resourceType: 'Questionnaire';
 
+  /**
+   * Creates a Questionnaire.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Questionnaire>) {
     super(init);
   }

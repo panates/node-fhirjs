@@ -7,6 +7,11 @@ import type { Quantity } from './quantity.js';
 /** Base StructureDefinition for SampledData Type: A series of measurements taken by a device, with upper and lower limits. There may be more than one dimension in the data. */
 @FhirComplexType({ url: 'http://hl7.org/fhir/StructureDefinition/SampledData' })
 export class SampledData extends Element {
+  /**
+   * Creates a SampledData.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SampledData>) {
     super(init);
   }

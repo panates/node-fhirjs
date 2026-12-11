@@ -18,11 +18,15 @@ import { type FhirPathModel, SYSTEM_TYPE_OF_PRIMITIVE } from './model.js';
 
 /** A problem the checker found, with its place in the expression */
 export interface FhirPathIssue {
+  /** What is wrong */
   message: string;
+  /** Where the problem starts in the expression (0-based) */
   start: number;
+  /** Where the problem ends in the expression (exclusive) */
   end: number;
 }
 
+/** Options of a check: the types of its input and variables */
 export interface FhirPathCheckOptions {
   /**
    * The type of the input: 'Patient', 'Patient.contact', 'string', or the
@@ -284,11 +288,12 @@ const KIND_OF_SYSTEM: Record<string, Kind> = {
 /**
  * The pairs of kinds (left, right) an operator takes, as evaluation has them:
  * arithmetic and ordering fail at run time on other pairs. A string on one
- * side of a date is read as a date.
- *
- * Equality (=, ~ and their negations) is not here: it never fails, and the
- * HL7 suites take values of different types as valid operands that are not
- * equal (name.first() = 'Peter' is false).
+ * side of a date is read as a date. Equality (=, ~ and their negations) is
+ * not here: it never fails.
+ */
+/*
+ * Equality is left out because the HL7 suites take values of different types
+ * as valid operands that are not equal (name.first() = 'Peter' is false).
  */
 const PAIRS: Record<string, ReadonlySet<string>> = {};
 const pairs = (ops: string[], list: string) => {

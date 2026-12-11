@@ -14,8 +14,14 @@ import { DomainResource } from './domain-resource.js';
 /** The technical details of an endpoint that can be used for electronic services, such as for web services providing XDS.b or a REST endpoint for another FHIR server. This may include any security context information. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Endpoint' })
 export class Endpoint extends DomainResource {
+  /** Always 'Endpoint', set by the constructor */
   declare readonly resourceType: 'Endpoint';
 
+  /**
+   * Creates an Endpoint.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Endpoint>) {
     super(init);
   }

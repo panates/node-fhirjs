@@ -13,6 +13,11 @@ import { DomainResource } from './domain-resource.js';
 /** The channel on which to report matches to the criteria */
 @FhirBackboneType({ path: 'Subscription.channel' })
 export class SubscriptionChannel extends BackboneElement {
+  /**
+   * Creates a SubscriptionChannel.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubscriptionChannel>) {
     super(init);
   }
@@ -56,8 +61,14 @@ export class SubscriptionChannel extends BackboneElement {
 /** The subscription resource is used to define a push-based subscription from a server to another system. Once a subscription is registered with the server, the server checks every resource that is created or updated, and if the resource matches the given criteria, it sends a message on the defined "channel" so that another system can take an appropriate action. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Subscription' })
 export class Subscription extends DomainResource {
+  /** Always 'Subscription', set by the constructor */
   declare readonly resourceType: 'Subscription';
 
+  /**
+   * Creates a Subscription.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Subscription>) {
     super(init);
   }

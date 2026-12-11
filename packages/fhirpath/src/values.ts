@@ -7,8 +7,16 @@ import { canonical, sameDims } from './ucum.js';
  * element holding its id and extensions (the JSON `_x` sibling).
  */
 export class Item {
+  /**
+   * @param v - The value
+   * @param t - Its type, when known
+   * @param x - A FHIR primitive's `_x` element; for a System decimal, its text
+   * @param s - A FHIR decimal's text as read
+   */
   constructor(
+    /** The value */
     readonly v: any,
+    /** Its type, when known: a FHIR type name, a backbone path, or 'System.X' */
     readonly t?: string,
     /** A FHIR primitive's `_x` element (id, extensions); for a System decimal, its text */
     readonly x?: any,
@@ -21,11 +29,13 @@ export class Item {
 export const decimalText = (item: Item): string | undefined =>
   item.s ?? (typeof item.x === 'string' ? item.x : undefined);
 
-/** Where @fhirjs/core keeps the text of the decimals it reads (fhir-core's DECIMAL_TEXT) */
+/** Where `@fhirjs/core` keeps the text of the decimals it reads */
+// Keep in step with fhir-core's DECIMAL_TEXT.
 export const DECIMAL_TEXT = Symbol.for('fhir.decimalText');
 
 /** A FHIRPath runtime error (not a false or empty result) */
 export class FhirPathError extends Error {
+  /** @param message - What went wrong */
   constructor(message: string) {
     super(message);
     this.name = 'FhirPathError';
@@ -43,8 +53,15 @@ export class FpTemporal {
   /** Offset in minutes; undefined when not given */
   readonly tz?: number;
 
+  /**
+   * @param kind - Date, DateTime or Time
+   * @param text - The value as written, without the `@`: '2024-05', '2024-05-01T10:00Z', '10:30'
+   * @throws FhirPathError when the text is not a value of that kind
+   */
   constructor(
+    /** Date, DateTime or Time */
     readonly kind: 'Date' | 'DateTime' | 'Time',
+    /** The value as written */
     readonly text: string,
   ) {
     const parts: number[] = [];
@@ -115,6 +132,7 @@ export class FpTemporal {
     return a.length === b.length ? 0 : undefined;
   }
 
+  /** The value as written */
   toString(): string {
     return this.text;
   }
@@ -172,13 +190,21 @@ const CALENDAR_YM: Record<string, string> = {
 
 /** A System.Quantity: a decimal value and a unit (UCUM or a calendar word) */
 export class FpQuantity {
+  /**
+   * @param value - The number
+   * @param unit - A UCUM unit or a calendar word ('mg', 'days')
+   * @param text - The value as written, for precision
+   */
   constructor(
+    /** The number */
     readonly value: number,
+    /** A UCUM unit or a calendar word ('mg', 'days') */
     readonly unit: string,
     /** The value as written (4.0000), for precision */
     readonly text?: string,
   ) {}
 
+  /** Whether the unit is a calendar word (year, month, week, day, hour ...) */
   get isCalendar(): boolean {
     return this.unit in CALENDAR_UCUM || this.unit in CALENDAR_YM;
   }
@@ -189,6 +215,7 @@ export class FpQuantity {
     return CALENDAR_UCUM[this.unit] ?? (this.unit || '1');
   }
 
+  /** The quantity as FHIRPath writes it: `4 days`, `5 'mg'` */
   toString(): string {
     return this.isCalendar
       ? `${this.value} ${this.unit}`
@@ -197,7 +224,7 @@ export class FpQuantity {
 }
 
 /**
- * Two quantities as numbers in the same unit: { a, b, factor } (b in a's unit);
+ * Two quantities as numbers in the same unit: `{ a, b }` (b in a's unit);
  * undefined when they cannot be compared (a calendar year with 1 'a', different dimensions)
  */
 export function quantityPair(
@@ -428,7 +455,11 @@ export function deepEqual(a: any, b: any): boolean {
   return true;
 }
 
-/** Ordering of two singletons for < > <= >=: a number, or undefined (empty) */
+/**
+ * Ordering of two singletons for `<`, `>`, `<=`, `>=`: a number, or undefined (empty)
+ *
+ * @throws FhirPathError when the two values cannot be compared
+ */
 export function itemCompare(a: Item, b: Item): number | undefined {
   const av = primitiveValue(a);
   const bv = primitiveValue(b);
@@ -463,6 +494,7 @@ export function itemCompare(a: Item, b: Item): number | undefined {
   );
 }
 
+/** The type of an item for error messages */
 export function typeLabel(item: Item): string {
   return item.t ?? systemType(item) ?? typeof item.v;
 }

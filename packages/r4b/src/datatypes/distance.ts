@@ -14,6 +14,11 @@ import { Quantity } from './quantity.js';
     '(code.exists() or value.empty()) and (system.empty() or system = %ucum)',
 })
 export class Distance extends Quantity {
+  /**
+   * Creates a Distance.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Distance>) {
     super(init);
   }

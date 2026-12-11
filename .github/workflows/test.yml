@@ -88,7 +88,7 @@ jobs:
       # tests skip. support/fetch-packages.mts names every package and version, so its hash is
       # the key.
       - name: Cache the FHIR packages
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: support/fhir-packages
           key: fhir-packages-${{ hashFiles('support/fetch-packages.mts') }}
@@ -146,7 +146,7 @@ jobs:
         run: pnpm build
 
       - name: Cache the FHIR packages
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: support/fhir-packages
           key: fhir-packages-${{ hashFiles('support/fetch-packages.mts') }}

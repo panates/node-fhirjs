@@ -10,6 +10,11 @@ import { DomainResource } from './domain-resource.js';
 /** Information about the use of the medicinal product in relation to other therapies described as part of the indication */
 @FhirBackboneType({ path: 'MedicinalProductContraindication.otherTherapy' })
 export class MedicinalProductContraindicationOtherTherapy extends BackboneElement {
+  /**
+   * Creates a MedicinalProductContraindicationOtherTherapy.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductContraindicationOtherTherapy>) {
     super(init);
   }
@@ -48,8 +53,14 @@ export class MedicinalProductContraindicationOtherTherapy extends BackboneElemen
   url: 'http://hl7.org/fhir/StructureDefinition/MedicinalProductContraindication',
 })
 export class MedicinalProductContraindication extends DomainResource {
+  /** Always 'MedicinalProductContraindication', set by the constructor */
   declare readonly resourceType: 'MedicinalProductContraindication';
 
+  /**
+   * Creates a MedicinalProductContraindication.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductContraindication>) {
     super(init);
   }

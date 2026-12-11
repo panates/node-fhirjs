@@ -13,6 +13,11 @@ import { DomainResource } from './domain-resource.js';
 /** Coding words or phrases of the name */
 @FhirBackboneType({ path: 'MedicinalProduct.name.namePart' })
 export class MedicinalProductNameNamePart extends BackboneElement {
+  /**
+   * Creates a MedicinalProductNameNamePart.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductNameNamePart>) {
     super(init);
   }
@@ -30,6 +35,11 @@ export class MedicinalProductNameNamePart extends BackboneElement {
 /** Country where the name applies */
 @FhirBackboneType({ path: 'MedicinalProduct.name.countryLanguage' })
 export class MedicinalProductNameCountryLanguage extends BackboneElement {
+  /**
+   * Creates a MedicinalProductNameCountryLanguage.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductNameCountryLanguage>) {
     super(init);
   }
@@ -50,6 +60,11 @@ export class MedicinalProductNameCountryLanguage extends BackboneElement {
 /** The product's name, including full name and possibly coded parts */
 @FhirBackboneType({ path: 'MedicinalProduct.name' })
 export class MedicinalProductName extends BackboneElement {
+  /**
+   * Creates a MedicinalProductName.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductName>) {
     super(init);
   }
@@ -79,6 +94,11 @@ export class MedicinalProductName extends BackboneElement {
 /** An operation applied to the product, for manufacturing or adminsitrative purpose */
 @FhirBackboneType({ path: 'MedicinalProduct.manufacturingBusinessOperation' })
 export class MedicinalProductManufacturingBusinessOperation extends BackboneElement {
+  /**
+   * Creates a MedicinalProductManufacturingBusinessOperation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductManufacturingBusinessOperation>) {
     super(init);
   }
@@ -117,6 +137,11 @@ export class MedicinalProductManufacturingBusinessOperation extends BackboneElem
 /** Indicates if the medicinal product has an orphan designation for the treatment of a rare disease */
 @FhirBackboneType({ path: 'MedicinalProduct.specialDesignation' })
 export class MedicinalProductSpecialDesignation extends BackboneElement {
+  /**
+   * Creates a MedicinalProductSpecialDesignation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductSpecialDesignation>) {
     super(init);
   }
@@ -169,8 +194,14 @@ export class MedicinalProductSpecialDesignation extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/MedicinalProduct',
 })
 export class MedicinalProduct extends DomainResource {
+  /** Always 'MedicinalProduct', set by the constructor */
   declare readonly resourceType: 'MedicinalProduct';
 
+  /**
+   * Creates a MedicinalProduct.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProduct>) {
     super(init);
   }

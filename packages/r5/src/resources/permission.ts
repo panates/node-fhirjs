@@ -19,6 +19,11 @@ import { DomainResource } from './domain-resource.js';
 /** The asserted justification for using the data */
 @FhirBackboneType({ path: 'Permission.justification' })
 export class PermissionJustification extends BackboneElement {
+  /**
+   * Creates a PermissionJustification.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PermissionJustification>) {
     super(init);
   }
@@ -48,6 +53,11 @@ export class PermissionJustification extends BackboneElement {
 /** Explicit FHIR Resource references */
 @FhirBackboneType({ path: 'Permission.rule.data.resource' })
 export class PermissionRuleDataResource extends BackboneElement {
+  /**
+   * Creates a PermissionRuleDataResource.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PermissionRuleDataResource>) {
     super(init);
   }
@@ -78,6 +88,11 @@ export class PermissionRuleDataResource extends BackboneElement {
 /** The selection criteria to identify data that is within scope of this provision */
 @FhirBackboneType({ path: 'Permission.rule.data' })
 export class PermissionRuleData extends BackboneElement {
+  /**
+   * Creates a PermissionRuleData.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PermissionRuleData>) {
     super(init);
   }
@@ -102,6 +117,11 @@ export class PermissionRuleData extends BackboneElement {
 /** A description or definition of which activities are allowed to be done on the data */
 @FhirBackboneType({ path: 'Permission.rule.activity' })
 export class PermissionRuleActivity extends BackboneElement {
+  /**
+   * Creates a PermissionRuleActivity.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PermissionRuleActivity>) {
     super(init);
   }
@@ -152,6 +172,11 @@ export class PermissionRuleActivity extends BackboneElement {
 /** Constraints to the Permission */
 @FhirBackboneType({ path: 'Permission.rule' })
 export class PermissionRule extends BackboneElement {
+  /**
+   * Creates a PermissionRule.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PermissionRule>) {
     super(init);
   }
@@ -193,8 +218,14 @@ export class PermissionRule extends BackboneElement {
 /** Permission resource holds access rules for a given data and context. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Permission' })
 export class Permission extends DomainResource {
+  /** Always 'Permission', set by the constructor */
   declare readonly resourceType: 'Permission';
 
+  /**
+   * Creates a Permission.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Permission>) {
     super(init);
   }

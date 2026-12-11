@@ -26,6 +26,11 @@ import { DomainResource } from './domain-resource.js';
 /** Adverse Reaction Events linked to exposure to substance */
 @FhirBackboneType({ path: 'AllergyIntolerance.reaction' })
 export class AllergyIntoleranceReaction extends BackboneElement {
+  /**
+   * Creates an AllergyIntoleranceReaction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AllergyIntoleranceReaction>) {
     super(init);
   }
@@ -109,8 +114,14 @@ export class AllergyIntoleranceReaction extends BackboneElement {
     "verificationStatus.coding.where(system = 'http://terminology.hl7.org/CodeSystem/allergyintolerance-verification' and code = 'entered-in-error').empty() or clinicalStatus.empty()",
 })
 export class AllergyIntolerance extends DomainResource {
+  /** Always 'AllergyIntolerance', set by the constructor */
   declare readonly resourceType: 'AllergyIntolerance';
 
+  /**
+   * Creates an AllergyIntolerance.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AllergyIntolerance>) {
     super(init);
   }

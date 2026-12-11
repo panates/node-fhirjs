@@ -31,6 +31,11 @@ import { DomainResource } from './domain-resource.js';
 /** What defines the members of the evidence element */
 @FhirBackboneType({ path: 'EvidenceVariable.characteristic' })
 export class EvidenceVariableCharacteristic extends BackboneElement {
+  /**
+   * Creates an EvidenceVariableCharacteristic.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EvidenceVariableCharacteristic>) {
     super(init);
   }
@@ -151,8 +156,14 @@ export class EvidenceVariableCharacteristic extends BackboneElement {
   expression: "name.matches('[A-Z]([A-Za-z0-9_]){0,254}')",
 })
 export class EvidenceVariable extends DomainResource {
+  /** Always 'EvidenceVariable', set by the constructor */
   declare readonly resourceType: 'EvidenceVariable';
 
+  /**
+   * Creates an EvidenceVariable.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EvidenceVariable>) {
     super(init);
   }

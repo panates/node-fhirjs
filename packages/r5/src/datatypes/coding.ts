@@ -14,6 +14,11 @@ import type { Element } from './element.js';
   expression: 'code.exists().not() implies display.exists().not()',
 })
 export class Coding extends DataType {
+  /**
+   * Creates a Coding.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Coding>) {
     super(init);
   }

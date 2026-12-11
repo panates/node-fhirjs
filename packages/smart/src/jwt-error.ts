@@ -12,6 +12,10 @@ export type JwtErrorCode =
 
 /** A JWT that does not verify, or keys that cannot be read */
 export class JwtError extends Error {
+  /**
+   * @param message - What is wrong
+   * @param code - Why the JWT does not verify
+   */
   constructor(
     message: string,
     readonly code: JwtErrorCode,

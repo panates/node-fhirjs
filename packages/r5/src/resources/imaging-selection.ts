@@ -18,6 +18,11 @@ import { DomainResource } from './domain-resource.js';
 /** Selector of the instances (human or machine) */
 @FhirBackboneType({ path: 'ImagingSelection.performer' })
 export class ImagingSelectionPerformer extends BackboneElement {
+  /**
+   * Creates an ImagingSelectionPerformer.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImagingSelectionPerformer>) {
     super(init);
   }
@@ -54,6 +59,11 @@ export class ImagingSelectionPerformer extends BackboneElement {
 /** A specific 2D region in a DICOM image / frame */
 @FhirBackboneType({ path: 'ImagingSelection.instance.imageRegion2D' })
 export class ImagingSelectionInstanceImageRegion2D extends BackboneElement {
+  /**
+   * Creates an ImagingSelectionInstanceImageRegion2D.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImagingSelectionInstanceImageRegion2D>) {
     super(init);
   }
@@ -80,6 +90,11 @@ export class ImagingSelectionInstanceImageRegion2D extends BackboneElement {
 /** A specific 3D region in a DICOM frame of reference */
 @FhirBackboneType({ path: 'ImagingSelection.instance.imageRegion3D' })
 export class ImagingSelectionInstanceImageRegion3D extends BackboneElement {
+  /**
+   * Creates an ImagingSelectionInstanceImageRegion3D.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImagingSelectionInstanceImageRegion3D>) {
     super(init);
   }
@@ -106,6 +121,11 @@ export class ImagingSelectionInstanceImageRegion3D extends BackboneElement {
 /** The selected instances */
 @FhirBackboneType({ path: 'ImagingSelection.instance' })
 export class ImagingSelectionInstance extends BackboneElement {
+  /**
+   * Creates an ImagingSelectionInstance.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImagingSelectionInstance>) {
     super(init);
   }
@@ -150,8 +170,14 @@ export class ImagingSelectionInstance extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/ImagingSelection',
 })
 export class ImagingSelection extends DomainResource {
+  /** Always 'ImagingSelection', set by the constructor */
   declare readonly resourceType: 'ImagingSelection';
 
+  /**
+   * Creates an ImagingSelection.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImagingSelection>) {
     super(init);
   }

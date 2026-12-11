@@ -18,11 +18,16 @@ import { DomainResource } from './domain-resource.js';
   abstract: true,
 })
 export class MetadataResource extends DomainResource {
+  /**
+   * Creates a MetadataResource.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MetadataResource>) {
     super(init);
   }
 
-  /** Canonical identifier for this {{title}}, represented as an absolute URI (globally unique) */
+  /** Canonical identifier for this \{\{title\}\}, represented as an absolute URI (globally unique) */
   @FhirElement({ type: 'uri', summary: true })
   @FhirConstraint({
     key: 'cnl-1',
@@ -34,11 +39,11 @@ export class MetadataResource extends DomainResource {
   declare url?: string;
   declare _url?: Element;
 
-  /** Additional identifier for the {{title}} */
+  /** Additional identifier for the \{\{title\}\} */
   @FhirElement({ type: 'Identifier', max: '*', summary: true })
   declare identifier?: Identifier[];
 
-  /** Business version of the {{title}} */
+  /** Business version of the \{\{title\}\} */
   @FhirElement({ type: 'string', summary: true })
   declare version?: string;
   declare _version?: Element;
@@ -68,12 +73,12 @@ export class MetadataResource extends DomainResource {
   })
   declare versionAlgorithmCoding?: Coding;
 
-  /** Name for this {{title}} (computer friendly) */
+  /** Name for this \{\{title\}\} (computer friendly) */
   @FhirElement({ type: 'string', summary: true })
   declare name?: string;
   declare _name?: Element;
 
-  /** Name for this {{title}} (human friendly) */
+  /** Name for this \{\{title\}\} (human friendly) */
   @FhirElement({ type: 'string', summary: true })
   declare title?: string;
   declare _title?: Element;
@@ -111,7 +116,7 @@ export class MetadataResource extends DomainResource {
   @FhirElement({ type: 'ContactDetail', max: '*', summary: true })
   declare contact?: ContactDetail[];
 
-  /** Natural language description of the {{title}} */
+  /** Natural language description of the \{\{title\}\} */
   @FhirElement({ type: 'markdown' })
   declare description?: string;
   declare _description?: Element;
@@ -120,7 +125,7 @@ export class MetadataResource extends DomainResource {
   @FhirElement({ type: 'UsageContext', max: '*', summary: true })
   declare useContext?: UsageContext[];
 
-  /** Intended jurisdiction for {{title}} (if applicable) */
+  /** Intended jurisdiction for \{\{title\}\} (if applicable) */
   @FhirElement({
     type: 'CodeableConcept',
     max: '*',
@@ -132,7 +137,7 @@ export class MetadataResource extends DomainResource {
   })
   declare jurisdiction?: CodeableConcept[];
 
-  /** Why this {{title}} is defined */
+  /** Why this \{\{title\}\} is defined */
   @FhirElement({ type: 'markdown' })
   declare purpose?: string;
   declare _purpose?: Element;
@@ -147,17 +152,17 @@ export class MetadataResource extends DomainResource {
   declare copyrightLabel?: string;
   declare _copyrightLabel?: Element;
 
-  /** When the {{title}} was approved by publisher */
+  /** When the \{\{title\}\} was approved by publisher */
   @FhirElement({ type: 'date' })
   declare approvalDate?: string;
   declare _approvalDate?: Element;
 
-  /** When the {{title}} was last reviewed by the publisher */
+  /** When the \{\{title\}\} was last reviewed by the publisher */
   @FhirElement({ type: 'date' })
   declare lastReviewDate?: string;
   declare _lastReviewDate?: Element;
 
-  /** When the {{title}} is expected to be used */
+  /** When the \{\{title\}\} is expected to be used */
   @FhirElement({ type: 'Period', summary: true })
   declare effectivePeriod?: Period;
 
@@ -172,19 +177,19 @@ export class MetadataResource extends DomainResource {
   })
   declare topic?: CodeableConcept[];
 
-  /** Who authored the {{title}} */
+  /** Who authored the \{\{title\}\} */
   @FhirElement({ type: 'ContactDetail', max: '*' })
   declare author?: ContactDetail[];
 
-  /** Who edited the {{title}} */
+  /** Who edited the \{\{title\}\} */
   @FhirElement({ type: 'ContactDetail', max: '*' })
   declare editor?: ContactDetail[];
 
-  /** Who reviewed the {{title}} */
+  /** Who reviewed the \{\{title\}\} */
   @FhirElement({ type: 'ContactDetail', max: '*' })
   declare reviewer?: ContactDetail[];
 
-  /** Who endorsed the {{title}} */
+  /** Who endorsed the \{\{title\}\} */
   @FhirElement({ type: 'ContactDetail', max: '*' })
   declare endorser?: ContactDetail[];
 

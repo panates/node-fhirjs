@@ -12,8 +12,14 @@ import { DomainResource } from './domain-resource.js';
 /** This resource provides the status of the payment for goods and services rendered, and the request and response resource references. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/PaymentNotice' })
 export class PaymentNotice extends DomainResource {
+  /** Always 'PaymentNotice', set by the constructor */
   declare readonly resourceType: 'PaymentNotice';
 
+  /**
+   * Creates a PaymentNotice.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PaymentNotice>) {
     super(init);
   }

@@ -23,6 +23,11 @@ import { DomainResource } from './domain-resource.js';
 /** Actual statement as markdown */
 @FhirBackboneType({ path: 'Requirements.statement' })
 export class RequirementsStatement extends BackboneElement {
+  /**
+   * Creates a RequirementsStatement.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RequirementsStatement>) {
     super(init);
   }
@@ -109,8 +114,14 @@ export class RequirementsStatement extends BackboneElement {
     "name.exists() implies name.matches('^[A-Z]([A-Za-z0-9_]){1,254}$')",
 })
 export class Requirements extends DomainResource {
+  /** Always 'Requirements', set by the constructor */
   declare readonly resourceType: 'Requirements';
 
+  /**
+   * Creates a Requirements.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Requirements>) {
     super(init);
   }

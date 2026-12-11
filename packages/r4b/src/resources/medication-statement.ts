@@ -16,8 +16,14 @@ import { DomainResource } from './domain-resource.js';
   url: 'http://hl7.org/fhir/StructureDefinition/MedicationStatement',
 })
 export class MedicationStatement extends DomainResource {
+  /** Always 'MedicationStatement', set by the constructor */
   declare readonly resourceType: 'MedicationStatement';
 
+  /**
+   * Creates a MedicationStatement.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationStatement>) {
     super(init);
   }

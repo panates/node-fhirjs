@@ -52,7 +52,9 @@ export function getDecimalText(
 
 /**
  * Sets a decimal value from its text, keeping its precision:
- * setDecimal(quantity, 'value', '1.50')
+ * `setDecimal(quantity, 'value', '1.50')`
+ *
+ * @throws TypeError when the text is not a valid decimal
  */
 export function setDecimal(
   holder: object,
@@ -67,9 +69,12 @@ export function setDecimal(
 
 /**
  * JSON.parse that keeps the source text of numbers String(number) would not
- * give back (1.50, 1e2). Uses the reviver's source text (Node 21+) only
- * when the text has such a number.
+ * give back (1.50, 1e2). Needs the reviver's source text (Node 21+).
+ *
+ * @throws SyntaxError when the text is not JSON
  */
+// The reviver is used only when the text has such a number: other text is
+// parsed with plain JSON.parse.
 export function parseFhirJson(text: string): any {
   if (!LOSSY_NUMBER.test(text)) return JSON.parse(text);
   return JSON.parse(

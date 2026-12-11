@@ -24,7 +24,9 @@ export interface SearchValue {
    * [99.5, 100.5)), with the number itself in `number`.
    */
   start?: number;
+  /** date, number, quantity: the end of the range (not in it) */
   end?: number;
+  /** number, quantity: the number as written */
   number?: number;
   /** uri: the URI */
   uri?: string;
@@ -32,6 +34,7 @@ export interface SearchValue {
   type?: string;
   /** reference: the id; or the whole URL of an absolute reference in `url` */
   id?: string;
+  /** reference: the whole URL of an absolute reference */
   url?: string;
   /** composite: the value of each component, in order, parsed for its type */
   components?: SearchValue[];
@@ -43,7 +46,9 @@ export interface SearchValue {
  * expression (`code` from an Observation, `value.as(Quantity)` too)
  */
 export interface SearchComponent {
+  /** The parameter whose type the component's value takes */
   param: FhirSearchParameter;
+  /** The FHIRPath expression of its values, from an item of the composite's expression */
   expression: string;
 }
 
@@ -60,24 +65,30 @@ export interface SearchComponent {
  * every one of `has.criteria`. Their criteria can be chained in turn.
  */
 export interface SearchCriterion {
+  /** The search parameter; for a reverse chain, the parameter of `has.type` that refers back */
   param: FhirSearchParameter;
   /** :exact, :contains, :missing, :not, :text, or a resource type for a reference */
   modifier?: string;
   /** :missing: true or false */
   missing?: boolean;
+  /** The values, any of which matches (OR); empty for a chain or a reverse chain */
   values: SearchValue[];
   /**
    * composite: its parts. A resource matches a value when one item of the
    * composite's expression matches every component's value.
    */
   components?: SearchComponent[];
+  /** A chain (`subject:Patient.name=ali`): what the referred resources must match */
   chain?: SearchChain;
+  /** A reverse chain (`_has`): what the resources that refer back must match */
   has?: SearchChain;
 }
 
 /** The resources a chain or a reverse chain goes to, and what they must match */
 export interface SearchChain {
+  /** The resource type */
   type: string;
+  /** The criteria the resources must all match (AND) */
   criteria: SearchCriterion[];
 }
 
@@ -94,7 +105,9 @@ export interface SearchLookup {
 
 /** A parsed search: a resource matches when it matches every criterion (AND) */
 export interface SearchQuery {
+  /** The resource type searched */
   type: string;
+  /** The criteria, all of which must match (AND) */
   criteria: SearchCriterion[];
   /** _count */
   count: number;
@@ -115,6 +128,7 @@ export interface SearchQuery {
 
 /** A parameter to sort by */
 export interface SearchSort {
+  /** The search parameter */
   param: FhirSearchParameter;
   /** _sort=-date */
   descending: boolean;
@@ -179,8 +193,9 @@ function prefixOf(raw: string): [SearchPrefix | undefined, string] {
 }
 
 /**
- * A number and the range its precision gives: '100' is [99.5, 100.5),
- * '1.50' [1.495, 1.505), '1e2' [50, 150). Undefined when it is not a number.
+ * A number and the range its precision gives, as [start, end, number]:
+ * '100' is [99.5, 100.5), '1.50' [1.495, 1.505), '1e2' [50, 150). Undefined
+ * when it is not a number.
  */
 export function numberRange(
   text: string,

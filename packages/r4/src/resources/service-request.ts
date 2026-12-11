@@ -27,8 +27,14 @@ import { DomainResource } from './domain-resource.js';
   expression: 'orderDetail.empty() or code.exists()',
 })
 export class ServiceRequest extends DomainResource {
+  /** Always 'ServiceRequest', set by the constructor */
   declare readonly resourceType: 'ServiceRequest';
 
+  /**
+   * Creates a ServiceRequest.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ServiceRequest>) {
     super(init);
   }

@@ -15,6 +15,7 @@ import type { FhirPathModel } from './model.js';
 import { parse } from './parser.js';
 import { FpQuantity, FpTemporal, Item } from './values.js';
 
+/** Options of a {@link FhirPath} engine, for every expression it compiles */
 export interface FhirPathOptions {
   /** The FHIR model navigation and type tests use; without one, JSON keys */
   model?: FhirPathModel;
@@ -25,10 +26,11 @@ export interface FhirPathOptions {
   /** trace(): where traced values go; nothing by default */
   trace?: (name: string, values: unknown[]) => void;
   /**
-   * Lenient typing, for invariants written against it: a FHIR primitive is
-   * also its System type (`active.is(Boolean)`), and `as` takes a collection.
-   * Strict, as the specification says, by default.
+   * Lenient typing: a FHIR primitive is also its System type
+   * (`active.is(Boolean)`), and `as` takes a collection. Strict, as the
+   * specification says, by default.
    */
+  // For invariants written against lenient typing (some in R4).
   lenient?: boolean;
   /**
    * conformsTo(): whether a value conforms to a profile (by its canonical
@@ -38,6 +40,7 @@ export interface FhirPathOptions {
   conformsTo?: (value: unknown, url: string) => boolean | undefined;
 }
 
+/** Options of one evaluation */
 export interface FhirPathEvaluateOptions {
   /**
    * The type of the input: a resource type, a data type, or a backbone path
@@ -72,7 +75,7 @@ const toItems = (v: unknown, type?: string): Item[] => {
   );
 };
 
-/** An item's value as given back: dates as their text, quantities as { value, unit } */
+/** An item's value as given back: dates as their text, quantities as `{ value, unit }` */
 const fromItem = (i: Item): unknown =>
   i.v instanceof FpTemporal
     ? i.v.text
@@ -80,16 +83,32 @@ const fromItem = (i: Item): unknown =>
       ? { value: i.v.value, unit: i.v.unit }
       : (i.v ?? null);
 
-/** A parsed and compiled expression */
+/** A parsed and compiled expression. {@link FhirPath.compile} makes it. */
 export class FhirPathExpression {
+  /**
+   * Made by {@link FhirPath.compile}; callers do not construct it.
+   *
+   * @param expression - The expression text
+   * @param ast - Its syntax tree
+   * @param fn - The compiled function
+   * @param owner - The engine that compiled it, whose options apply
+   */
   constructor(
+    /** The expression text */
     readonly expression: string,
+    /** The syntax tree of the expression */
     readonly ast: FhirPathNode,
     private readonly fn: Fn,
     private readonly owner: FhirPath,
   ) {}
 
-  /** The items the expression gives (values with their types) */
+  /**
+   * The items the expression gives (values with their types)
+   *
+   * @param input - A resource, an element, or a collection of them
+   * @param options - Options of this evaluation
+   * @throws FhirPathError when the evaluation fails (an unknown variable, operands of the wrong type ...)
+   */
   evaluateItems(input: unknown, options: FhirPathEvaluateOptions = {}): Item[] {
     const focus = toItems(input, options.type);
     const resource =
@@ -119,7 +138,10 @@ export class FhirPathExpression {
   /**
    * Checks the expression against the type of its input, without data:
    * unknown elements and types, functions given what they do not take, order
-   * on an unordered collection. Empty when nothing is found.
+   * on an unordered collection.
+   *
+   * @param options - The type of the input and of the variables
+   * @returns The problems found; empty when there are none
    */
   check(options: FhirPathCheckOptions = {}): FhirPathIssue[] {
     return this._check(options).issues;
@@ -128,6 +150,8 @@ export class FhirPathExpression {
   /**
    * The types the expression's items may have, as check() infers them
    * ('System.String', 'HumanName'); undefined when it cannot tell
+   *
+   * @param options - The type of the input and of the variables
    */
   typeOf(options: FhirPathCheckOptions = {}): string[] | undefined {
     return this._check(options).types;
@@ -140,14 +164,26 @@ export class FhirPathExpression {
     });
   }
 
-  /** The values the expression gives */
+  /**
+   * The values the expression gives: dates and times as their text,
+   * quantities as `{ value, unit }`
+   *
+   * @param input - A resource, an element, or a collection of them
+   * @param options - Options of this evaluation
+   * @throws FhirPathError when the evaluation fails
+   */
   evaluate(input: unknown, options?: FhirPathEvaluateOptions): unknown[] {
     return this.evaluateItems(input, options).map(fromItem);
   }
 
   /**
-   * The expression as a condition (an invariant): true or false, undefined
-   * when it gives nothing
+   * The expression as a condition (an invariant): false for a false Boolean,
+   * true for any other single item, undefined when it gives nothing (or a
+   * primitive with no value)
+   *
+   * @param input - A resource, an element, or a collection of them
+   * @param options - Options of this evaluation
+   * @throws FhirPathError when the expression gives more than one item, or the evaluation fails
    */
   test(input: unknown, options?: FhirPathEvaluateOptions): boolean | undefined {
     return toBool(this.evaluateItems(input, options), this.expression);
@@ -161,9 +197,20 @@ export class FhirPathExpression {
 export class FhirPath {
   private readonly _cache = new Map<string, FhirPathExpression>();
 
-  constructor(readonly options: FhirPathOptions = {}) {}
+  /** @param options - Options for every expression this engine compiles */
+  constructor(
+    /** Options for every expression this engine compiles */
+    readonly options: FhirPathOptions = {},
+  ) {}
 
-  /** Parses and compiles an expression; throws FhirPathSyntaxError or FhirPathError */
+  /**
+   * Parses and compiles an expression. A compiled expression is cached and
+   * given again for the same text.
+   *
+   * @param expression - The FHIRPath expression
+   * @throws FhirPathSyntaxError when the expression is not valid FHIRPath
+   * @throws FhirPathError when it calls an unknown function or gives a function the wrong number of arguments
+   */
   compile(expression: string): FhirPathExpression {
     let e = this._cache.get(expression);
     if (!e) {
@@ -174,7 +221,15 @@ export class FhirPath {
     return e;
   }
 
-  /** Evaluates an expression over an input (a resource, an element, a collection) */
+  /**
+   * Evaluates an expression over an input (a resource, an element, a collection)
+   *
+   * @param input - The input
+   * @param expression - The FHIRPath expression
+   * @param options - Options of this evaluation
+   * @returns The values the expression gives, as {@link FhirPathExpression.evaluate} gives them
+   * @throws FhirPathSyntaxError or FhirPathError, as {@link FhirPath.compile} and {@link FhirPathExpression.evaluate} do
+   */
   evaluate(
     input: unknown,
     expression: string,
@@ -183,7 +238,15 @@ export class FhirPath {
     return this.compile(expression).evaluate(input, options);
   }
 
-  /** Checks an expression against the type of its input; see FhirPathExpression.check() */
+  /**
+   * Checks an expression against the type of its input
+   *
+   * @param expression - The FHIRPath expression
+   * @param options - The type of the input and of the variables
+   * @returns The problems found; empty when there are none
+   * @throws FhirPathSyntaxError or FhirPathError, as {@link FhirPath.compile} does
+   * @see {@link FhirPathExpression.check}
+   */
   check(expression: string, options?: FhirPathCheckOptions): FhirPathIssue[] {
     return this.compile(expression).check(options);
   }

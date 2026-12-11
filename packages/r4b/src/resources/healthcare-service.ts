@@ -15,6 +15,11 @@ import { DomainResource } from './domain-resource.js';
 /** Specific eligibility requirements required to use the service */
 @FhirBackboneType({ path: 'HealthcareService.eligibility' })
 export class HealthcareServiceEligibility extends BackboneElement {
+  /**
+   * Creates a HealthcareServiceEligibility.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<HealthcareServiceEligibility>) {
     super(init);
   }
@@ -32,6 +37,11 @@ export class HealthcareServiceEligibility extends BackboneElement {
 /** Times the Service Site is available */
 @FhirBackboneType({ path: 'HealthcareService.availableTime' })
 export class HealthcareServiceAvailableTime extends BackboneElement {
+  /**
+   * Creates a HealthcareServiceAvailableTime.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<HealthcareServiceAvailableTime>) {
     super(init);
   }
@@ -67,6 +77,11 @@ export class HealthcareServiceAvailableTime extends BackboneElement {
 /** Not available during this time due to provided reason */
 @FhirBackboneType({ path: 'HealthcareService.notAvailable' })
 export class HealthcareServiceNotAvailable extends BackboneElement {
+  /**
+   * Creates a HealthcareServiceNotAvailable.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<HealthcareServiceNotAvailable>) {
     super(init);
   }
@@ -86,8 +101,14 @@ export class HealthcareServiceNotAvailable extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/HealthcareService',
 })
 export class HealthcareService extends DomainResource {
+  /** Always 'HealthcareService', set by the constructor */
   declare readonly resourceType: 'HealthcareService';
 
+  /**
+   * Creates a HealthcareService.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<HealthcareService>) {
     super(init);
   }

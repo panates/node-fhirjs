@@ -22,6 +22,11 @@ import { DomainResource } from './domain-resource.js';
 /** Event information */
 @FhirBackboneType({ path: 'ClaimResponse.event' })
 export class ClaimResponseEvent extends BackboneElement {
+  /**
+   * Creates a ClaimResponseEvent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ClaimResponseEvent>) {
     super(init);
   }
@@ -50,6 +55,11 @@ export class ClaimResponseEvent extends BackboneElement {
 /** Adjudication results */
 @FhirBackboneType({ path: 'ClaimResponse.item.reviewOutcome' })
 export class ClaimResponseItemReviewOutcome extends BackboneElement {
+  /**
+   * Creates a ClaimResponseItemReviewOutcome.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ClaimResponseItemReviewOutcome>) {
     super(init);
   }
@@ -88,6 +98,11 @@ export class ClaimResponseItemReviewOutcome extends BackboneElement {
 /** Adjudication details */
 @FhirBackboneType({ path: 'ClaimResponse.item.adjudication' })
 export class ClaimResponseItemAdjudication extends BackboneElement {
+  /**
+   * Creates a ClaimResponseItemAdjudication.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ClaimResponseItemAdjudication>) {
     super(init);
   }
@@ -125,6 +140,11 @@ export class ClaimResponseItemAdjudication extends BackboneElement {
 /** Adjudication for claim sub-details */
 @FhirBackboneType({ path: 'ClaimResponse.item.detail.subDetail' })
 export class ClaimResponseItemDetailSubDetail extends BackboneElement {
+  /**
+   * Creates a ClaimResponseItemDetailSubDetail.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ClaimResponseItemDetailSubDetail>) {
     super(init);
   }
@@ -155,6 +175,11 @@ export class ClaimResponseItemDetailSubDetail extends BackboneElement {
 /** Adjudication for claim details */
 @FhirBackboneType({ path: 'ClaimResponse.item.detail' })
 export class ClaimResponseItemDetail extends BackboneElement {
+  /**
+   * Creates a ClaimResponseItemDetail.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ClaimResponseItemDetail>) {
     super(init);
   }
@@ -189,6 +214,11 @@ export class ClaimResponseItemDetail extends BackboneElement {
 /** Adjudication for claim line items */
 @FhirBackboneType({ path: 'ClaimResponse.item' })
 export class ClaimResponseItem extends BackboneElement {
+  /**
+   * Creates a ClaimResponseItem.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ClaimResponseItem>) {
     super(init);
   }
@@ -223,6 +253,11 @@ export class ClaimResponseItem extends BackboneElement {
 /** Anatomical location */
 @FhirBackboneType({ path: 'ClaimResponse.addItem.bodySite' })
 export class ClaimResponseAddItemBodySite extends BackboneElement {
+  /**
+   * Creates a ClaimResponseAddItemBodySite.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ClaimResponseAddItemBodySite>) {
     super(init);
   }
@@ -255,6 +290,11 @@ export class ClaimResponseAddItemBodySite extends BackboneElement {
 /** Insurer added line items */
 @FhirBackboneType({ path: 'ClaimResponse.addItem.detail.subDetail' })
 export class ClaimResponseAddItemDetailSubDetail extends BackboneElement {
+  /**
+   * Creates a ClaimResponseAddItemDetailSubDetail.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ClaimResponseAddItemDetailSubDetail>) {
     super(init);
   }
@@ -342,6 +382,11 @@ export class ClaimResponseAddItemDetailSubDetail extends BackboneElement {
 /** Insurer added line details */
 @FhirBackboneType({ path: 'ClaimResponse.addItem.detail' })
 export class ClaimResponseAddItemDetail extends BackboneElement {
+  /**
+   * Creates a ClaimResponseAddItemDetail.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ClaimResponseAddItemDetail>) {
     super(init);
   }
@@ -433,6 +478,11 @@ export class ClaimResponseAddItemDetail extends BackboneElement {
 /** Insurer added line items */
 @FhirBackboneType({ path: 'ClaimResponse.addItem' })
 export class ClaimResponseAddItem extends BackboneElement {
+  /**
+   * Creates a ClaimResponseAddItem.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ClaimResponseAddItem>) {
     super(init);
   }
@@ -620,6 +670,11 @@ export class ClaimResponseAddItem extends BackboneElement {
 /** Adjudication totals */
 @FhirBackboneType({ path: 'ClaimResponse.total' })
 export class ClaimResponseTotal extends BackboneElement {
+  /**
+   * Creates a ClaimResponseTotal.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ClaimResponseTotal>) {
     super(init);
   }
@@ -644,6 +699,11 @@ export class ClaimResponseTotal extends BackboneElement {
 /** Payment Details */
 @FhirBackboneType({ path: 'ClaimResponse.payment' })
 export class ClaimResponsePayment extends BackboneElement {
+  /**
+   * Creates a ClaimResponsePayment.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ClaimResponsePayment>) {
     super(init);
   }
@@ -690,6 +750,11 @@ export class ClaimResponsePayment extends BackboneElement {
 /** Note concerning adjudication */
 @FhirBackboneType({ path: 'ClaimResponse.processNote' })
 export class ClaimResponseProcessNote extends BackboneElement {
+  /**
+   * Creates a ClaimResponseProcessNote.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ClaimResponseProcessNote>) {
     super(init);
   }
@@ -728,6 +793,11 @@ export class ClaimResponseProcessNote extends BackboneElement {
 /** Patient insurance information */
 @FhirBackboneType({ path: 'ClaimResponse.insurance' })
 export class ClaimResponseInsurance extends BackboneElement {
+  /**
+   * Creates a ClaimResponseInsurance.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ClaimResponseInsurance>) {
     super(init);
   }
@@ -759,6 +829,11 @@ export class ClaimResponseInsurance extends BackboneElement {
 /** Processing errors */
 @FhirBackboneType({ path: 'ClaimResponse.error' })
 export class ClaimResponseError extends BackboneElement {
+  /**
+   * Creates a ClaimResponseError.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ClaimResponseError>) {
     super(init);
   }
@@ -799,8 +874,14 @@ export class ClaimResponseError extends BackboneElement {
 /** This resource provides the adjudication details from the processing of a Claim resource. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/ClaimResponse' })
 export class ClaimResponse extends DomainResource {
+  /** Always 'ClaimResponse', set by the constructor */
   declare readonly resourceType: 'ClaimResponse';
 
+  /**
+   * Creates a ClaimResponse.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ClaimResponse>) {
     super(init);
   }

@@ -8,6 +8,11 @@ import type { Element } from './element.js';
 /** Meta Type: The metadata about a resource. This is content in the resource that is maintained by the infrastructure. Changes to the content might not always be associated with version changes to the resource. */
 @FhirComplexType({ url: 'http://hl7.org/fhir/StructureDefinition/Meta' })
 export class Meta extends DataType {
+  /**
+   * Creates a Meta.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Meta>) {
     super(init);
   }

@@ -19,6 +19,7 @@ import type {
   FhirPrincipal,
 } from './security.js';
 
+/** The options of a SmartAuthorizer */
 export interface SmartAuthorizerOptions {
   /** The model: its search parameters and the Patient compartment */
   fhir: FhirContext;
@@ -66,10 +67,23 @@ const deny = (reason: string): FhirAccessDecision => ({
 export class SmartAuthorizer implements FhirAuthorizer {
   private readonly _matcher: SearchMatcher;
 
-  constructor(readonly options: SmartAuthorizerOptions) {
+  /** @param options - The model, and the rules of `user/` scopes */
+  constructor(
+    /** The options it was made with */
+    readonly options: SmartAuthorizerOptions,
+  ) {
     this._matcher = new SearchMatcher(options.fhir);
   }
 
+  /**
+   * Whether the principal's scopes grant the interaction on the type. For a
+   * search, the decision carries the criteria the results must also match:
+   * the patient's compartment, the scope's query, the `user` rules' criteria.
+   *
+   * @param access - The principal and what it asks
+   * @returns Allowed, or not with the reason; never allowed without a
+   *   principal
+   */
   async authorize(access: FhirAccess): Promise<FhirAccessDecision> {
     const p = access.principal;
     if (!p) return deny('Authentication is required');
@@ -128,6 +142,14 @@ export class SmartAuthorizer implements FhirAuthorizer {
       : allow;
   }
 
+  /**
+   * Whether one of the principal's scopes allows this resource: it matches
+   * the scope's query, it is in the patient's compartment for a `patient/`
+   * scope, and the `user` rules allow it for a `user/` scope.
+   *
+   * @param access - The principal and what it asks
+   * @param resource - The resource, in its JSON form
+   */
   async authorizeResource(
     access: FhirAccess,
     resource: Record<string, any>,

@@ -16,6 +16,11 @@ import type { Extension } from './extension.js';
   expression: 'hasValue() or (children().count() > id.count())',
 })
 export class Element extends Base {
+  /**
+   * Creates an Element.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Element>) {
     super(init);
   }

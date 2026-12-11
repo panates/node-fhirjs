@@ -16,6 +16,11 @@ import { DomainResource } from './domain-resource.js';
 /** Defined path through the study for a subject */
 @FhirBackboneType({ path: 'ResearchStudy.arm' })
 export class ResearchStudyArm extends BackboneElement {
+  /**
+   * Creates a ResearchStudyArm.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ResearchStudyArm>) {
     super(init);
   }
@@ -38,6 +43,11 @@ export class ResearchStudyArm extends BackboneElement {
 /** A goal for the study */
 @FhirBackboneType({ path: 'ResearchStudy.objective' })
 export class ResearchStudyObjective extends BackboneElement {
+  /**
+   * Creates a ResearchStudyObjective.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ResearchStudyObjective>) {
     super(init);
   }
@@ -61,8 +71,14 @@ export class ResearchStudyObjective extends BackboneElement {
 /** A process where a researcher or organization plans and then executes a series of steps intended to increase the field of healthcare-related knowledge. This includes studies of safety, efficacy, comparative effectiveness and other information about medications, devices, therapies and other interventional and investigative techniques. A ResearchStudy involves the gathering of information about human or animal subjects. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/ResearchStudy' })
 export class ResearchStudy extends DomainResource {
+  /** Always 'ResearchStudy', set by the constructor */
   declare readonly resourceType: 'ResearchStudy';
 
+  /**
+   * Creates a ResearchStudy.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ResearchStudy>) {
     super(init);
   }

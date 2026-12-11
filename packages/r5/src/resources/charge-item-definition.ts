@@ -24,6 +24,11 @@ import { DomainResource } from './domain-resource.js';
 /** Whether or not the billing code is applicable */
 @FhirBackboneType({ path: 'ChargeItemDefinition.applicability' })
 export class ChargeItemDefinitionApplicability extends BackboneElement {
+  /**
+   * Creates a ChargeItemDefinitionApplicability.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ChargeItemDefinitionApplicability>) {
     super(init);
   }
@@ -44,6 +49,11 @@ export class ChargeItemDefinitionApplicability extends BackboneElement {
 /** Group of properties which are applicable under the same conditions */
 @FhirBackboneType({ path: 'ChargeItemDefinition.propertyGroup' })
 export class ChargeItemDefinitionPropertyGroup extends BackboneElement {
+  /**
+   * Creates a ChargeItemDefinitionPropertyGroup.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ChargeItemDefinitionPropertyGroup>) {
     super(init);
   }
@@ -70,8 +80,14 @@ export class ChargeItemDefinitionPropertyGroup extends BackboneElement {
     "name.exists() implies name.matches('^[A-Z]([A-Za-z0-9_]){1,254}$')",
 })
 export class ChargeItemDefinition extends DomainResource {
+  /** Always 'ChargeItemDefinition', set by the constructor */
   declare readonly resourceType: 'ChargeItemDefinition';
 
+  /**
+   * Creates a ChargeItemDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ChargeItemDefinition>) {
     super(init);
   }

@@ -21,6 +21,11 @@ import { DomainResource } from './domain-resource.js';
 /** Condition that the related person had */
 @FhirBackboneType({ path: 'FamilyMemberHistory.condition' })
 export class FamilyMemberHistoryCondition extends BackboneElement {
+  /**
+   * Creates a FamilyMemberHistoryCondition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<FamilyMemberHistoryCondition>) {
     super(init);
   }
@@ -90,8 +95,14 @@ export class FamilyMemberHistoryCondition extends BackboneElement {
   expression: 'age.exists() or estimatedAge.empty()',
 })
 export class FamilyMemberHistory extends DomainResource {
+  /** Always 'FamilyMemberHistory', set by the constructor */
   declare readonly resourceType: 'FamilyMemberHistory';
 
+  /**
+   * Creates a FamilyMemberHistory.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<FamilyMemberHistory>) {
     super(init);
   }

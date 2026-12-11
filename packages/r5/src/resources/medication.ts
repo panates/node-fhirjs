@@ -15,6 +15,11 @@ import { DomainResource } from './domain-resource.js';
 /** Active or inactive ingredient */
 @FhirBackboneType({ path: 'Medication.ingredient' })
 export class MedicationIngredient extends BackboneElement {
+  /**
+   * Creates a MedicationIngredient.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationIngredient>) {
     super(init);
   }
@@ -73,6 +78,11 @@ export class MedicationIngredient extends BackboneElement {
 /** Details about packaged medications */
 @FhirBackboneType({ path: 'Medication.batch' })
 export class MedicationBatch extends BackboneElement {
+  /**
+   * Creates a MedicationBatch.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationBatch>) {
     super(init);
   }
@@ -91,8 +101,14 @@ export class MedicationBatch extends BackboneElement {
 /** This resource is primarily used for the identification and definition of a medication, including ingredients, for the purposes of prescribing, dispensing, and administering a medication as well as for making statements about medication use. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Medication' })
 export class Medication extends DomainResource {
+  /** Always 'Medication', set by the constructor */
   declare readonly resourceType: 'Medication';
 
+  /**
+   * Creates a Medication.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Medication>) {
     super(init);
   }

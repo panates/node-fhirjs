@@ -29,6 +29,11 @@ import { DomainResource } from './domain-resource.js';
 /** Characteristic */
 @FhirBackboneType({ path: 'EvidenceReport.subject.characteristic' })
 export class EvidenceReportSubjectCharacteristic extends BackboneElement {
+  /**
+   * Creates an EvidenceReportSubjectCharacteristic.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EvidenceReportSubjectCharacteristic>) {
     super(init);
   }
@@ -83,6 +88,11 @@ export class EvidenceReportSubjectCharacteristic extends BackboneElement {
 /** Focus of the report */
 @FhirBackboneType({ path: 'EvidenceReport.subject' })
 export class EvidenceReportSubject extends BackboneElement {
+  /**
+   * Creates an EvidenceReportSubject.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EvidenceReportSubject>) {
     super(init);
   }
@@ -99,6 +109,11 @@ export class EvidenceReportSubject extends BackboneElement {
 /** Target of the relationship */
 @FhirBackboneType({ path: 'EvidenceReport.relatesTo.target' })
 export class EvidenceReportRelatesToTarget extends BackboneElement {
+  /**
+   * Creates an EvidenceReportRelatesToTarget.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EvidenceReportRelatesToTarget>) {
     super(init);
   }
@@ -125,6 +140,11 @@ export class EvidenceReportRelatesToTarget extends BackboneElement {
 /** Relationships to other compositions/documents */
 @FhirBackboneType({ path: 'EvidenceReport.relatesTo' })
 export class EvidenceReportRelatesTo extends BackboneElement {
+  /**
+   * Creates an EvidenceReportRelatesTo.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EvidenceReportRelatesTo>) {
     super(init);
   }
@@ -149,6 +169,11 @@ export class EvidenceReportRelatesTo extends BackboneElement {
 /** Composition is broken into sections */
 @FhirBackboneType({ path: 'EvidenceReport.section' })
 export class EvidenceReportSection extends BackboneElement {
+  /**
+   * Creates an EvidenceReportSection.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EvidenceReportSection>) {
     super(init);
   }
@@ -250,8 +275,14 @@ export class EvidenceReportSection extends BackboneElement {
 /** The EvidenceReport Resource is a specialized container for a collection of resources and codeable concepts, adapted to support compositions of Evidence, EvidenceVariable, and Citation resources and related concepts. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/EvidenceReport' })
 export class EvidenceReport extends DomainResource {
+  /** Always 'EvidenceReport', set by the constructor */
   declare readonly resourceType: 'EvidenceReport';
 
+  /**
+   * Creates an EvidenceReport.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EvidenceReport>) {
     super(init);
   }

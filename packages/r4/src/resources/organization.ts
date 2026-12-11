@@ -19,6 +19,11 @@ import { DomainResource } from './domain-resource.js';
 /** Contact for the organization for a certain purpose */
 @FhirBackboneType({ path: 'Organization.contact' })
 export class OrganizationContact extends BackboneElement {
+  /**
+   * Creates an OrganizationContact.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<OrganizationContact>) {
     super(init);
   }
@@ -56,8 +61,14 @@ export class OrganizationContact extends BackboneElement {
   expression: '(identifier.count() + name.count()) > 0',
 })
 export class Organization extends DomainResource {
+  /** Always 'Organization', set by the constructor */
   declare readonly resourceType: 'Organization';
 
+  /**
+   * Creates an Organization.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Organization>) {
     super(init);
   }

@@ -16,8 +16,14 @@ import { DomainResource } from './domain-resource.js';
   url: 'http://hl7.org/fhir/StructureDefinition/DeviceUseStatement',
 })
 export class DeviceUseStatement extends DomainResource {
+  /** Always 'DeviceUseStatement', set by the constructor */
   declare readonly resourceType: 'DeviceUseStatement';
 
+  /**
+   * Creates a DeviceUseStatement.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceUseStatement>) {
     super(init);
   }

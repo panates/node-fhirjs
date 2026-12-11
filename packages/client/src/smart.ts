@@ -16,33 +16,55 @@ import {
 
 /** What a server's .well-known/smart-configuration says (the parts used here, and the rest) */
 export interface SmartConfiguration {
+  /** The issuer of the server's id_tokens */
   issuer?: string;
+  /** Where the user is sent to authorize an app; none when the server has no app launch */
   authorization_endpoint?: string;
+  /** Where tokens are asked for */
   token_endpoint: string;
+  /** How a client may authenticate at the token endpoint */
   token_endpoint_auth_methods_supported?: string[];
+  /** The grant types the server takes */
   grant_types_supported?: string[];
+  /** The scopes the server takes */
   scopes_supported?: string[];
+  /** The PKCE methods the server takes: `S256` */
   code_challenge_methods_supported?: string[];
+  /** The SMART capabilities of the server: `launch-ehr`, `client-public` ... */
   capabilities?: string[];
+  /** Other fields */
   [key: string]: unknown;
 }
 
 /** A token response, as the server sent it (the parts used here, and the rest) */
 export interface SmartTokenResponse {
+  /** The access token */
   access_token: string;
+  /** The token type: `Bearer` */
   token_type: string;
+  /** Seconds until the access token expires */
   expires_in?: number;
+  /** The scopes granted */
   scope?: string;
+  /** The token to get a new access token with */
   refresh_token?: string;
+  /** The id_token, with the scope openid */
   id_token?: string;
-  /** Launch context: the patient, encounter ... the app was launched for */
+  /** Launch context: the id of the patient the app was launched for */
   patient?: string;
+  /** Launch context: the id of the encounter the app was launched for */
   encounter?: string;
+  /** Other launch context and fields */
   [key: string]: unknown;
 }
 
 /** An error of the authorization server (OAuth's error and error_description) */
 export class SmartAuthError extends Error {
+  /**
+   * @param message - What went wrong
+   * @param status - The HTTP status of the server's answer, when there was one
+   * @param error - The OAuth error code (`invalid_grant` ...), when the server gave one
+   */
   constructor(
     message: string,
     readonly status?: number,
@@ -171,7 +193,13 @@ class TokenCache {
 /* Discovery                                                          */
 /* ------------------------------------------------------------------ */
 
-/** Reads [base]/.well-known/smart-configuration */
+/**
+ * Reads [base]/.well-known/smart-configuration.
+ *
+ * @param baseUrl - The FHIR server's base URL
+ * @param options - `fetch`: the fetch to use (default: the global one)
+ * @throws `SmartAuthError` when the server gives no configuration with a token_endpoint
+ */
 export async function discoverSmart(
   baseUrl: string | URL,
   options: FetchOption = {},
@@ -193,8 +221,10 @@ export async function discoverSmart(
 /* Backend services                                                   */
 /* ------------------------------------------------------------------ */
 
+/** The algorithms a backend service may sign its assertion with */
 export type SmartSigningAlgorithm = 'RS384' | 'ES384';
 
+/** Options of {@link SmartBackendServices} */
 export interface SmartBackendServicesOptions extends FetchOption {
   /** The token endpoint (from discoverSmart()) */
   tokenEndpoint: string;
@@ -241,6 +271,10 @@ export class SmartBackendServices {
   private readonly cache: TokenCache;
   private key?: Promise<CryptoKey>;
 
+  /**
+   * @param options - The token endpoint, the client and its key, and the scopes
+   * @throws `SmartAuthError` when the token endpoint is not https
+   */
   constructor(readonly options: SmartBackendServicesOptions) {
     checkEndpoint(options.tokenEndpoint, 'token endpoint');
     this.cache = new TokenCache(() => this.requestToken());
@@ -249,7 +283,12 @@ export class SmartBackendServices {
   /** The token provider for bearerToken(): cached until it expires, new on refresh */
   readonly provider: FhirTokenProvider = refresh => this.cache.get(refresh);
 
-  /** The signed client assertion (a JWT good for 5 minutes, with a new jti) */
+  /**
+   * The signed client assertion (a JWT good for 5 minutes, with a new jti).
+   *
+   * @throws `SmartAuthError` when the algorithm is not RS384 or ES384, the key
+   *   is not a private key, or Web Crypto is not available
+   */
   async assertion(): Promise<string> {
     const o = this.options;
     const alg = ALGORITHMS[o.alg];
@@ -319,12 +358,15 @@ export class SmartBackendServices {
 /* App launch                                                         */
 /* ------------------------------------------------------------------ */
 
+/** Options of {@link SmartAppLaunch} */
 export interface SmartAppLaunchOptions extends FetchOption {
   /** From discoverSmart() */
   configuration: SmartConfiguration;
   /** The FHIR server's base URL: the aud the token is for */
   fhirBaseUrl: string;
+  /** The client id the server registered */
   clientId: string;
+  /** Where the server sends the user back: the app's callback URL */
   redirectUri: string;
   /** Scopes: 'launch openid fhirUser patient/*.rs offline_access' */
   scope: string;
@@ -344,7 +386,9 @@ export interface SmartAppLaunchOptions extends FetchOption {
  * the URL) between the redirect and the callback
  */
 export interface SmartPendingAuthorization {
+  /** The state sent: the callback must carry it back */
   state: string;
+  /** The PKCE code verifier */
   codeVerifier: string;
   /** Sent when the scope has openid: the id_token must carry it back */
   nonce?: string;
@@ -362,13 +406,19 @@ export interface SmartUser {
 
 /** What the server granted: tokens and the launch context */
 export interface SmartSession {
+  /** The access token */
   accessToken: string;
   /** When the access token expires (ms since the epoch); undefined when not said */
   expiresAt?: number;
+  /** The token to get a new access token with */
   refreshToken?: string;
+  /** The scopes granted */
   scope?: string;
+  /** The id_token */
   idToken?: string;
+  /** Launch context: the id of the patient */
   patient?: string;
+  /** Launch context: the id of the encounter */
   encounter?: string;
   /** The user, from the verified id_token (scope openid) */
   user?: SmartUser;
@@ -405,6 +455,11 @@ const toSession = (
  * ```
  */
 export class SmartAppLaunch {
+  /**
+   * @param options - The server's configuration, the client, and the scopes
+   * @throws `SmartAuthError` when the server has no authorization_endpoint,
+   *   its token endpoint is not https, or it does not take PKCE with S256
+   */
   constructor(readonly options: SmartAppLaunchOptions) {
     if (!options.configuration.authorization_endpoint)
       throw new SmartAuthError(
@@ -452,8 +507,15 @@ export class SmartAppLaunch {
   }
 
   /**
-   * The redirect back: checks its state against the pending one, and trades
-   * the code for tokens
+   * The redirect back: checks its state against the pending one, trades the
+   * code for tokens, and verifies the id_token when one comes (unless
+   * `verifyIdToken` is false).
+   *
+   * @param callbackUrl - The URL the server sent the user back to
+   * @param pending - What `authorize()` made
+   * @throws `SmartAuthError` when the server refused, the state is not the one
+   *   sent, there is no code, the token request fails, or an id_token comes
+   *   and no issuer is known; `IdTokenError` when the id_token does not verify
    */
   async callback(
     callbackUrl: string | URL,
@@ -513,7 +575,12 @@ export class SmartAppLaunch {
     };
   }
 
-  /** A new access token with the session's refresh token; the updated session */
+  /**
+   * A new access token with the session's refresh token; the updated session.
+   *
+   * @throws `SmartAuthError` when the session has no refresh token or the
+   *   token request fails; `IdTokenError` when a new id_token does not verify
+   */
   async refresh(session: SmartSession): Promise<SmartSession> {
     if (!session.refreshToken)
       throw new SmartAuthError(

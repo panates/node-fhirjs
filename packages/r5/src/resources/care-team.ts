@@ -35,6 +35,11 @@ import { DomainResource } from './domain-resource.js';
   expression: 'role.exists() or member.exists()',
 })
 export class CareTeamParticipant extends BackboneElement {
+  /**
+   * Creates a CareTeamParticipant.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CareTeamParticipant>) {
     super(init);
   }
@@ -81,8 +86,14 @@ export class CareTeamParticipant extends BackboneElement {
 /** The Care Team includes all the people and organizations who plan to participate in the coordination and delivery of care. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/CareTeam' })
 export class CareTeam extends DomainResource {
+  /** Always 'CareTeam', set by the constructor */
   declare readonly resourceType: 'CareTeam';
 
+  /**
+   * Creates a CareTeam.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CareTeam>) {
     super(init);
   }

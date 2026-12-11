@@ -18,6 +18,11 @@ import { DomainResource } from './domain-resource.js';
 /** List of past encounter statuses */
 @FhirBackboneType({ path: 'Encounter.statusHistory' })
 export class EncounterStatusHistory extends BackboneElement {
+  /**
+   * Creates an EncounterStatusHistory.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EncounterStatusHistory>) {
     super(init);
   }
@@ -42,6 +47,11 @@ export class EncounterStatusHistory extends BackboneElement {
 /** List of past encounter classes */
 @FhirBackboneType({ path: 'Encounter.classHistory' })
 export class EncounterClassHistory extends BackboneElement {
+  /**
+   * Creates an EncounterClassHistory.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EncounterClassHistory>) {
     super(init);
   }
@@ -65,6 +75,11 @@ export class EncounterClassHistory extends BackboneElement {
 /** List of participants involved in the encounter */
 @FhirBackboneType({ path: 'Encounter.participant' })
 export class EncounterParticipant extends BackboneElement {
+  /**
+   * Creates an EncounterParticipant.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EncounterParticipant>) {
     super(init);
   }
@@ -97,6 +112,11 @@ export class EncounterParticipant extends BackboneElement {
 /** The list of diagnosis relevant to this encounter */
 @FhirBackboneType({ path: 'Encounter.diagnosis' })
 export class EncounterDiagnosis extends BackboneElement {
+  /**
+   * Creates an EncounterDiagnosis.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EncounterDiagnosis>) {
     super(init);
   }
@@ -129,6 +149,11 @@ export class EncounterDiagnosis extends BackboneElement {
 /** Details about the admission to a healthcare service */
 @FhirBackboneType({ path: 'Encounter.hospitalization' })
 export class EncounterHospitalization extends BackboneElement {
+  /**
+   * Creates an EncounterHospitalization.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EncounterHospitalization>) {
     super(init);
   }
@@ -212,6 +237,11 @@ export class EncounterHospitalization extends BackboneElement {
 /** List of locations where the patient has been */
 @FhirBackboneType({ path: 'Encounter.location' })
 export class EncounterLocation extends BackboneElement {
+  /**
+   * Creates an EncounterLocation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EncounterLocation>) {
     super(init);
   }
@@ -249,8 +279,14 @@ export class EncounterLocation extends BackboneElement {
 /** An interaction between a patient and healthcare provider(s) for the purpose of providing healthcare service(s) or assessing the health status of a patient. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Encounter' })
 export class Encounter extends DomainResource {
+  /** Always 'Encounter', set by the constructor */
   declare readonly resourceType: 'Encounter';
 
+  /**
+   * Creates an Encounter.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Encounter>) {
     super(init);
   }

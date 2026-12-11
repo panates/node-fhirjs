@@ -19,6 +19,11 @@ import { DomainResource } from './domain-resource.js';
 /** Relationships to other documents */
 @FhirBackboneType({ path: 'DocumentReference.relatesTo' })
 export class DocumentReferenceRelatesTo extends BackboneElement {
+  /**
+   * Creates a DocumentReferenceRelatesTo.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DocumentReferenceRelatesTo>) {
     super(init);
   }
@@ -49,6 +54,11 @@ export class DocumentReferenceRelatesTo extends BackboneElement {
 /** Document referenced */
 @FhirBackboneType({ path: 'DocumentReference.content' })
 export class DocumentReferenceContent extends BackboneElement {
+  /**
+   * Creates a DocumentReferenceContent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DocumentReferenceContent>) {
     super(init);
   }
@@ -72,6 +82,11 @@ export class DocumentReferenceContent extends BackboneElement {
 /** Clinical context of document */
 @FhirBackboneType({ path: 'DocumentReference.context' })
 export class DocumentReferenceContext extends BackboneElement {
+  /**
+   * Creates a DocumentReferenceContext.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DocumentReferenceContext>) {
     super(init);
   }
@@ -133,8 +148,14 @@ export class DocumentReferenceContext extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/DocumentReference',
 })
 export class DocumentReference extends DomainResource {
+  /** Always 'DocumentReference', set by the constructor */
   declare readonly resourceType: 'DocumentReference';
 
+  /**
+   * Creates a DocumentReference.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DocumentReference>) {
     super(init);
   }

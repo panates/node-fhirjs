@@ -14,6 +14,11 @@ import type { Reference } from './reference.js';
   url: 'http://hl7.org/fhir/StructureDefinition/ExtendedContactDetail',
 })
 export class ExtendedContactDetail extends DataType {
+  /**
+   * Creates an ExtendedContactDetail.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ExtendedContactDetail>) {
     super(init);
   }

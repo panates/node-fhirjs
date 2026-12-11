@@ -25,6 +25,11 @@ import { DomainResource } from './domain-resource.js';
 /** ValueSet details if this is coded */
 @FhirBackboneType({ path: 'OperationDefinition.parameter.binding' })
 export class OperationDefinitionParameterBinding extends BackboneElement {
+  /**
+   * Creates an OperationDefinitionParameterBinding.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<OperationDefinitionParameterBinding>) {
     super(init);
   }
@@ -50,6 +55,11 @@ export class OperationDefinitionParameterBinding extends BackboneElement {
 /** References to this parameter */
 @FhirBackboneType({ path: 'OperationDefinition.parameter.referencedFrom' })
 export class OperationDefinitionParameterReferencedFrom extends BackboneElement {
+  /**
+   * Creates an OperationDefinitionParameterReferencedFrom.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<OperationDefinitionParameterReferencedFrom>) {
     super(init);
   }
@@ -88,6 +98,11 @@ export class OperationDefinitionParameterReferencedFrom extends BackboneElement 
     "targetProfile.exists() implies (type = 'Reference' or type = 'canonical')",
 })
 export class OperationDefinitionParameter extends BackboneElement {
+  /**
+   * Creates an OperationDefinitionParameter.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<OperationDefinitionParameter>) {
     super(init);
   }
@@ -171,6 +186,11 @@ export class OperationDefinitionParameter extends BackboneElement {
 /** Define overloaded variants for when generating code */
 @FhirBackboneType({ path: 'OperationDefinition.overload' })
 export class OperationDefinitionOverload extends BackboneElement {
+  /**
+   * Creates an OperationDefinitionOverload.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<OperationDefinitionOverload>) {
     super(init);
   }
@@ -199,8 +219,14 @@ export class OperationDefinitionOverload extends BackboneElement {
     "name.exists() implies name.matches('[A-Z]([A-Za-z0-9_]){0,254}')",
 })
 export class OperationDefinition extends DomainResource {
+  /** Always 'OperationDefinition', set by the constructor */
   declare readonly resourceType: 'OperationDefinition';
 
+  /**
+   * Creates an OperationDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<OperationDefinition>) {
     super(init);
   }

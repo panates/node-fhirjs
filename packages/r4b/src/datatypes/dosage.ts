@@ -12,6 +12,11 @@ import type { Timing } from './timing.js';
 /** Amount of medication administered */
 @FhirBackboneType({ path: 'Dosage.doseAndRate' })
 export class DosageDoseAndRate extends Element {
+  /**
+   * Creates a DosageDoseAndRate.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DosageDoseAndRate>) {
     super(init);
   }
@@ -51,6 +56,11 @@ export class DosageDoseAndRate extends Element {
 /** Base StructureDefinition for Dosage Type: Indicates how the medication is/was taken or should be taken by the patient. */
 @FhirComplexType({ url: 'http://hl7.org/fhir/StructureDefinition/Dosage' })
 export class Dosage extends BackboneElement {
+  /**
+   * Creates a Dosage.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Dosage>) {
     super(init);
   }

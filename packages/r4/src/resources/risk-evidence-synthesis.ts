@@ -22,6 +22,11 @@ import { DomainResource } from './domain-resource.js';
 /** What sample size was involved? */
 @FhirBackboneType({ path: 'RiskEvidenceSynthesis.sampleSize' })
 export class RiskEvidenceSynthesisSampleSize extends BackboneElement {
+  /**
+   * Creates a RiskEvidenceSynthesisSampleSize.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RiskEvidenceSynthesisSampleSize>) {
     super(init);
   }
@@ -47,6 +52,11 @@ export class RiskEvidenceSynthesisSampleSize extends BackboneElement {
   path: 'RiskEvidenceSynthesis.riskEstimate.precisionEstimate',
 })
 export class RiskEvidenceSynthesisRiskEstimatePrecisionEstimate extends BackboneElement {
+  /**
+   * Creates a RiskEvidenceSynthesisRiskEstimatePrecisionEstimate.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<RiskEvidenceSynthesisRiskEstimatePrecisionEstimate>,
   ) {
@@ -82,6 +92,11 @@ export class RiskEvidenceSynthesisRiskEstimatePrecisionEstimate extends Backbone
 /** What was the estimated risk */
 @FhirBackboneType({ path: 'RiskEvidenceSynthesis.riskEstimate' })
 export class RiskEvidenceSynthesisRiskEstimate extends BackboneElement {
+  /**
+   * Creates a RiskEvidenceSynthesisRiskEstimate.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RiskEvidenceSynthesisRiskEstimate>) {
     super(init);
   }
@@ -139,6 +154,11 @@ export class RiskEvidenceSynthesisRiskEstimate extends BackboneElement {
   path: 'RiskEvidenceSynthesis.certainty.certaintySubcomponent',
 })
 export class RiskEvidenceSynthesisCertaintyCertaintySubcomponent extends BackboneElement {
+  /**
+   * Creates a RiskEvidenceSynthesisCertaintyCertaintySubcomponent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<RiskEvidenceSynthesisCertaintyCertaintySubcomponent>,
   ) {
@@ -174,6 +194,11 @@ export class RiskEvidenceSynthesisCertaintyCertaintySubcomponent extends Backbon
 /** How certain is the risk */
 @FhirBackboneType({ path: 'RiskEvidenceSynthesis.certainty' })
 export class RiskEvidenceSynthesisCertainty extends BackboneElement {
+  /**
+   * Creates a RiskEvidenceSynthesisCertainty.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RiskEvidenceSynthesisCertainty>) {
     super(init);
   }
@@ -213,8 +238,14 @@ export class RiskEvidenceSynthesisCertainty extends BackboneElement {
   expression: "name.matches('[A-Z]([A-Za-z0-9_]){0,254}')",
 })
 export class RiskEvidenceSynthesis extends DomainResource {
+  /** Always 'RiskEvidenceSynthesis', set by the constructor */
   declare readonly resourceType: 'RiskEvidenceSynthesis';
 
+  /**
+   * Creates a RiskEvidenceSynthesis.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RiskEvidenceSynthesis>) {
     super(init);
   }

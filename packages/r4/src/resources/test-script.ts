@@ -27,6 +27,11 @@ import { DomainResource } from './domain-resource.js';
 /** An abstract server representing a client or sender in a message exchange */
 @FhirBackboneType({ path: 'TestScript.origin' })
 export class TestScriptOrigin extends BackboneElement {
+  /**
+   * Creates a TestScriptOrigin.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestScriptOrigin>) {
     super(init);
   }
@@ -51,6 +56,11 @@ export class TestScriptOrigin extends BackboneElement {
 /** An abstract server representing a destination or receiver in a message exchange */
 @FhirBackboneType({ path: 'TestScript.destination' })
 export class TestScriptDestination extends BackboneElement {
+  /**
+   * Creates a TestScriptDestination.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestScriptDestination>) {
     super(init);
   }
@@ -76,6 +86,11 @@ export class TestScriptDestination extends BackboneElement {
 /** Links to the FHIR specification */
 @FhirBackboneType({ path: 'TestScript.metadata.link' })
 export class TestScriptMetadataLink extends BackboneElement {
+  /**
+   * Creates a TestScriptMetadataLink.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestScriptMetadataLink>) {
     super(init);
   }
@@ -94,6 +109,11 @@ export class TestScriptMetadataLink extends BackboneElement {
 /** Capabilities that are assumed to function correctly on the FHIR server being tested */
 @FhirBackboneType({ path: 'TestScript.metadata.capability' })
 export class TestScriptMetadataCapability extends BackboneElement {
+  /**
+   * Creates a TestScriptMetadataCapability.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestScriptMetadataCapability>) {
     super(init);
   }
@@ -144,6 +164,11 @@ export class TestScriptMetadataCapability extends BackboneElement {
   expression: 'capability.required.exists() or capability.validated.exists()',
 })
 export class TestScriptMetadata extends BackboneElement {
+  /**
+   * Creates a TestScriptMetadata.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestScriptMetadata>) {
     super(init);
   }
@@ -160,6 +185,11 @@ export class TestScriptMetadata extends BackboneElement {
 /** Fixture in the test script - by reference (uri) */
 @FhirBackboneType({ path: 'TestScript.fixture' })
 export class TestScriptFixture extends BackboneElement {
+  /**
+   * Creates a TestScriptFixture.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestScriptFixture>) {
     super(init);
   }
@@ -188,6 +218,11 @@ export class TestScriptFixture extends BackboneElement {
   expression: 'expression.empty() or headerField.empty() or path.empty()',
 })
 export class TestScriptVariable extends BackboneElement {
+  /**
+   * Creates a TestScriptVariable.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestScriptVariable>) {
     super(init);
   }
@@ -236,6 +271,11 @@ export class TestScriptVariable extends BackboneElement {
 /** Each operation can have one or more header elements */
 @FhirBackboneType({ path: 'TestScript.setup.action.operation.requestHeader' })
 export class TestScriptSetupActionOperationRequestHeader extends BackboneElement {
+  /**
+   * Creates a TestScriptSetupActionOperationRequestHeader.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestScriptSetupActionOperationRequestHeader>) {
     super(init);
   }
@@ -262,6 +302,11 @@ export class TestScriptSetupActionOperationRequestHeader extends BackboneElement
     "sourceId.exists() or (targetId.count() + url.count() + params.count() = 1) or (type.code in ('capabilities' |'search' | 'transaction' | 'history'))",
 })
 export class TestScriptSetupActionOperation extends BackboneElement {
+  /**
+   * Creates a TestScriptSetupActionOperation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestScriptSetupActionOperation>) {
     super(init);
   }
@@ -410,6 +455,11 @@ export class TestScriptSetupActionOperation extends BackboneElement {
     "(response.empty() and responseCode.empty() and direction = 'request') or direction.empty() or direction = 'response'",
 })
 export class TestScriptSetupActionAssert extends BackboneElement {
+  /**
+   * Creates a TestScriptSetupActionAssert.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestScriptSetupActionAssert>) {
     super(init);
   }
@@ -571,6 +621,11 @@ export class TestScriptSetupActionAssert extends BackboneElement {
   expression: 'operation.exists() xor assert.exists()',
 })
 export class TestScriptSetupAction extends BackboneElement {
+  /**
+   * Creates a TestScriptSetupAction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestScriptSetupAction>) {
     super(init);
   }
@@ -587,6 +642,11 @@ export class TestScriptSetupAction extends BackboneElement {
 /** A series of required setup operations before tests are executed */
 @FhirBackboneType({ path: 'TestScript.setup' })
 export class TestScriptSetup extends BackboneElement {
+  /**
+   * Creates a TestScriptSetup.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestScriptSetup>) {
     super(init);
   }
@@ -606,6 +666,11 @@ export class TestScriptSetup extends BackboneElement {
   expression: 'operation.exists() xor assert.exists()',
 })
 export class TestScriptTestAction extends BackboneElement {
+  /**
+   * Creates a TestScriptTestAction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestScriptTestAction>) {
     super(init);
   }
@@ -654,6 +719,11 @@ export class TestScriptTestAction extends BackboneElement {
 /** A test in this script */
 @FhirBackboneType({ path: 'TestScript.test' })
 export class TestScriptTest extends BackboneElement {
+  /**
+   * Creates a TestScriptTest.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestScriptTest>) {
     super(init);
   }
@@ -676,6 +746,11 @@ export class TestScriptTest extends BackboneElement {
 /** One or more teardown operations to perform */
 @FhirBackboneType({ path: 'TestScript.teardown.action' })
 export class TestScriptTeardownAction extends BackboneElement {
+  /**
+   * Creates a TestScriptTeardownAction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestScriptTeardownAction>) {
     super(init);
   }
@@ -696,6 +771,11 @@ export class TestScriptTeardownAction extends BackboneElement {
 /** A series of required clean up steps */
 @FhirBackboneType({ path: 'TestScript.teardown' })
 export class TestScriptTeardown extends BackboneElement {
+  /**
+   * Creates a TestScriptTeardown.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestScriptTeardown>) {
     super(init);
   }
@@ -715,8 +795,14 @@ export class TestScriptTeardown extends BackboneElement {
   expression: "name.matches('[A-Z]([A-Za-z0-9_]){0,254}')",
 })
 export class TestScript extends DomainResource {
+  /** Always 'TestScript', set by the constructor */
   declare readonly resourceType: 'TestScript';
 
+  /**
+   * Creates a TestScript.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestScript>) {
     super(init);
   }

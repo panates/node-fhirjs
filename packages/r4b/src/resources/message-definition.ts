@@ -30,6 +30,11 @@ import { DomainResource } from './domain-resource.js';
   expression: "max='*' or (max.toInteger() > 0)",
 })
 export class MessageDefinitionFocus extends BackboneElement {
+  /**
+   * Creates a MessageDefinitionFocus.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MessageDefinitionFocus>) {
     super(init);
   }
@@ -66,6 +71,11 @@ export class MessageDefinitionFocus extends BackboneElement {
 /** Responses to this message */
 @FhirBackboneType({ path: 'MessageDefinition.allowedResponse' })
 export class MessageDefinitionAllowedResponse extends BackboneElement {
+  /**
+   * Creates a MessageDefinitionAllowedResponse.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MessageDefinitionAllowedResponse>) {
     super(init);
   }
@@ -94,8 +104,14 @@ export class MessageDefinitionAllowedResponse extends BackboneElement {
     "name.exists() implies name.matches('[A-Z]([A-Za-z0-9_]){0,254}')",
 })
 export class MessageDefinition extends DomainResource {
+  /** Always 'MessageDefinition', set by the constructor */
   declare readonly resourceType: 'MessageDefinition';
 
+  /**
+   * Creates a MessageDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MessageDefinition>) {
     super(init);
   }

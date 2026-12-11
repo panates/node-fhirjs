@@ -1,3 +1,6 @@
+/** A value of a search parameter; a Date is written as its instant in UTC */
+export type FhirSearchValue = string | number | boolean | Date;
+
 /**
  * Search parameters: `{ name: 'smith', birthdate: ['ge1970', 'lt1980'] }`.
  * A value list repeats the parameter (both must hold, AND); several values
@@ -5,7 +8,6 @@
  * as FHIR writes them. Modifiers and chains are in the key: `'name:exact'`,
  * `'subject:Patient.name'`. undefined and null leave a parameter out.
  */
-export type FhirSearchValue = string | number | boolean | Date;
 export type FhirSearchParams =
   | Record<
       string,
@@ -17,7 +19,7 @@ export type FhirSearchParams =
 const valueOf = (v: FhirSearchValue): string =>
   v instanceof Date ? v.toISOString() : String(v);
 
-/** Search parameters as URLSearchParams */
+/** Search parameters as URLSearchParams; a copy when they are URLSearchParams already */
 export function toSearchParams(
   params: FhirSearchParams | undefined,
 ): URLSearchParams {

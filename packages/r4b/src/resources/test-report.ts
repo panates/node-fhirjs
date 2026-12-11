@@ -21,6 +21,11 @@ import { DomainResource } from './domain-resource.js';
 /** A participant in the test execution, either the execution engine, a client, or a server */
 @FhirBackboneType({ path: 'TestReport.participant' })
 export class TestReportParticipant extends BackboneElement {
+  /**
+   * Creates a TestReportParticipant.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestReportParticipant>) {
     super(init);
   }
@@ -51,6 +56,11 @@ export class TestReportParticipant extends BackboneElement {
 /** The operation to perform */
 @FhirBackboneType({ path: 'TestReport.setup.action.operation' })
 export class TestReportSetupActionOperation extends BackboneElement {
+  /**
+   * Creates a TestReportSetupActionOperation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestReportSetupActionOperation>) {
     super(init);
   }
@@ -81,6 +91,11 @@ export class TestReportSetupActionOperation extends BackboneElement {
 /** The assertion to perform */
 @FhirBackboneType({ path: 'TestReport.setup.action.assert' })
 export class TestReportSetupActionAssert extends BackboneElement {
+  /**
+   * Creates a TestReportSetupActionAssert.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestReportSetupActionAssert>) {
     super(init);
   }
@@ -118,6 +133,11 @@ export class TestReportSetupActionAssert extends BackboneElement {
   expression: 'operation.exists() xor assert.exists()',
 })
 export class TestReportSetupAction extends BackboneElement {
+  /**
+   * Creates a TestReportSetupAction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestReportSetupAction>) {
     super(init);
   }
@@ -134,6 +154,11 @@ export class TestReportSetupAction extends BackboneElement {
 /** The results of the series of required setup operations before the tests were executed */
 @FhirBackboneType({ path: 'TestReport.setup' })
 export class TestReportSetup extends BackboneElement {
+  /**
+   * Creates a TestReportSetup.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestReportSetup>) {
     super(init);
   }
@@ -153,6 +178,11 @@ export class TestReportSetup extends BackboneElement {
   expression: 'operation.exists() xor assert.exists()',
 })
 export class TestReportTestAction extends BackboneElement {
+  /**
+   * Creates a TestReportTestAction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestReportTestAction>) {
     super(init);
   }
@@ -169,6 +199,11 @@ export class TestReportTestAction extends BackboneElement {
 /** A test executed from the test script */
 @FhirBackboneType({ path: 'TestReport.test' })
 export class TestReportTest extends BackboneElement {
+  /**
+   * Creates a TestReportTest.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestReportTest>) {
     super(init);
   }
@@ -191,6 +226,11 @@ export class TestReportTest extends BackboneElement {
 /** One or more teardown operations performed */
 @FhirBackboneType({ path: 'TestReport.teardown.action' })
 export class TestReportTeardownAction extends BackboneElement {
+  /**
+   * Creates a TestReportTeardownAction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestReportTeardownAction>) {
     super(init);
   }
@@ -203,6 +243,11 @@ export class TestReportTeardownAction extends BackboneElement {
 /** The results of running the series of required clean up steps */
 @FhirBackboneType({ path: 'TestReport.teardown' })
 export class TestReportTeardown extends BackboneElement {
+  /**
+   * Creates a TestReportTeardown.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestReportTeardown>) {
     super(init);
   }
@@ -215,8 +260,14 @@ export class TestReportTeardown extends BackboneElement {
 /** A summary of information based on the results of executing a TestScript. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/TestReport' })
 export class TestReport extends DomainResource {
+  /** Always 'TestReport', set by the constructor */
   declare readonly resourceType: 'TestReport';
 
+  /**
+   * Creates a TestReport.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestReport>) {
     super(init);
   }

@@ -45,6 +45,11 @@ import { DomainResource } from './domain-resource.js';
 /** Constraints on fulfillment tasks */
 @FhirBackboneType({ path: 'Task.restriction' })
 export class TaskRestriction extends BackboneElement {
+  /**
+   * Creates a TaskRestriction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TaskRestriction>) {
     super(init);
   }
@@ -77,6 +82,11 @@ export class TaskRestriction extends BackboneElement {
 /** Information used to perform task */
 @FhirBackboneType({ path: 'Task.input' })
 export class TaskInput extends BackboneElement {
+  /**
+   * Creates a TaskInput.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TaskInput>) {
     super(init);
   }
@@ -308,6 +318,11 @@ export class TaskInput extends BackboneElement {
 /** Information produced as part of task */
 @FhirBackboneType({ path: 'Task.output' })
 export class TaskOutput extends BackboneElement {
+  /**
+   * Creates a TaskOutput.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TaskOutput>) {
     super(init);
   }
@@ -547,8 +562,14 @@ export class TaskOutput extends BackboneElement {
     'lastModified.exists().not() or authoredOn.exists().not() or lastModified >= authoredOn',
 })
 export class Task extends DomainResource {
+  /** Always 'Task', set by the constructor */
   declare readonly resourceType: 'Task';
 
+  /**
+   * Creates a Task.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Task>) {
     super(init);
   }

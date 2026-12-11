@@ -10,6 +10,11 @@ import { DomainResource } from './domain-resource.js';
 /** The specific medication, food or laboratory test that interacts */
 @FhirBackboneType({ path: 'MedicinalProductInteraction.interactant' })
 export class MedicinalProductInteractionInteractant extends BackboneElement {
+  /**
+   * Creates a MedicinalProductInteractionInteractant.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductInteractionInteractant>) {
     super(init);
   }
@@ -44,8 +49,14 @@ export class MedicinalProductInteractionInteractant extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/MedicinalProductInteraction',
 })
 export class MedicinalProductInteraction extends DomainResource {
+  /** Always 'MedicinalProductInteraction', set by the constructor */
   declare readonly resourceType: 'MedicinalProductInteraction';
 
+  /**
+   * Creates a MedicinalProductInteraction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductInteraction>) {
     super(init);
   }

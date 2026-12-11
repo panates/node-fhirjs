@@ -72,6 +72,11 @@ import type { Range } from './range.js';
   expression: 'timeOfDay.empty() or when.empty()',
 })
 export class TimingRepeat extends Element {
+  /**
+   * Creates a TimingRepeat.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TimingRepeat>) {
     super(init);
   }
@@ -192,6 +197,11 @@ export class TimingRepeat extends Element {
 /** Base StructureDefinition for Timing Type: Specifies an event that may occur multiple times. Timing schedules are used to record when things are planned, expected or requested to occur. The most common usage is in dosage instructions for medications. They are also used when planning care of various kinds, and may be used for reporting the schedule to which past regular activities were carried out. */
 @FhirComplexType({ url: 'http://hl7.org/fhir/StructureDefinition/Timing' })
 export class Timing extends BackboneElement {
+  /**
+   * Creates a Timing.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Timing>) {
     super(init);
   }

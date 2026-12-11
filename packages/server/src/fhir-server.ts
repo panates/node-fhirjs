@@ -40,12 +40,13 @@ import type {
 } from './security.js';
 import { exportSubset, subsetOf, subsetted } from './subset.js';
 
-/** A step around each exchange: (request, next) => response, as in the client */
+/** A step around each exchange: `(request, next) => response`, as in the client */
 export type FhirServerInterceptor = (
   request: Request,
   next: (request: Request) => Promise<Response>,
 ) => Promise<Response>;
 
+/** The options of a FhirServer */
 export interface FhirServerOptions {
   /** The FHIR version's model (and profiles, packages) resources are checked with */
   fhir: FhirContext;
@@ -60,7 +61,7 @@ export interface FhirServerOptions {
   base?: string;
   /** Steps around each exchange, the first given outermost */
   interceptors?: readonly FhirServerInterceptor[];
-  /** Entries of a history page when _count is not given (default 50) */
+  /** Entries of a search or history page when _count is not given (default 50) */
   defaultCount?: number;
   /** The most entries a page has, whatever _count asks (default 500) */
   maxCount?: number;
@@ -68,7 +69,7 @@ export interface FhirServerOptions {
   maxBundleEntries?: number;
   /** The most resources _include and _revinclude add to a page (default 1000) */
   maxIncludes?: number;
-  /** The software name in the CapabilityStatement */
+  /** The software name in the CapabilityStatement (default `@fhirjs/server`) */
   name?: string;
   /**
    * Who may call, and what they may do: authenticators and an authorizer.
@@ -149,7 +150,9 @@ const STATUS_LINE: Record<StoredVersion['method'], string> = {
  * ```
  */
 export class FhirServer {
+  /** The model resources are checked with: `options.fhir` */
   readonly fhir: FhirContext;
+  /** The path the server answers under, without a trailing '/'; '' for the root */
   readonly base: string;
   private readonly _main: FhirStore;
   private readonly _served = new Map<string, Served>();
@@ -159,7 +162,15 @@ export class FhirServer {
   /** $export, when the options give it */
   readonly bulkExport?: BulkExport;
 
-  constructor(readonly options: FhirServerOptions) {
+  /**
+   * @param options - The model, the store, and what else the server does
+   * @throws TypeError when `base` is not a path, a type of `resources` is
+   *   not one of the model, or the store does not serve it
+   */
+  constructor(
+    /** The options it was made with */
+    readonly options: FhirServerOptions,
+  ) {
     this.fhir = options.fhir;
     this._matcher = new SearchMatcher(this.fhir);
     this.base = (options.base ?? '').replace(/\/+$/, '');
@@ -2154,7 +2165,11 @@ export class FhirServer {
   /* Capabilities                                                     */
   /* ---------------------------------------------------------------- */
 
-  /** The CapabilityStatement: what each type's store declares */
+  /**
+   * The CapabilityStatement: what each type's store declares.
+   *
+   * @param baseUrl - The server's base URL: 'https://host/fhir'
+   */
   capabilityStatement(baseUrl: string): Record<string, any> {
     const resource = [...this._served].map(
       ([type, { store, caps, params }]) => {
@@ -2323,7 +2338,7 @@ function entryMethod(entry: any, index: number): string {
   return method;
 }
 
-/** The objects of a resource that hold a reference: { reference: '...' } */
+/** The objects of a resource that hold a reference: `{ reference: '...' }` */
 function referencesOf(value: unknown, out: Record<string, any>[] = []) {
   if (Array.isArray(value)) for (const v of value) referencesOf(v, out);
   else if (value && typeof value === 'object') {

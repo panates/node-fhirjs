@@ -21,6 +21,11 @@ import { DomainResource } from './domain-resource.js';
 /** Characteristics e.g. a product's onset of action */
 @FhirBackboneType({ path: 'AdministrableProductDefinition.property' })
 export class AdministrableProductDefinitionProperty extends BackboneElement {
+  /**
+   * Creates an AdministrableProductDefinitionProperty.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AdministrableProductDefinitionProperty>) {
     super(init);
   }
@@ -76,6 +81,11 @@ export class AdministrableProductDefinitionProperty extends BackboneElement {
   path: 'AdministrableProductDefinition.routeOfAdministration.targetSpecies.withdrawalPeriod',
 })
 export class AdministrableProductDefinitionRouteOfAdministrationTargetSpeciesWithdrawalPeriod extends BackboneElement {
+  /**
+   * Creates an AdministrableProductDefinitionRouteOfAdministrationTargetSpeciesWithdrawalPeriod.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<AdministrableProductDefinitionRouteOfAdministrationTargetSpeciesWithdrawalPeriod>,
   ) {
@@ -109,6 +119,11 @@ export class AdministrableProductDefinitionRouteOfAdministrationTargetSpeciesWit
   path: 'AdministrableProductDefinition.routeOfAdministration.targetSpecies',
 })
 export class AdministrableProductDefinitionRouteOfAdministrationTargetSpecies extends BackboneElement {
+  /**
+   * Creates an AdministrableProductDefinitionRouteOfAdministrationTargetSpecies.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<AdministrableProductDefinitionRouteOfAdministrationTargetSpecies>,
   ) {
@@ -141,6 +156,11 @@ export class AdministrableProductDefinitionRouteOfAdministrationTargetSpecies ex
   path: 'AdministrableProductDefinition.routeOfAdministration',
 })
 export class AdministrableProductDefinitionRouteOfAdministration extends BackboneElement {
+  /**
+   * Creates an AdministrableProductDefinitionRouteOfAdministration.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<AdministrableProductDefinitionRouteOfAdministration>,
   ) {
@@ -201,8 +221,14 @@ export class AdministrableProductDefinitionRouteOfAdministration extends Backbon
     '(AdministrableProductDefinition.routeOfAdministration.code.count() + AdministrableProductDefinition.formOf.resolve().route.count())  < 2',
 })
 export class AdministrableProductDefinition extends DomainResource {
+  /** Always 'AdministrableProductDefinition', set by the constructor */
   declare readonly resourceType: 'AdministrableProductDefinition';
 
+  /**
+   * Creates an AdministrableProductDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AdministrableProductDefinition>) {
     super(init);
   }

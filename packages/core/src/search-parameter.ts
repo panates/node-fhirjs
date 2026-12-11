@@ -20,6 +20,7 @@ export interface FhirSearchParameter {
   url: string;
   /** The name in a search URL: 'birthdate' */
   code: string;
+  /** The kind of value it searches: 'date', 'token', 'reference' */
   type: FhirSearchParamType;
   /** The resource types it applies to: ['Patient'], or ['Resource'] for _id */
   base: string[];

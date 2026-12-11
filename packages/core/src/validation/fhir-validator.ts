@@ -16,9 +16,18 @@ const isObject = (v: unknown): v is Record<string, any> =>
  * bases and its profiles, on every node of the resource.
  */
 export class FhirInvariants {
+  /** The FHIRPath engine the invariants run with, on the model's types */
   readonly fhirPath: FhirPath;
 
-  constructor(readonly model: FhirModel) {
+  /**
+   * Use `FhirContext.invariants` to get the one of a context, cached.
+   *
+   * @param model - The model whose types and profiles have the invariants
+   */
+  constructor(
+    /** The model whose types and profiles have the invariants */
+    readonly model: FhirModel,
+  ) {
     this.fhirPath = new FhirPath({
       model: fhirPathModelOf(model),
       // R4 invariants (que-7, dom-3) lean on lenient typing
@@ -30,6 +39,10 @@ export class FhirInvariants {
   /**
    * The issues of a resource (in its JSON form) against the invariants of
    * `types`: its own type and the profiles it is checked against
+   *
+   * @param json - The resource in its JSON form
+   * @param types - Its type and the profiles to check
+   * @param root - Where the issues are located from
    */
   check(
     json: Record<string, any>,

@@ -16,6 +16,7 @@ import type { FhirPackage } from './package/fhir-package.js';
 import { resourceTypeOf } from './resource-type.js';
 import { FhirInvariants } from './validation/fhir-validator.js';
 
+/** The options of `FhirContext.validate()`: the codec options and these */
 export interface FhirValidateOptions extends FhirCodecOptions {
   /** Run the invariants (FHIRPath constraints) of the types and profiles (default true) */
   invariants?: boolean;
@@ -24,10 +25,11 @@ export interface FhirValidateOptions extends FhirCodecOptions {
    * URLs or type names of profiles the model has
    */
   profile?: string | string[];
-  /** Keep warnings in the result (default true) */
+  /** Keep warning and information issues in the result (default true) */
   warnings?: boolean;
 }
 
+/** What `FhirContext.validate()` found */
 export interface FhirValidationResult {
   /** No issue of severity error or fatal */
   valid: boolean;
@@ -49,11 +51,23 @@ type TypeArg<T> = string | (abstract new (...args: any[]) => T);
 export class FhirContext {
   private readonly _codecs = new Map<string, FhirCodecs>();
 
+  /**
+   * The model the context works with: the one given, or a new one when
+   * `types` or `packages` were given
+   */
   readonly model: FhirModel;
+  /** The codec options used when a call gives none */
   readonly options: FhirCodecOptions;
   /** What loading each package gave: counts and warnings */
   readonly packageReports: FhirPackageReport[] = [];
 
+  /**
+   * @param model - The model of a FHIR version (from `@fhirjs/r4`, `r4b` or
+   *   `r5`)
+   * @param options - Default codec options, and the types and packages to add
+   *   to the model
+   * @throws TypeError when a class in `types` is not a decorated FHIR type
+   */
   constructor(
     model: FhirModel,
     options: FhirCodecOptions & {
@@ -77,7 +91,14 @@ export class FhirContext {
   /**
    * Reads a resource (or a data type, when `type` names one) from JSON text
    * or a parsed JSON object. Without `type`, the class is the one of its
-   * resourceType. Throws FhirCodecError.
+   * resourceType.
+   *
+   * @param input - JSON text, or a parsed JSON object
+   * @param type - A type name or class; default: by the resourceType
+   * @param options - Codec options for this call
+   * @throws FhirCodecError when the input is not a valid value of the type
+   * @throws SyntaxError when `input` is text that is not JSON
+   * @throws TypeError when `type` is not a type of the model
    */
   decode<T = any>(
     input: string | object,
@@ -94,7 +115,16 @@ export class FhirContext {
     return this.codecs('decode', options).run(name, json);
   }
 
-  /** Writes a resource or data type in its JSON form. Throws FhirCodecError. */
+  /**
+   * Writes a resource or data type in its JSON form.
+   *
+   * @param value - An instance, or a plain object
+   * @param type - A type name or class; default: by the value's class or
+   *   resourceType
+   * @param options - Codec options for this call
+   * @throws FhirCodecError when the value is not a valid value of the type
+   * @throws TypeError when `type` is not a type of the model
+   */
   encode(
     value: object,
     type?: TypeArg<any>,
@@ -115,6 +145,12 @@ export class FhirContext {
    * bindings, its profiles (meta.profile, and `profile`), the extensions it
    * uses, and the invariants of its types and profiles. Does not throw for an
    * invalid resource: the result lists the issues.
+   *
+   * @param input - JSON text, a parsed JSON object, or an instance
+   * @param type - A type name or class; default: by the resourceType
+   * @param options - Codec options, and what to check
+   * @throws SyntaxError when `input` is text that is not JSON
+   * @throws TypeError when `type` is not a type of the model
    */
   validate(
     input: string | object,

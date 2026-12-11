@@ -14,6 +14,11 @@ import { DomainResource } from './domain-resource.js';
   path: 'MedicinalProductIngredient.specifiedSubstance.strength.referenceStrength',
 })
 export class MedicinalProductIngredientSpecifiedSubstanceStrengthReferenceStrength extends BackboneElement {
+  /**
+   * Creates a MedicinalProductIngredientSpecifiedSubstanceStrengthReferenceStrength.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<MedicinalProductIngredientSpecifiedSubstanceStrengthReferenceStrength>,
   ) {
@@ -47,6 +52,11 @@ export class MedicinalProductIngredientSpecifiedSubstanceStrengthReferenceStreng
   path: 'MedicinalProductIngredient.specifiedSubstance.strength',
 })
 export class MedicinalProductIngredientSpecifiedSubstanceStrength extends BackboneElement {
+  /**
+   * Creates a MedicinalProductIngredientSpecifiedSubstanceStrength.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<MedicinalProductIngredientSpecifiedSubstanceStrength>,
   ) {
@@ -90,6 +100,11 @@ export class MedicinalProductIngredientSpecifiedSubstanceStrength extends Backbo
 /** A specified substance that comprises this ingredient */
 @FhirBackboneType({ path: 'MedicinalProductIngredient.specifiedSubstance' })
 export class MedicinalProductIngredientSpecifiedSubstance extends BackboneElement {
+  /**
+   * Creates a MedicinalProductIngredientSpecifiedSubstance.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductIngredientSpecifiedSubstance>) {
     super(init);
   }
@@ -118,6 +133,11 @@ export class MedicinalProductIngredientSpecifiedSubstance extends BackboneElemen
 /** The ingredient substance */
 @FhirBackboneType({ path: 'MedicinalProductIngredient.substance' })
 export class MedicinalProductIngredientSubstance extends BackboneElement {
+  /**
+   * Creates a MedicinalProductIngredientSubstance.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductIngredientSubstance>) {
     super(init);
   }
@@ -140,8 +160,14 @@ export class MedicinalProductIngredientSubstance extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/MedicinalProductIngredient',
 })
 export class MedicinalProductIngredient extends DomainResource {
+  /** Always 'MedicinalProductIngredient', set by the constructor */
   declare readonly resourceType: 'MedicinalProductIngredient';
 
+  /**
+   * Creates a MedicinalProductIngredient.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductIngredient>) {
     super(init);
   }

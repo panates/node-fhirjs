@@ -22,6 +22,11 @@ import { DomainResource } from './domain-resource.js';
 /** What sample size was involved? */
 @FhirBackboneType({ path: 'EffectEvidenceSynthesis.sampleSize' })
 export class EffectEvidenceSynthesisSampleSize extends BackboneElement {
+  /**
+   * Creates an EffectEvidenceSynthesisSampleSize.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EffectEvidenceSynthesisSampleSize>) {
     super(init);
   }
@@ -45,6 +50,11 @@ export class EffectEvidenceSynthesisSampleSize extends BackboneElement {
 /** What was the result per exposure? */
 @FhirBackboneType({ path: 'EffectEvidenceSynthesis.resultsByExposure' })
 export class EffectEvidenceSynthesisResultsByExposure extends BackboneElement {
+  /**
+   * Creates an EffectEvidenceSynthesisResultsByExposure.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EffectEvidenceSynthesisResultsByExposure>) {
     super(init);
   }
@@ -89,6 +99,11 @@ export class EffectEvidenceSynthesisResultsByExposure extends BackboneElement {
   path: 'EffectEvidenceSynthesis.effectEstimate.precisionEstimate',
 })
 export class EffectEvidenceSynthesisEffectEstimatePrecisionEstimate extends BackboneElement {
+  /**
+   * Creates an EffectEvidenceSynthesisEffectEstimatePrecisionEstimate.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<EffectEvidenceSynthesisEffectEstimatePrecisionEstimate>,
   ) {
@@ -124,6 +139,11 @@ export class EffectEvidenceSynthesisEffectEstimatePrecisionEstimate extends Back
 /** What was the estimated effect */
 @FhirBackboneType({ path: 'EffectEvidenceSynthesis.effectEstimate' })
 export class EffectEvidenceSynthesisEffectEstimate extends BackboneElement {
+  /**
+   * Creates an EffectEvidenceSynthesisEffectEstimate.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EffectEvidenceSynthesisEffectEstimate>) {
     super(init);
   }
@@ -181,6 +201,11 @@ export class EffectEvidenceSynthesisEffectEstimate extends BackboneElement {
   path: 'EffectEvidenceSynthesis.certainty.certaintySubcomponent',
 })
 export class EffectEvidenceSynthesisCertaintyCertaintySubcomponent extends BackboneElement {
+  /**
+   * Creates an EffectEvidenceSynthesisCertaintyCertaintySubcomponent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<EffectEvidenceSynthesisCertaintyCertaintySubcomponent>,
   ) {
@@ -216,6 +241,11 @@ export class EffectEvidenceSynthesisCertaintyCertaintySubcomponent extends Backb
 /** How certain is the effect */
 @FhirBackboneType({ path: 'EffectEvidenceSynthesis.certainty' })
 export class EffectEvidenceSynthesisCertainty extends BackboneElement {
+  /**
+   * Creates an EffectEvidenceSynthesisCertainty.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EffectEvidenceSynthesisCertainty>) {
     super(init);
   }
@@ -255,8 +285,14 @@ export class EffectEvidenceSynthesisCertainty extends BackboneElement {
   expression: "name.matches('[A-Z]([A-Za-z0-9_]){0,254}')",
 })
 export class EffectEvidenceSynthesis extends DomainResource {
+  /** Always 'EffectEvidenceSynthesis', set by the constructor */
   declare readonly resourceType: 'EffectEvidenceSynthesis';
 
+  /**
+   * Creates an EffectEvidenceSynthesis.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EffectEvidenceSynthesis>) {
     super(init);
   }

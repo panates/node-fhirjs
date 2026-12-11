@@ -18,6 +18,11 @@ import { DomainResource } from './domain-resource.js';
   path: 'ImmunizationRecommendation.recommendation.dateCriterion',
 })
 export class ImmunizationRecommendationRecommendationDateCriterion extends BackboneElement {
+  /**
+   * Creates an ImmunizationRecommendationRecommendationDateCriterion.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<ImmunizationRecommendationRecommendationDateCriterion>,
   ) {
@@ -51,6 +56,11 @@ export class ImmunizationRecommendationRecommendationDateCriterion extends Backb
   expression: 'vaccineCode.exists() or targetDisease.exists()',
 })
 export class ImmunizationRecommendationRecommendation extends BackboneElement {
+  /**
+   * Creates an ImmunizationRecommendationRecommendation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImmunizationRecommendationRecommendation>) {
     super(init);
   }
@@ -163,8 +173,14 @@ export class ImmunizationRecommendationRecommendation extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/ImmunizationRecommendation',
 })
 export class ImmunizationRecommendation extends DomainResource {
+  /** Always 'ImmunizationRecommendation', set by the constructor */
   declare readonly resourceType: 'ImmunizationRecommendation';
 
+  /**
+   * Creates an ImmunizationRecommendation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImmunizationRecommendation>) {
     super(init);
   }

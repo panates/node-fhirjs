@@ -26,6 +26,11 @@ import { DomainResource } from './domain-resource.js';
   expression: 'summary.exists() or assessment.exists()',
 })
 export class ConditionStage extends BackboneElement {
+  /**
+   * Creates a ConditionStage.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConditionStage>) {
     super(init);
   }
@@ -68,6 +73,11 @@ export class ConditionStage extends BackboneElement {
   expression: 'code.exists() or detail.exists()',
 })
 export class ConditionEvidence extends BackboneElement {
+  /**
+   * Creates a ConditionEvidence.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConditionEvidence>) {
     super(init);
   }
@@ -121,8 +131,14 @@ export class ConditionEvidence extends BackboneElement {
     "verificationStatus.coding.where(system='http://terminology.hl7.org/CodeSystem/condition-ver-status' and code='entered-in-error').empty() or clinicalStatus.empty()",
 })
 export class Condition extends DomainResource {
+  /** Always 'Condition', set by the constructor */
   declare readonly resourceType: 'Condition';
 
+  /**
+   * Creates a Condition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Condition>) {
     super(init);
   }

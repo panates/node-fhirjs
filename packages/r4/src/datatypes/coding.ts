@@ -6,6 +6,11 @@ import { Element } from './element.js';
 /** Base StructureDefinition for Coding Type: A reference to a code defined by a terminology system. */
 @FhirComplexType({ url: 'http://hl7.org/fhir/StructureDefinition/Coding' })
 export class Coding extends Element {
+  /**
+   * Creates a Coding.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Coding>) {
     super(init);
   }

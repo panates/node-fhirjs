@@ -13,8 +13,14 @@ import { DomainResource } from './domain-resource.js';
   url: 'http://hl7.org/fhir/StructureDefinition/ImmunizationEvaluation',
 })
 export class ImmunizationEvaluation extends DomainResource {
+  /** Always 'ImmunizationEvaluation', set by the constructor */
   declare readonly resourceType: 'ImmunizationEvaluation';
 
+  /**
+   * Creates an ImmunizationEvaluation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImmunizationEvaluation>) {
     super(init);
   }

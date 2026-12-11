@@ -27,6 +27,11 @@ import { DomainResource } from './domain-resource.js';
 /** Evidence variable such as population, exposure, or outcome */
 @FhirBackboneType({ path: 'Evidence.variableDefinition' })
 export class EvidenceVariableDefinition extends BackboneElement {
+  /**
+   * Creates an EvidenceVariableDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EvidenceVariableDefinition>) {
     super(init);
   }
@@ -78,6 +83,11 @@ export class EvidenceVariableDefinition extends BackboneElement {
 /** Number of samples in the statistic */
 @FhirBackboneType({ path: 'Evidence.statistic.sampleSize' })
 export class EvidenceStatisticSampleSize extends BackboneElement {
+  /**
+   * Creates an EvidenceStatisticSampleSize.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EvidenceStatisticSampleSize>) {
     super(init);
   }
@@ -110,6 +120,11 @@ export class EvidenceStatisticSampleSize extends BackboneElement {
 /** An attribute of the Statistic */
 @FhirBackboneType({ path: 'Evidence.statistic.attributeEstimate' })
 export class EvidenceStatisticAttributeEstimate extends BackboneElement {
+  /**
+   * Creates an EvidenceStatisticAttributeEstimate.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EvidenceStatisticAttributeEstimate>) {
     super(init);
   }
@@ -154,6 +169,11 @@ export class EvidenceStatisticAttributeEstimate extends BackboneElement {
 /** A variable adjusted for in the adjusted analysis */
 @FhirBackboneType({ path: 'Evidence.statistic.modelCharacteristic.variable' })
 export class EvidenceStatisticModelCharacteristicVariable extends BackboneElement {
+  /**
+   * Creates an EvidenceStatisticModelCharacteristicVariable.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EvidenceStatisticModelCharacteristicVariable>) {
     super(init);
   }
@@ -193,6 +213,11 @@ export class EvidenceStatisticModelCharacteristicVariable extends BackboneElemen
 /** An aspect of the statistical model */
 @FhirBackboneType({ path: 'Evidence.statistic.modelCharacteristic' })
 export class EvidenceStatisticModelCharacteristic extends BackboneElement {
+  /**
+   * Creates an EvidenceStatisticModelCharacteristic.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EvidenceStatisticModelCharacteristic>) {
     super(init);
   }
@@ -227,6 +252,11 @@ export class EvidenceStatisticModelCharacteristic extends BackboneElement {
 /** Values and parameters for a single statistic */
 @FhirBackboneType({ path: 'Evidence.statistic' })
 export class EvidenceStatistic extends BackboneElement {
+  /**
+   * Creates an EvidenceStatistic.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EvidenceStatistic>) {
     super(init);
   }
@@ -284,6 +314,11 @@ export class EvidenceStatistic extends BackboneElement {
 /** Certainty or quality of the evidence */
 @FhirBackboneType({ path: 'Evidence.certainty' })
 export class EvidenceCertainty extends BackboneElement {
+  /**
+   * Creates an EvidenceCertainty.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EvidenceCertainty>) {
     super(init);
   }
@@ -338,8 +373,14 @@ export class EvidenceCertainty extends BackboneElement {
     "name.exists() implies name.matches('^[A-Z]([A-Za-z0-9_]){1,254}$')",
 })
 export class Evidence extends DomainResource {
+  /** Always 'Evidence', set by the constructor */
   declare readonly resourceType: 'Evidence';
 
+  /**
+   * Creates an Evidence.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Evidence>) {
     super(init);
   }

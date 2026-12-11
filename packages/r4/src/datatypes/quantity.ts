@@ -13,6 +13,11 @@ import { Element } from './element.js';
   expression: 'code.empty() or system.exists()',
 })
 export class Quantity extends Element {
+  /**
+   * Creates a Quantity.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Quantity>) {
     super(init);
   }
@@ -22,7 +27,7 @@ export class Quantity extends Element {
   declare value?: number;
   declare _value?: Element;
 
-  /** < | <= | >= | > - how to understand the value */
+  /** \< | \<= | \>= | \> - how to understand the value */
   @FhirElement({
     type: 'code',
     binding: {

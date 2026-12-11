@@ -7,6 +7,11 @@ import type { Element } from './element.js';
 /** Money Type: An amount of economic utility in some recognized currency. */
 @FhirComplexType({ url: 'http://hl7.org/fhir/StructureDefinition/Money' })
 export class Money extends DataType {
+  /**
+   * Creates a Money.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Money>) {
     super(init);
   }
