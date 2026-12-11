@@ -203,6 +203,9 @@ importers:
       '@panates/eslint-config-ts':
         specifier: ^2.4.0
         version: 2.4.0(@eslint/js@10.0.1(eslint@10.15.0(supports-color@8.1.1)))(eslint-config-prettier@10.1.8(eslint@10.15.0(supports-color@8.1.1)))(eslint-plugin-import-x@4.18.1(@typescript-eslint/utils@8.74.0(eslint@10.15.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.15.0(supports-color@8.1.1))(supports-color@8.1.1))(eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.1.8(eslint@10.15.0(supports-color@8.1.1)))(eslint@10.15.0(supports-color@8.1.1))(prettier@3.10.1))(eslint-plugin-security@4.2.1)(eslint-plugin-simple-import-sort@14.0.0(eslint@10.15.0(supports-color@8.1.1)))(eslint@10.15.0(supports-color@8.1.1))(globals@17.14.0)(typescript-eslint@8.74.0(eslint@10.15.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(typescript@6.0.3)
+      '@panates/prettier-config':
+        specifier: ^2.0.0
+        version: 2.0.0(prettier@3.10.1)
       '@panates/rman-preset':
         specifier: ^2.2.2
         version: 2.2.2(dpdm@4.3.0)(eslint@10.15.0(supports-color@8.1.1))(prettier@3.10.1)(rman@2.44.1)
@@ -808,6 +811,12 @@ packages:
       eslint-plugin-security: '>=4'
       eslint-plugin-simple-import-sort: ^14
       globals: '>=15'
+
+  '@panates/prettier-config@2.0.0':
+    resolution: {integrity: sha512-IiKtmpAE1qwd9Kn/9hzaIJS+rVlAMfm61bGlL1mSZWbkE5X0c6PqLIOpjoAlucrSmfryeNeyqN33fYOO6LuYMQ==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      prettier: '>=3'
 
   '@panates/rman-preset@2.2.2':
     resolution: {integrity: sha512-i7u+LubHUErfj0lUpRjdDRkw7bzNbnl3uv2Wq6VvidsWnrKUIHfWlUb58FoQNO5J5U1JMAmCALUNQwDH1slG5w==}
@@ -2587,6 +2596,10 @@ snapshots:
       eslint-plugin-security: 4.2.1
       eslint-plugin-simple-import-sort: 14.0.0(eslint@10.15.0(supports-color@8.1.1))
       globals: 17.14.0
+
+  '@panates/prettier-config@2.0.0(prettier@3.10.1)':
+    dependencies:
+      prettier: 3.10.1
 
   '@panates/rman-preset@2.2.2(dpdm@4.3.0)(eslint@10.15.0(supports-color@8.1.1))(prettier@3.10.1)(rman@2.44.1)':
     dependencies:
