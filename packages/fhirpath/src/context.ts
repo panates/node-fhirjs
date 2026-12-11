@@ -18,12 +18,16 @@ import {
 /** A compiled expression part: the collection it gives in a context */
 export type Fn = (ctx: EvalContext) => Item[];
 
-/** Options of an evaluation, given by the caller */
+/**
+ * The environment of one evaluation: the engine's options with those of the
+ * evaluation, as `FhirPathExpression.evaluateItems()` builds it
+ */
 export interface FhirPathEnv {
+  /** The FHIR model navigation and type tests use; without one, JSON keys */
   model?: FhirPathModel;
   /** %name values, without the % */
   vars: Record<string, Item[]>;
-  /** resolve(): the resource a reference names, or undefined */
+  /** resolve(): the resource a reference names, or undefined; called with the evaluation context */
   resolve?: (reference: string, ctx: EvalContext) => unknown;
   /** memberOf(): whether a code, Coding or CodeableConcept is in a value set; undefined: not known */
   memberOf?: (value: unknown, valueSet: string) => boolean | undefined;
@@ -33,15 +37,18 @@ export interface FhirPathEnv {
   now: Date;
   /**
    * Lenient typing: a FHIR primitive is also its System type
-   * (`Patient.active.is(Boolean)`), and `as` takes a collection. Some R4
-   * invariants are written that way; the specification is strict.
+   * (`Patient.active.is(Boolean)`), and `as` takes a collection. Strict, as
+   * the specification says, when not set.
    */
+  // Some R4 invariants are written that way.
   lenient?: boolean;
   /** conformsTo(): whether a value conforms to a profile; undefined: not known here */
   conformsTo?: (value: unknown, url: string) => boolean | undefined;
 }
 
+/** The context an expression part is evaluated in */
 export interface EvalContext {
+  /** The environment of the evaluation */
   env: FhirPathEnv;
   /** $this: the focus; the input at the start of the expression */
   focus: Item[];
@@ -117,7 +124,7 @@ function refineType(
   return type;
 }
 
-/** The text a number was read with (@fhirjs/core keeps it beside the value) */
+/** The text a number was read with (`@fhirjs/core` keeps it beside the value) */
 const textOf = (
   holder: any,
   key: string | number,
@@ -279,8 +286,9 @@ const SYSTEM_TYPES = new Set([
 /**
  * Whether an item is of a type: 'Patient', 'FHIR.string', 'System.Boolean',
  * 'Quantity'. `exact`, for as() and ofType(): a primitive is only its own
- * type (a code is() a string, but code.as(string) is empty, as the HL7 suite has it).
+ * type (a code is() a string, but code.as(string) is empty).
  */
+// The HL7 suite has code.as(string) empty.
 export function isOfType(
   env: FhirPathEnv,
   item: Item,
@@ -362,8 +370,13 @@ export function typeNameOf(node: FhirPathNode): string {
 /* ------------------------------------------------------------------ */
 
 /**
- * A collection as a boolean (singleton evaluation): undefined when empty; a
- * Boolean's value; true for any other single item. More than one item is an error.
+ * A collection as a boolean (singleton evaluation): undefined when empty or
+ * when its item has no value (a primitive with only extensions); a Boolean's
+ * value; true for any other single item.
+ *
+ * @param items - The collection
+ * @param what - What the collection is, for the error message
+ * @throws FhirPathError when the collection has more than one item
  */
 export function toBool(items: Item[], what: string): boolean | undefined {
   if (!items.length) return;
@@ -377,9 +390,13 @@ export function toBool(items: Item[], what: string): boolean | undefined {
   return true;
 }
 
+/** The collection `true` */
 export const TRUE = [new Item(true, 'System.Boolean')];
+/** The collection `false` */
 export const FALSE = [new Item(false, 'System.Boolean')];
+/** The empty collection */
 export const EMPTY: Item[] = [];
+/** A boolean as a collection: `true`, `false`, or empty for undefined */
 export const bool = (b: boolean | undefined): Item[] =>
   b === undefined ? EMPTY : b ? TRUE : FALSE;
 
@@ -391,6 +408,7 @@ export function union(a: Item[], b: Item[]): Item[] {
   return out;
 }
 
+/** The variables FHIRPath defines for every evaluation (`%ucum`, `%sct`, `%loinc`), by name without % */
 export const KNOWN_VARS: Record<string, string> = {
   ucum: 'http://unitsofmeasure.org',
   sct: 'http://snomed.info/sct',

@@ -54,7 +54,13 @@ const CALENDAR_UNITS = new Set([
   'milliseconds',
 ]);
 
-/** Parses an expression into its syntax tree. Throws FhirPathSyntaxError. */
+/**
+ * Parses an expression into its syntax tree
+ *
+ * @param expression - The FHIRPath expression
+ * @returns The root node of the syntax tree
+ * @throws FhirPathSyntaxError when the expression is not valid FHIRPath
+ */
 export function parse(expression: string): FhirPathNode {
   const tokens = tokenize(expression);
   let pos = 0;
