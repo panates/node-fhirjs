@@ -14,9 +14,13 @@ const CONFORMANCE = new Set([
 export interface FhirPackageEntry {
   /** File name in the package folder */
   file: string;
+  /** 'StructureDefinition', 'ValueSet' */
   resourceType: string;
+  /** The resource's id */
   id?: string;
+  /** The resource's canonical URL */
   url?: string;
+  /** The resource's business version */
   version?: string;
   /** For a StructureDefinition: the type it defines or constrains */
   type?: string;
@@ -25,13 +29,14 @@ export interface FhirPackageEntry {
 /**
  * A FHIR package (an implementation guide, as published at packages.fhir.org):
  * its name, version, dependencies and conformance resources
- * (StructureDefinitions, ValueSets, CodeSystems). Examples are not read.
+ * (StructureDefinitions, ValueSets, CodeSystems, SearchParameters). Examples
+ * are not read.
  *
  * Read from its `.index.json`, a package parses a resource only when it is
  * asked for: by type (all StructureDefinitions) or by URL (one value set).
- * A big terminology package (VSAC: 14,000 value sets) costs little until
- * its value sets are used.
  */
+// A big terminology package (VSAC: 14,000 value sets) costs little until
+// its value sets are used.
 export class FhirPackage {
   private readonly _entries: FhirPackageEntry[] = [];
   private readonly _byUrl = new Map<string, FhirPackageEntry>();
@@ -39,18 +44,27 @@ export class FhirPackage {
   private readonly _read?: (file: string) => string;
 
   /**
-   * @param resources the resources themselves, or the package's index and a
-   *   function reading a file of it
+   * Use `fromDirectory()` or `fromTgz()` to read a published package.
+   *
+   * @param name - The package name: 'hl7.fhir.us.core'
+   * @param version - The package version: '6.1.0'
+   * @param fhirVersions - FHIR versions the package is for: ['4.0.1']
+   * @param resources - The resources themselves, or the package's index and a
+   *   function reading a file of it. Only StructureDefinition, ValueSet,
+   *   CodeSystem and SearchParameter resources are kept.
+   * @param dependencies - Packages it depends on: the version by name
    */
   constructor(
+    /** The package name: 'hl7.fhir.us.core' */
     readonly name: string,
+    /** The package version: '6.1.0' */
     readonly version: string,
     /** FHIR versions the package is for: ['4.0.1'] */
     readonly fhirVersions: string[],
     resources:
       | Iterable<any>
       | { entries: FhirPackageEntry[]; read: (file: string) => string },
-    /** Packages it depends on: name -> version */
+    /** Packages it depends on: the version by name */
     readonly dependencies: Record<string, string> = {},
   ) {
     if (Symbol.iterator in Object(resources)) {
@@ -143,6 +157,8 @@ export class FhirPackage {
   /**
    * Reads an extracted package: the `package` folder of the .tgz. With its
    * `.index.json`, only the index is read now; without one, every file.
+   *
+   * @throws Error when the folder has no readable package.json
    */
   static fromDirectory(dir: string): FhirPackage {
     const manifest = JSON.parse(
@@ -171,7 +187,11 @@ export class FhirPackage {
     return FhirPackage._create(manifest, resources);
   }
 
-  /** Reads a package from its .tgz, in memory; resources are parsed when asked for */
+  /**
+   * Reads a package from its .tgz, in memory; resources are parsed when asked for
+   *
+   * @throws Error when the archive has no package/package.json
+   */
   static fromTgz(data: Uint8Array): FhirPackage {
     const files = readTgz(data);
     const manifest = files.get('package/package.json');

@@ -4,6 +4,7 @@ import path from 'node:path';
 import { FhirPackage } from './fhir-package.js';
 import { readTgz } from './tgz.js';
 
+/** The options of a `FhirPackageCache` */
 export interface FhirPackageCacheOptions {
   /**
    * The cache folder: `<name>#<version>/package` per package. Default
@@ -23,6 +24,7 @@ export interface FhirPackageCacheOptions {
   skip?: (name: string) => boolean;
 }
 
+/** What `FhirPackageCache.resolve()` found */
 export interface FhirPackageResolution {
   /** Dependencies first, then the package asked for */
   packages: FhirPackage[];
@@ -40,12 +42,19 @@ const EXACT_VERSION = /^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$/;
  * registry when allowed, and resolves their dependencies.
  */
 export class FhirPackageCache {
+  /** The cache folder */
   readonly dir: string;
+  /** Whether a package missing from the cache is downloaded */
   readonly download: boolean;
+  /** The registry packages are downloaded from, without a trailing slash */
   readonly registry: string;
   private readonly _skip: (name: string) => boolean;
   private readonly _loaded = new Map<string, Promise<FhirPackage>>(); // in progress
 
+  /**
+   * @param options - The cache folder, whether to download, the registry,
+   *   and the packages to skip
+   */
   constructor(options: FhirPackageCacheOptions = {}) {
     this.dir = options.dir ?? path.join(os.homedir(), '.fhir', 'packages');
     this.download = !!options.download;
@@ -68,7 +77,14 @@ export class FhirPackageCache {
     );
   }
 
-  /** A package from the cache, downloaded first when missing and allowed */
+  /**
+   * A package from the cache, downloaded first when missing and allowed
+   *
+   * @param name - The package name: 'hl7.fhir.us.core'
+   * @param version - An exact version: '6.1.0'
+   * @throws Error (the promise rejects) when the version is not exact, or the
+   *   package is not in the cache and cannot be downloaded
+   */
   get(name: string, version: string): Promise<FhirPackage> {
     const id = `${name}#${version}`;
     let p = this._loaded.get(id);
@@ -101,6 +117,9 @@ export class FhirPackageCache {
    * A package and everything it depends on, dependencies first: the order
    * to load them in, so that value sets and code systems resolve across
    * packages
+   *
+   * @throws Error (the promise rejects) when a package cannot be read, as
+   *   `get()` does
    */
   async resolve(name: string, version: string): Promise<FhirPackageResolution> {
     const order: FhirPackage[] = [];
