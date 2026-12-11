@@ -13,7 +13,7 @@ Oracle (schema `hbys`, `@sqb/oracle`), and reaches it directly through this pack
 
 | Scope | Reads and searches first, then create (with the database-given id, the read back and the refusals); update, delete, child-table writes and transactions later | The HBYS server reads first, then creates vital signs Observations as one INSERT into a wide table (its plan, 2026-12-02). |
 | Versions | Oracle 11.2 and later (the user's decision, 2026-12-03); CI on 23ai Free; no 11.2 test database for now | The HBYS database is 11.2.0.3. The dialect's SQL is all in 11.2; sqb pages with `rownum` below 12c. |
-| Time zone | A store option `timeZone` for columns without a zone (UTC by default; the HBYS sets `Europe/Istanbul`) | WebHIS keeps local wall times in `DATE` and `TIMESTAMP`. |
+| Time zone | A store option `timeZone` for columns without a zone (none by default: such a column is read in the database session's zone; the HBYS sets `Europe/Istanbul`) | WebHIS keeps local wall times in `DATE` and `TIMESTAMP`. |
 | Tests | The same specs on both databases, Oracle with `FHIR_ORA_URL`; a `gvenzl/oracle-free:23-slim` service in CI | The specs compare with the memory store, so they measure the dialect as they are. |
 | sqb's gaps | Fixed in sqb, not worked around here (see "Found in sqb") | A missing part of a company package is fixed in the package. |
 
@@ -68,7 +68,7 @@ store's create does: on Oracle sqb reads the row back by `ROWID` (6.7.2 and late
 ### Oracle's own rules a facade meets
 
 - **`DATE` has no time zone.** A WebHIS `DATE` is the hospital's local time. The store gets a
-  `timeZone` option (default `UTC`; the HBYS sets `Europe/Istanbul`), used where a `DATE` or
+  `timeZone` option (without it, the database session's zone; the HBYS sets `Europe/Istanbul`), used where a `DATE` or
   `TIMESTAMP` column becomes an instant (`instant`, `day`, `lastUpdated`). PostgreSQL's
   `timestamp without time zone` meets the same option.
 - **`''` is `NULL`.** An empty string is not stored, so `:missing=true` finds it. This matches
