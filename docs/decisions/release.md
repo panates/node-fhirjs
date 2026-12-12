@@ -46,12 +46,13 @@ In throwaway worktrees, with nothing pushed:
 
 - npm's Trusted Publishing needs a package to exist, so the user published each package once from
   a local machine as an empty `0.0.0-placeholder` (dist-tag `placeholder`), then set up a Trusted
-  Publisher per package (`panates/fhirjs`, `release.yml`).
+  Publisher per package (`release.yml` of the repository, then named `panates/fhirjs`; it is
+  `panates/node-fhirjs` now).
 - The merge into `main` released `v1.0.0-beta.1`: seven packages published with provenance;
   `@fhirjs/server` failed its OIDC exchange (its Trusted Publisher was not right yet), and `sql`
   after it. After the fix, `release.yml` was run by hand on `main`: it published the two and made
   the GitHub Release. Its merge back into `dev` was refused by the ruleset (required checks) and
-  went through a pull request (panates/fhirjs#41).
+  went through a pull request (panates/node-fhirjs#41).
 - npm had put `latest` on the placeholders; it was moved to `1.0.0-beta.1` by hand
   (`npm dist-tag add`), and the `beta` and `placeholder` dist-tags were removed
   (`npm dist-tag rm`). Each of these takes the user's npm 2FA, one approval per package and tag.
