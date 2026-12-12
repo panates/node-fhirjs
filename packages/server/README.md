@@ -153,8 +153,8 @@ new FhirServer({
 
 ## Documentation
 
-[The design of the server](https://github.com/panates/fhirjs/blob/main/docs/decisions/server.md),
-[Bulk Data export](https://github.com/panates/fhirjs/blob/main/docs/decisions/bulk-export.md)
+[The design of the server](https://github.com/panates/node-fhirjs/blob/main/docs/decisions/server.md),
+[Bulk Data export](https://github.com/panates/node-fhirjs/blob/main/docs/decisions/bulk-export.md)
 
 ## License
 
@@ -164,7 +164,7 @@ BSD-3-Clause
 [npm-url]: https://npmjs.org/package/@fhirjs/server
 [downloads-image]: https://img.shields.io/npm/dm/@fhirjs/server.svg
 [downloads-url]: https://npmjs.org/package/@fhirjs/server
-[ci-test-image]: https://github.com/panates/fhirjs/actions/workflows/test.yml/badge.svg?branch=dev
-[ci-test-url]: https://github.com/panates/fhirjs/actions/workflows/test.yml
-[coveralls-image]: https://img.shields.io/coveralls/panates/fhirjs/main.svg
-[coveralls-url]: https://coveralls.io/r/panates/fhirjs
+[ci-test-image]: https://github.com/panates/node-fhirjs/actions/workflows/test.yml/badge.svg?branch=dev
+[ci-test-url]: https://github.com/panates/node-fhirjs/actions/workflows/test.yml
+[coveralls-image]: https://img.shields.io/coveralls/panates/node-fhirjs/main.svg
+[coveralls-url]: https://coveralls.io/r/panates/node-fhirjs

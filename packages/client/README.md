@@ -75,7 +75,7 @@ resources deleted since `since`, when the server lists them.
 
 ## Documentation
 
-[The design of the library](https://github.com/panates/fhirjs/blob/main/docs/design/decorator-model.md)
+[The design of the library](https://github.com/panates/node-fhirjs/blob/main/docs/design/decorator-model.md)
 
 ## License
 
@@ -85,7 +85,7 @@ BSD-3-Clause
 [npm-url]: https://npmjs.org/package/@fhirjs/client
 [downloads-image]: https://img.shields.io/npm/dm/@fhirjs/client.svg
 [downloads-url]: https://npmjs.org/package/@fhirjs/client
-[ci-test-image]: https://github.com/panates/fhirjs/actions/workflows/test.yml/badge.svg?branch=dev
-[ci-test-url]: https://github.com/panates/fhirjs/actions/workflows/test.yml
-[coveralls-image]: https://img.shields.io/coveralls/panates/fhirjs/main.svg
-[coveralls-url]: https://coveralls.io/r/panates/fhirjs
+[ci-test-image]: https://github.com/panates/node-fhirjs/actions/workflows/test.yml/badge.svg?branch=dev
+[ci-test-url]: https://github.com/panates/node-fhirjs/actions/workflows/test.yml
+[coveralls-image]: https://img.shields.io/coveralls/panates/node-fhirjs/main.svg
+[coveralls-url]: https://coveralls.io/r/panates/node-fhirjs
