@@ -10,7 +10,7 @@ packages, FHIRPath, and a REST client with SMART on FHIR.
 
 The resources of each FHIR version are generated as decorated TypeScript classes. The same
 classes carry what the codec needs to read, write and validate them, so a profile is a subclass
-with a few more decorators. The packages are published to npm as betas of 1.0.0.
+with a few more decorators. The packages are published to npm, all under one version.
 
 ## Packages
 
@@ -51,12 +51,12 @@ The classes use legacy decorators: set `"experimentalDecorators": true` in your 
 ## Documentation
 
 The design of the model and the measured results are in
-[`docs/design/decorator-model.md`](https://github.com/panates/fhirjs/blob/main/docs/design/decorator-model.md),
+[`docs/design/decorator-model.md`](https://github.com/panates/node-fhirjs/blob/main/docs/design/decorator-model.md),
 and the decisions behind the server, SMART, the SQL facade, Bulk Data and the releases in
-[`docs/decisions`](https://github.com/panates/fhirjs/tree/main/docs/decisions).
+[`docs/decisions`](https://github.com/panates/node-fhirjs/tree/main/docs/decisions).
 A profile with a slice and extensions is in [`examples/profile`](examples/profile), and a facade
 over an EMR's database (PostgreSQL or Oracle) in [`examples/facade`](examples/facade). Planned work is in the
-[issues](https://github.com/panates/fhirjs/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement).
+[issues](https://github.com/panates/node-fhirjs/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement).
 
 ## Node.js
 
@@ -75,7 +75,7 @@ BSD-3-Clause
 [npm-url]: https://npmjs.org/package/@fhirjs/core
 [downloads-image]: https://img.shields.io/npm/dm/@fhirjs/core.svg
 [downloads-url]: https://npmjs.org/package/@fhirjs/core
-[ci-test-image]: https://github.com/panates/fhirjs/actions/workflows/test.yml/badge.svg?branch=dev
-[ci-test-url]: https://github.com/panates/fhirjs/actions/workflows/test.yml
-[coveralls-image]: https://img.shields.io/coveralls/panates/fhirjs/main.svg
-[coveralls-url]: https://coveralls.io/r/panates/fhirjs
+[ci-test-image]: https://github.com/panates/node-fhirjs/actions/workflows/test.yml/badge.svg?branch=dev
+[ci-test-url]: https://github.com/panates/node-fhirjs/actions/workflows/test.yml
+[coveralls-image]: https://img.shields.io/coveralls/panates/node-fhirjs/main.svg
+[coveralls-url]: https://coveralls.io/r/panates/node-fhirjs

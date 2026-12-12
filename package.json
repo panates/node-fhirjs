@@ -60,6 +60,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/panates/fhirjs.git"
+    "url": "git+https://github.com/panates/node-fhirjs.git"
   }
 }
