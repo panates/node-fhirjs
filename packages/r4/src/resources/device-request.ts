@@ -21,6 +21,11 @@ import { DomainResource } from './domain-resource.js';
 /** Device details */
 @FhirBackboneType({ path: 'DeviceRequest.parameter' })
 export class DeviceRequestParameter extends BackboneElement {
+  /**
+   * Creates a DeviceRequestParameter.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceRequestParameter>) {
     super(init);
   }
@@ -50,8 +55,14 @@ export class DeviceRequestParameter extends BackboneElement {
 /** Represents a request for a patient to employ a medical device. The device may be an implantable device, or an external assistive device, such as a walker. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/DeviceRequest' })
 export class DeviceRequest extends DomainResource {
+  /** Always 'DeviceRequest', set by the constructor */
   declare readonly resourceType: 'DeviceRequest';
 
+  /**
+   * Creates a DeviceRequest.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceRequest>) {
     super(init);
   }

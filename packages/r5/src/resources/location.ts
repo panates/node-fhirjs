@@ -17,6 +17,11 @@ import { DomainResource } from './domain-resource.js';
 /** The absolute geographic location */
 @FhirBackboneType({ path: 'Location.position' })
 export class LocationPosition extends BackboneElement {
+  /**
+   * Creates a LocationPosition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<LocationPosition>) {
     super(init);
   }
@@ -40,8 +45,14 @@ export class LocationPosition extends BackboneElement {
 /** Details and position information for a place where services are provided and resources and participants may be stored, found, contained, or accommodated. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Location' })
 export class Location extends DomainResource {
+  /** Always 'Location', set by the constructor */
   declare readonly resourceType: 'Location';
 
+  /**
+   * Creates a Location.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Location>) {
     super(init);
   }

@@ -15,6 +15,11 @@ import { DomainResource } from './domain-resource.js';
 /** Item to be linked */
 @FhirBackboneType({ path: 'Linkage.item' })
 export class LinkageItem extends BackboneElement {
+  /**
+   * Creates a LinkageItem.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<LinkageItem>) {
     super(init);
   }
@@ -51,8 +56,14 @@ export class LinkageItem extends BackboneElement {
   expression: 'item.count()>1',
 })
 export class Linkage extends DomainResource {
+  /** Always 'Linkage', set by the constructor */
   declare readonly resourceType: 'Linkage';
 
+  /**
+   * Creates a Linkage.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Linkage>) {
     super(init);
   }

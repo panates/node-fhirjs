@@ -15,6 +15,11 @@ import { DomainResource } from './domain-resource.js';
 /** The item that is delivered or supplied */
 @FhirBackboneType({ path: 'SupplyDelivery.suppliedItem' })
 export class SupplyDeliverySuppliedItem extends BackboneElement {
+  /**
+   * Creates a SupplyDeliverySuppliedItem.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SupplyDeliverySuppliedItem>) {
     super(init);
   }
@@ -50,8 +55,14 @@ export class SupplyDeliverySuppliedItem extends BackboneElement {
 /** Record of delivery of what is supplied. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/SupplyDelivery' })
 export class SupplyDelivery extends DomainResource {
+  /** Always 'SupplyDelivery', set by the constructor */
   declare readonly resourceType: 'SupplyDelivery';
 
+  /**
+   * Creates a SupplyDelivery.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SupplyDelivery>) {
     super(init);
   }

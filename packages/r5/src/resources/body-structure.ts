@@ -16,6 +16,11 @@ import { DomainResource } from './domain-resource.js';
   path: 'BodyStructure.includedStructure.bodyLandmarkOrientation.distanceFromLandmark',
 })
 export class BodyStructureIncludedStructureBodyLandmarkOrientationDistanceFromLandmark extends BackboneElement {
+  /**
+   * Creates a BodyStructureIncludedStructureBodyLandmarkOrientationDistanceFromLandmark.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<BodyStructureIncludedStructureBodyLandmarkOrientationDistanceFromLandmark>,
   ) {
@@ -44,6 +49,11 @@ export class BodyStructureIncludedStructureBodyLandmarkOrientationDistanceFromLa
   path: 'BodyStructure.includedStructure.bodyLandmarkOrientation',
 })
 export class BodyStructureIncludedStructureBodyLandmarkOrientation extends BackboneElement {
+  /**
+   * Creates a BodyStructureIncludedStructureBodyLandmarkOrientation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<BodyStructureIncludedStructureBodyLandmarkOrientation>,
   ) {
@@ -95,6 +105,11 @@ export class BodyStructureIncludedStructureBodyLandmarkOrientation extends Backb
 /** Included anatomic location(s) */
 @FhirBackboneType({ path: 'BodyStructure.includedStructure' })
 export class BodyStructureIncludedStructure extends BackboneElement {
+  /**
+   * Creates a BodyStructureIncludedStructure.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<BodyStructureIncludedStructure>) {
     super(init);
   }
@@ -147,8 +162,14 @@ export class BodyStructureIncludedStructure extends BackboneElement {
 /** Record details about an anatomical structure. This resource may be used when a coded concept does not provide the necessary detail needed for the use case. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/BodyStructure' })
 export class BodyStructure extends DomainResource {
+  /** Always 'BodyStructure', set by the constructor */
   declare readonly resourceType: 'BodyStructure';
 
+  /**
+   * Creates a BodyStructure.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<BodyStructure>) {
     super(init);
   }

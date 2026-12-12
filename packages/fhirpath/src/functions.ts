@@ -29,11 +29,21 @@ import {
   typeLabel,
 } from './values.js';
 
+/** A FHIRPath function: its arity and its implementation */
 export interface FunctionImpl {
   /** Allowed argument counts: [min, max] */
   arity?: [number, number];
   /** The argument is a type name (ofType(Patient)), not an expression */
   typeArg?: boolean;
+  /**
+   * Runs the function
+   *
+   * @param ctx - The context of the call
+   * @param input - The collection the function is called on
+   * @param args - The compiled arguments; empty when `typeArg` is set
+   * @param typeName - The type name argument, when `typeArg` is set
+   * @returns The result collection
+   */
   fn(ctx: EvalContext, input: Item[], args: Fn[], typeName?: string): Item[];
 }
 
@@ -123,11 +133,11 @@ function regex(source: string, flags = 's'): RegExp {
   return re;
 }
 
-/** Items without duplicates (by =) */
 /**
- * The items without repeats, the last of each kept (as the R5 suite has it);
- * undefined when two items cannot be compared (@2020 and @2020-01-01)
+ * The items without repeats (by =), the last of each kept; undefined when two
+ * items cannot be compared (`@2020` and `@2020-01-01`)
  */
+// The last of each is kept as the R5 suite has it.
 function distinctOrUndefined(items: Item[]): Item[] | undefined {
   const out: Item[] = [];
   for (let k = 0; k < items.length; k++) {
@@ -214,6 +224,7 @@ function decimalPlaces(item: Item): number {
 /* The functions                                                      */
 /* ------------------------------------------------------------------ */
 
+/** The FHIRPath functions, by name */
 export const FUNCTIONS: Record<string, FunctionImpl> = {
   /* Existence */
   empty: { arity: [0, 0], fn: (_c, input) => bool(!input.length) },

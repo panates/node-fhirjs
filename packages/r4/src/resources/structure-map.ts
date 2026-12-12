@@ -54,6 +54,11 @@ import { DomainResource } from './domain-resource.js';
 /** Structure Definition used by this map */
 @FhirBackboneType({ path: 'StructureMap.structure' })
 export class StructureMapStructure extends BackboneElement {
+  /**
+   * Creates a StructureMapStructure.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<StructureMapStructure>) {
     super(init);
   }
@@ -95,6 +100,11 @@ export class StructureMapStructure extends BackboneElement {
 /** Named instance provided when invoking the map */
 @FhirBackboneType({ path: 'StructureMap.group.input' })
 export class StructureMapGroupInput extends BackboneElement {
+  /**
+   * Creates a StructureMapGroupInput.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<StructureMapGroupInput>) {
     super(init);
   }
@@ -131,6 +141,11 @@ export class StructureMapGroupInput extends BackboneElement {
 /** Source inputs to the mapping */
 @FhirBackboneType({ path: 'StructureMap.group.rule.source' })
 export class StructureMapGroupRuleSource extends BackboneElement {
+  /**
+   * Creates a StructureMapGroupRuleSource.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<StructureMapGroupRuleSource>) {
     super(init);
   }
@@ -467,6 +482,11 @@ export class StructureMapGroupRuleSource extends BackboneElement {
 /** Parameters to the transform */
 @FhirBackboneType({ path: 'StructureMap.group.rule.target.parameter' })
 export class StructureMapGroupRuleTargetParameter extends BackboneElement {
+  /**
+   * Creates a StructureMapGroupRuleTargetParameter.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<StructureMapGroupRuleTargetParameter>) {
     super(init);
   }
@@ -512,6 +532,11 @@ export class StructureMapGroupRuleTargetParameter extends BackboneElement {
   expression: 'context.exists() implies contextType.exists()',
 })
 export class StructureMapGroupRuleTarget extends BackboneElement {
+  /**
+   * Creates a StructureMapGroupRuleTarget.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<StructureMapGroupRuleTarget>) {
     super(init);
   }
@@ -585,6 +610,11 @@ export class StructureMapGroupRuleTarget extends BackboneElement {
 /** Which other rules to apply in the context of this rule */
 @FhirBackboneType({ path: 'StructureMap.group.rule.dependent' })
 export class StructureMapGroupRuleDependent extends BackboneElement {
+  /**
+   * Creates a StructureMapGroupRuleDependent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<StructureMapGroupRuleDependent>) {
     super(init);
   }
@@ -603,6 +633,11 @@ export class StructureMapGroupRuleDependent extends BackboneElement {
 /** Transform Rule from source to target */
 @FhirBackboneType({ path: 'StructureMap.group.rule' })
 export class StructureMapGroupRule extends BackboneElement {
+  /**
+   * Creates a StructureMapGroupRule.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<StructureMapGroupRule>) {
     super(init);
   }
@@ -646,6 +681,11 @@ export class StructureMapGroupRule extends BackboneElement {
 /** Named sections for reader convenience */
 @FhirBackboneType({ path: 'StructureMap.group' })
 export class StructureMapGroup extends BackboneElement {
+  /**
+   * Creates a StructureMapGroup.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<StructureMapGroup>) {
     super(init);
   }
@@ -707,8 +747,14 @@ export class StructureMapGroup extends BackboneElement {
   expression: "name.matches('[A-Z]([A-Za-z0-9_]){0,254}')",
 })
 export class StructureMap extends DomainResource {
+  /** Always 'StructureMap', set by the constructor */
   declare readonly resourceType: 'StructureMap';
 
+  /**
+   * Creates a StructureMap.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<StructureMap>) {
     super(init);
   }

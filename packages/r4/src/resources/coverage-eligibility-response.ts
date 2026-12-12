@@ -25,6 +25,11 @@ import { DomainResource } from './domain-resource.js';
   path: 'CoverageEligibilityResponse.insurance.item.benefit',
 })
 export class CoverageEligibilityResponseInsuranceItemBenefit extends BackboneElement {
+  /**
+   * Creates a CoverageEligibilityResponseInsuranceItemBenefit.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<CoverageEligibilityResponseInsuranceItemBenefit>,
   ) {
@@ -80,6 +85,11 @@ export class CoverageEligibilityResponseInsuranceItemBenefit extends BackboneEle
   expression: 'category.exists() xor productOrService.exists()',
 })
 export class CoverageEligibilityResponseInsuranceItem extends BackboneElement {
+  /**
+   * Creates a CoverageEligibilityResponseInsuranceItem.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CoverageEligibilityResponseInsuranceItem>) {
     super(init);
   }
@@ -200,6 +210,11 @@ export class CoverageEligibilityResponseInsuranceItem extends BackboneElement {
 /** Patient insurance information */
 @FhirBackboneType({ path: 'CoverageEligibilityResponse.insurance' })
 export class CoverageEligibilityResponseInsurance extends BackboneElement {
+  /**
+   * Creates a CoverageEligibilityResponseInsurance.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CoverageEligibilityResponseInsurance>) {
     super(init);
   }
@@ -230,6 +245,11 @@ export class CoverageEligibilityResponseInsurance extends BackboneElement {
 /** Processing errors */
 @FhirBackboneType({ path: 'CoverageEligibilityResponse.error' })
 export class CoverageEligibilityResponseError extends BackboneElement {
+  /**
+   * Creates a CoverageEligibilityResponseError.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CoverageEligibilityResponseError>) {
     super(init);
   }
@@ -251,8 +271,14 @@ export class CoverageEligibilityResponseError extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/CoverageEligibilityResponse',
 })
 export class CoverageEligibilityResponse extends DomainResource {
+  /** Always 'CoverageEligibilityResponse', set by the constructor */
   declare readonly resourceType: 'CoverageEligibilityResponse';
 
+  /**
+   * Creates a CoverageEligibilityResponse.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CoverageEligibilityResponse>) {
     super(init);
   }

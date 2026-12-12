@@ -16,6 +16,11 @@ import type { Reference } from './reference.js';
   url: 'http://hl7.org/fhir/StructureDefinition/RelatedArtifact',
 })
 export class RelatedArtifact extends DataType {
+  /**
+   * Creates a RelatedArtifact.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RelatedArtifact>) {
     super(init);
   }

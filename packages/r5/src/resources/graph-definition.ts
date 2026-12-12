@@ -25,6 +25,11 @@ import { DomainResource } from './domain-resource.js';
 /** Potential target for the link */
 @FhirBackboneType({ path: 'GraphDefinition.node' })
 export class GraphDefinitionNode extends BackboneElement {
+  /**
+   * Creates a GraphDefinitionNode.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<GraphDefinitionNode>) {
     super(init);
   }
@@ -61,6 +66,11 @@ export class GraphDefinitionNode extends BackboneElement {
 /** Compartment Consistency Rules */
 @FhirBackboneType({ path: 'GraphDefinition.link.compartment' })
 export class GraphDefinitionLinkCompartment extends BackboneElement {
+  /**
+   * Creates a GraphDefinitionLinkCompartment.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<GraphDefinitionLinkCompartment>) {
     super(init);
   }
@@ -115,6 +125,11 @@ export class GraphDefinitionLinkCompartment extends BackboneElement {
 /** Links this graph makes rules about */
 @FhirBackboneType({ path: 'GraphDefinition.link' })
 export class GraphDefinitionLink extends BackboneElement {
+  /**
+   * Creates a GraphDefinitionLink.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<GraphDefinitionLink>) {
     super(init);
   }
@@ -177,8 +192,14 @@ export class GraphDefinitionLink extends BackboneElement {
     "name.exists() implies name.matches('^[A-Z]([A-Za-z0-9_]){1,254}$')",
 })
 export class GraphDefinition extends DomainResource {
+  /** Always 'GraphDefinition', set by the constructor */
   declare readonly resourceType: 'GraphDefinition';
 
+  /**
+   * Creates a GraphDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<GraphDefinition>) {
     super(init);
   }

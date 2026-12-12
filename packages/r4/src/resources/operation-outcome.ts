@@ -10,6 +10,11 @@ import { DomainResource } from './domain-resource.js';
 /** A single issue associated with the action */
 @FhirBackboneType({ path: 'OperationOutcome.issue' })
 export class OperationOutcomeIssue extends BackboneElement {
+  /**
+   * Creates an OperationOutcomeIssue.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<OperationOutcomeIssue>) {
     super(init);
   }
@@ -72,8 +77,14 @@ export class OperationOutcomeIssue extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/OperationOutcome',
 })
 export class OperationOutcome extends DomainResource {
+  /** Always 'OperationOutcome', set by the constructor */
   declare readonly resourceType: 'OperationOutcome';
 
+  /**
+   * Creates an OperationOutcome.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<OperationOutcome>) {
     super(init);
   }

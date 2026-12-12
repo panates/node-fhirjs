@@ -18,6 +18,7 @@ import {
 export class SearchMatcher {
   private readonly _fp: FhirPath;
 
+  /** @param fhir - The model whose search parameters and types it reads */
   constructor(fhir: FhirContext) {
     this._fp = new FhirPath({
       model: fhirPathModelOf(fhir.model),
@@ -33,7 +34,8 @@ export class SearchMatcher {
 
   /**
    * Whether a resource matches every criterion. `baseUrl` is the server's:
-   * an absolute reference under it is a local one.
+   * an absolute reference under it is a local one. Chained criteria need
+   * `lookup`, the other resources of the store.
    */
   matches(
     resource: Record<string, any>,

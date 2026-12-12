@@ -8,6 +8,11 @@ import type { Period } from './period.js';
 /** Base StructureDefinition for HumanName Type: A human's name with the ability to identify parts and usage. */
 @FhirComplexType({ url: 'http://hl7.org/fhir/StructureDefinition/HumanName' })
 export class HumanName extends Element {
+  /**
+   * Creates a HumanName.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<HumanName>) {
     super(init);
   }

@@ -15,6 +15,11 @@ import { DomainResource } from './domain-resource.js';
 /** Possible or likely findings and diagnoses */
 @FhirBackboneType({ path: 'ClinicalImpression.finding' })
 export class ClinicalImpressionFinding extends BackboneElement {
+  /**
+   * Creates a ClinicalImpressionFinding.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ClinicalImpressionFinding>) {
     super(init);
   }
@@ -41,8 +46,14 @@ export class ClinicalImpressionFinding extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/ClinicalImpression',
 })
 export class ClinicalImpression extends DomainResource {
+  /** Always 'ClinicalImpression', set by the constructor */
   declare readonly resourceType: 'ClinicalImpression';
 
+  /**
+   * Creates a ClinicalImpression.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ClinicalImpression>) {
     super(init);
   }

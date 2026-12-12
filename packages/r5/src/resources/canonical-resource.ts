@@ -24,11 +24,16 @@ import { DomainResource } from './domain-resource.js';
     "name.exists() implies name.matches('^[A-Z]([A-Za-z0-9_]){1,254}$')",
 })
 export class CanonicalResource extends DomainResource {
+  /**
+   * Creates a CanonicalResource.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CanonicalResource>) {
     super(init);
   }
 
-  /** Canonical identifier for this {{title}}, represented as an absolute URI (globally unique) */
+  /** Canonical identifier for this \{\{title\}\}, represented as an absolute URI (globally unique) */
   @FhirElement({ type: 'uri', summary: true })
   @FhirConstraint({
     key: 'cnl-1',
@@ -40,11 +45,11 @@ export class CanonicalResource extends DomainResource {
   declare url?: string;
   declare _url?: Element;
 
-  /** Additional identifier for the {{title}} */
+  /** Additional identifier for the \{\{title\}\} */
   @FhirElement({ type: 'Identifier', max: '*', summary: true })
   declare identifier?: Identifier[];
 
-  /** Business version of the {{title}} */
+  /** Business version of the \{\{title\}\} */
   @FhirElement({ type: 'string', summary: true })
   declare version?: string;
   declare _version?: Element;
@@ -74,12 +79,12 @@ export class CanonicalResource extends DomainResource {
   })
   declare versionAlgorithmCoding?: Coding;
 
-  /** Name for this {{title}} (computer friendly) */
+  /** Name for this \{\{title\}\} (computer friendly) */
   @FhirElement({ type: 'string', summary: true })
   declare name?: string;
   declare _name?: Element;
 
-  /** Name for this {{title}} (human friendly) */
+  /** Name for this \{\{title\}\} (human friendly) */
   @FhirElement({ type: 'string', summary: true })
   declare title?: string;
   declare _title?: Element;
@@ -117,7 +122,7 @@ export class CanonicalResource extends DomainResource {
   @FhirElement({ type: 'ContactDetail', max: '*', summary: true })
   declare contact?: ContactDetail[];
 
-  /** Natural language description of the {{title}} */
+  /** Natural language description of the \{\{title\}\} */
   @FhirElement({ type: 'markdown' })
   declare description?: string;
   declare _description?: Element;
@@ -126,7 +131,7 @@ export class CanonicalResource extends DomainResource {
   @FhirElement({ type: 'UsageContext', max: '*', summary: true })
   declare useContext?: UsageContext[];
 
-  /** Intended jurisdiction for {{title}} (if applicable) */
+  /** Intended jurisdiction for \{\{title\}\} (if applicable) */
   @FhirElement({
     type: 'CodeableConcept',
     max: '*',
@@ -138,7 +143,7 @@ export class CanonicalResource extends DomainResource {
   })
   declare jurisdiction?: CodeableConcept[];
 
-  /** Why this {{title}} is defined */
+  /** Why this \{\{title\}\} is defined */
   @FhirElement({ type: 'markdown' })
   declare purpose?: string;
   declare _purpose?: Element;

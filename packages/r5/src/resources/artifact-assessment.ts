@@ -18,6 +18,11 @@ import { DomainResource } from './domain-resource.js';
 /** Comment, classifier, or rating content */
 @FhirBackboneType({ path: 'ArtifactAssessment.content' })
 export class ArtifactAssessmentContent extends BackboneElement {
+  /**
+   * Creates an ArtifactAssessmentContent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ArtifactAssessmentContent>) {
     super(init);
   }
@@ -101,8 +106,14 @@ export class ArtifactAssessmentContent extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/ArtifactAssessment',
 })
 export class ArtifactAssessment extends DomainResource {
+  /** Always 'ArtifactAssessment', set by the constructor */
   declare readonly resourceType: 'ArtifactAssessment';
 
+  /**
+   * Creates an ArtifactAssessment.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ArtifactAssessment>) {
     super(init);
   }

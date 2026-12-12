@@ -23,6 +23,11 @@ import { DomainResource } from './domain-resource.js';
 /** The item name(s) - the brand name, or common name, functional name, generic name or others */
 @FhirBackboneType({ path: 'InventoryItem.name' })
 export class InventoryItemName extends BackboneElement {
+  /**
+   * Creates an InventoryItemName.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<InventoryItemName>) {
     super(init);
   }
@@ -61,6 +66,11 @@ export class InventoryItemName extends BackboneElement {
 /** Organization(s) responsible for the product */
 @FhirBackboneType({ path: 'InventoryItem.responsibleOrganization' })
 export class InventoryItemResponsibleOrganization extends BackboneElement {
+  /**
+   * Creates an InventoryItemResponsibleOrganization.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<InventoryItemResponsibleOrganization>) {
     super(init);
   }
@@ -77,6 +87,11 @@ export class InventoryItemResponsibleOrganization extends BackboneElement {
 /** Descriptive characteristics of the item */
 @FhirBackboneType({ path: 'InventoryItem.description' })
 export class InventoryItemDescription extends BackboneElement {
+  /**
+   * Creates an InventoryItemDescription.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<InventoryItemDescription>) {
     super(init);
   }
@@ -101,6 +116,11 @@ export class InventoryItemDescription extends BackboneElement {
 /** Association with other items or products */
 @FhirBackboneType({ path: 'InventoryItem.association' })
 export class InventoryItemAssociation extends BackboneElement {
+  /**
+   * Creates an InventoryItemAssociation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<InventoryItemAssociation>) {
     super(init);
   }
@@ -134,6 +154,11 @@ export class InventoryItemAssociation extends BackboneElement {
 /** Characteristic of the item */
 @FhirBackboneType({ path: 'InventoryItem.characteristic' })
 export class InventoryItemCharacteristic extends BackboneElement {
+  /**
+   * Creates an InventoryItemCharacteristic.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<InventoryItemCharacteristic>) {
     super(init);
   }
@@ -204,6 +229,11 @@ export class InventoryItemCharacteristic extends BackboneElement {
 /** Instances or occurrences of the product */
 @FhirBackboneType({ path: 'InventoryItem.instance' })
 export class InventoryItemInstance extends BackboneElement {
+  /**
+   * Creates an InventoryItemInstance.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<InventoryItemInstance>) {
     super(init);
   }
@@ -234,8 +264,14 @@ export class InventoryItemInstance extends BackboneElement {
 /** functional description of an inventory item used in inventory and supply-related workflows. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/InventoryItem' })
 export class InventoryItem extends DomainResource {
+  /** Always 'InventoryItem', set by the constructor */
   declare readonly resourceType: 'InventoryItem';
 
+  /**
+   * Creates an InventoryItem.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<InventoryItem>) {
     super(init);
   }

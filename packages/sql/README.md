@@ -3,6 +3,11 @@
 A FHIR store over an existing SQL database, described table by table: reads, searches and
 writes of [`@fhirjs/server`](../server) translated to SQL with [sqb](https://github.com/panates/sqb).
 
+[![NPM Version][npm-image]][npm-url]
+[![NPM Downloads][downloads-image]][downloads-url]
+[![CI Tests][ci-test-image]][ci-test-url]
+[![Test Coverage][coveralls-image]][coveralls-url]
+
 The database keeps its own tables. Each resource type names its table, a function that maps a
 row to a resource, and its search parameters by the kind of column behind them. The store
 answers `read` and `search`, with chains, `_has`, composites, `_sort` and paging; the server
@@ -15,8 +20,28 @@ back to its columns is written: `create`, `update`, `delete` and transaction Bun
 npm install @fhirjs/sql @fhirjs/server @sqb/builder @sqb/connect @sqb/postgres
 ```
 
-PostgreSQL only for now, with the `unaccent` extension in the `public` schema (strings are
-compared without case and accents, as FHIR asks).
+PostgreSQL, with the `unaccent` extension in the `public` schema (strings are compared without
+case and accents, as FHIR asks), or Oracle 11.2 and later with `@sqb/oracle` 6.7.2 or later:
+
+```ts
+import '@sqb/oracle';
+import { oracle, SqlStore } from '@fhirjs/sql';
+
+const store = new SqlStore({
+  client, // an SqbClient with dialect: 'oracle'
+  dialect: oracle,
+  // the zone of DATE and TIMESTAMP columns, which have none
+  timeZone: 'Europe/Istanbul',
+  types: {
+    /* ... */
+  },
+});
+```
+
+On Oracle the database user needs `grant select on sys.v_$mystat` (sqb reads it when it
+connects). The driver's thin mode connects to 12.1 and later; 11.2 needs its thick mode
+(Oracle Instant Client). The decisions are in
+[`docs/decisions/sql-oracle.md`](../../docs/decisions/sql-oracle.md).
 
 ## Usage
 
@@ -125,3 +150,12 @@ rows can have children of their own (an address's lines: `child('addresses.lines
 
 [`examples/facade`](../../examples/facade) describes an EMR's tables this way, and the design is
 in [`docs/decisions/sql-facade.md`](../../docs/decisions/sql-facade.md).
+
+[npm-image]: https://img.shields.io/npm/v/@fhirjs/sql
+[npm-url]: https://npmjs.org/package/@fhirjs/sql
+[downloads-image]: https://img.shields.io/npm/dm/@fhirjs/sql.svg
+[downloads-url]: https://npmjs.org/package/@fhirjs/sql
+[ci-test-image]: https://github.com/panates/node-fhirjs/actions/workflows/test.yml/badge.svg?branch=dev
+[ci-test-url]: https://github.com/panates/node-fhirjs/actions/workflows/test.yml
+[coveralls-image]: https://img.shields.io/coveralls/panates/node-fhirjs/main.svg
+[coveralls-url]: https://coveralls.io/r/panates/node-fhirjs

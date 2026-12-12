@@ -7,6 +7,11 @@ import type { Reference } from './reference.js';
 /** Base StructureDefinition for Annotation Type: A text note which also contains information about who made the statement and when. */
 @FhirComplexType({ url: 'http://hl7.org/fhir/StructureDefinition/Annotation' })
 export class Annotation extends Element {
+  /**
+   * Creates an Annotation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Annotation>) {
     super(init);
   }

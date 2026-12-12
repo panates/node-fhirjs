@@ -11,7 +11,7 @@ import { DataType } from './data-type.js';
 import { Element } from './element.js';
 import type { Period } from './period.js';
 
-/** Times the {item} is available */
+/** Times the \{item\} is available */
 @FhirBackboneType({ path: 'Availability.availableTime' })
 @FhirConstraint({
   key: 'av-1',
@@ -21,6 +21,11 @@ import type { Period } from './period.js';
     'allDay.exists().not() or (allDay implies availableStartTime.exists().not() and availableEndTime.exists().not())',
 })
 export class AvailabilityAvailableTime extends Element {
+  /**
+   * Creates an AvailabilityAvailableTime.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AvailabilityAvailableTime>) {
     super(init);
   }
@@ -57,6 +62,11 @@ export class AvailabilityAvailableTime extends Element {
 /** Not available during this time due to provided reason */
 @FhirBackboneType({ path: 'Availability.notAvailableTime' })
 export class AvailabilityNotAvailableTime extends Element {
+  /**
+   * Creates an AvailabilityNotAvailableTime.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AvailabilityNotAvailableTime>) {
     super(init);
   }
@@ -71,16 +81,21 @@ export class AvailabilityNotAvailableTime extends Element {
   declare during?: Period;
 }
 
-/** Availability Type: Availability data for an {item}. */
+/** Availability Type: Availability data for an \{item\}. */
 @FhirComplexType({
   url: 'http://hl7.org/fhir/StructureDefinition/Availability',
 })
 export class Availability extends DataType {
+  /**
+   * Creates an Availability.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Availability>) {
     super(init);
   }
 
-  /** Times the {item} is available */
+  /** Times the \{item\} is available */
   @FhirElement({ type: 'AvailabilityAvailableTime', max: '*', summary: true })
   declare availableTime?: AvailabilityAvailableTime[];
 

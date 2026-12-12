@@ -16,6 +16,11 @@ import { DomainResource } from './domain-resource.js';
 /** The legal status of supply of the packaged item as classified by the regulator */
 @FhirBackboneType({ path: 'PackagedProductDefinition.legalStatusOfSupply' })
 export class PackagedProductDefinitionLegalStatusOfSupply extends BackboneElement {
+  /**
+   * Creates a PackagedProductDefinitionLegalStatusOfSupply.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PackagedProductDefinitionLegalStatusOfSupply>) {
     super(init);
   }
@@ -46,6 +51,11 @@ export class PackagedProductDefinitionLegalStatusOfSupply extends BackboneElemen
 /** General characteristics of this item */
 @FhirBackboneType({ path: 'PackagedProductDefinition.packaging.property' })
 export class PackagedProductDefinitionPackagingProperty extends BackboneElement {
+  /**
+   * Creates a PackagedProductDefinitionPackagingProperty.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PackagedProductDefinitionPackagingProperty>) {
     super(init);
   }
@@ -88,6 +98,11 @@ export class PackagedProductDefinitionPackagingProperty extends BackboneElement 
 /** The item(s) within the packaging */
 @FhirBackboneType({ path: 'PackagedProductDefinition.packaging.containedItem' })
 export class PackagedProductDefinitionPackagingContainedItem extends BackboneElement {
+  /**
+   * Creates a PackagedProductDefinitionPackagingContainedItem.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<PackagedProductDefinitionPackagingContainedItem>,
   ) {
@@ -117,6 +132,11 @@ export class PackagedProductDefinitionPackagingContainedItem extends BackboneEle
 /** A packaging item, as a container for medically related items, possibly with other packaging items within, or a packaging component, such as bottle cap */
 @FhirBackboneType({ path: 'PackagedProductDefinition.packaging' })
 export class PackagedProductDefinitionPackaging extends BackboneElement {
+  /**
+   * Creates a PackagedProductDefinitionPackaging.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PackagedProductDefinitionPackaging>) {
     super(init);
   }
@@ -213,8 +233,14 @@ export class PackagedProductDefinitionPackaging extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/PackagedProductDefinition',
 })
 export class PackagedProductDefinition extends DomainResource {
+  /** Always 'PackagedProductDefinition', set by the constructor */
   declare readonly resourceType: 'PackagedProductDefinition';
 
+  /**
+   * Creates a PackagedProductDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PackagedProductDefinition>) {
     super(init);
   }

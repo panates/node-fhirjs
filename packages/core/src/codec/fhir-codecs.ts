@@ -62,7 +62,7 @@ let passCounter = 0;
 const isObjectLike = (v: unknown): v is Record<string, any> =>
   !!v && typeof v === 'object' && !Array.isArray(v);
 
-/** 'name' + 0 -> 'name[0]'; 'name' + 'given' -> 'name.given' */
+/** `'name' + 0` gives `'name[0]'`; `'name' + 'given'` gives `'name.given'` */
 function join(base: string | undefined, key: string | number): string {
   if (typeof key === 'number') return `${base || ''}[${key}]`;
   return base ? `${base}.${key}` : key;
@@ -95,9 +95,10 @@ function fail(
 
 /**
  * Reads and writes the values of one type. Its schema is built from the
- * type's definition the first time it is used, so circular types
- * (Extension.extension, Questionnaire.item.item) need no forward references.
+ * type's definition the first time it is used.
  */
+// Built on first use so that circular types (Extension.extension,
+// Questionnaire.item.item) need no forward references.
 class TypeCodec {
   readonly validator: Validator;
   _keys?: Record<string, KeyEntry>;
@@ -720,7 +721,7 @@ function encodeSugar(
   return src;
 }
 
-/** 'CodeableConcept' -> 'valueCodeableConcept' */
+/** `'CodeableConcept'` gives `'valueCodeableConcept'` */
 function valueKeyOf(type: string): string {
   return 'value' + type.charAt(0).toUpperCase() + type.slice(1);
 }
@@ -1034,15 +1035,32 @@ export class FhirCodecs {
   private readonly _lazy = new Map<string, Validator>();
   private readonly _resources = new Map<string, Validator>();
 
+  /**
+   * Use `FhirContext.codecs()` to get the codecs of a context, cached.
+   *
+   * @param model - The model the codecs are built from
+   * @param mode - decode (JSON to instances) or encode (instances to JSON)
+   * @param options - The codec options
+   */
   constructor(
+    /** The model the codecs are built from */
     readonly model: FhirModel,
+    /** decode or encode */
     readonly mode: FhirCodecMode,
+    /** The codec options */
     readonly options: FhirCodecOptions = {},
   ) {}
 
   /**
    * Reads (decode) or writes (encode) a value of a type; without a type, a
-   * resource of any type, by its resourceType. Throws FhirCodecError.
+   * resource of any type, by its resourceType.
+   *
+   * @param type - The type name; undefined for a resource of any type
+   * @param input - The value to read or write
+   * @param root - Where the issues are located from; default: the type name
+   *   or the resourceType
+   * @throws FhirCodecError when the value is not valid
+   * @throws TypeError when `type` is not a type of the model
    */
   run(type: string | undefined, input: unknown, root?: string): any {
     const codec = type ? this.forType(type) : this.forResource('Resource');
@@ -1065,7 +1083,11 @@ export class FhirCodecs {
     return type ? this.forType(type) : this.forResource('Resource');
   }
 
-  /** The codec of a type by name; for an abstract resource, by resourceType */
+  /**
+   * The codec of a type by name; for an abstract resource, by resourceType
+   *
+   * @throws TypeError when the name is not a type of the model
+   */
   forType(name: string): Validator {
     let codec = this._types.get(name);
     if (!codec) {
@@ -1095,7 +1117,7 @@ export class FhirCodecs {
 
   /**
    * A codec for an Extension: by the definition its url names, when the
-   * model has it (a loaded package's, or a @FhirExtensionType class);
+   * model has it (a loaded package's, or a `@FhirExtensionType` class);
    * otherwise as a plain Extension
    */
   forExtension(): Validator {

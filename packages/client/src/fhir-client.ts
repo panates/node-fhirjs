@@ -24,6 +24,7 @@ export type FhirClientInterceptor = (
   next: (request: Request) => Promise<Response>,
 ) => Promise<Response>;
 
+/** Options of a {@link FhirClient} */
 export interface FhirClientOptions {
   /** The server's base URL: https://server/fhir */
   baseUrl: string | URL;
@@ -33,7 +34,7 @@ export interface FhirClientOptions {
   headers?: Record<string, string>;
   /** Steps around each exchange, the first given outermost */
   interceptors?: FhirClientInterceptor[];
-  /** How responses are decoded: unknownElements: 'keep' for a lenient read ... */
+  /** How responses are decoded: `unknownElements: 'keep'` for a lenient read ... */
   decode?: FhirCodecOptions;
   /** The fetch to use (default: the global one) */
   fetch?: typeof fetch;
@@ -43,6 +44,7 @@ export interface FhirClientOptions {
 export interface FhirRequestOptions {
   /** Headers of this request only */
   headers?: Record<string, string>;
+  /** Stops the request */
   signal?: AbortSignal;
 }
 
@@ -52,12 +54,13 @@ export interface FhirRequestOptions {
  * read without the required elements, and update() refuses it.
  */
 export interface FhirReadOptions extends FhirRequestOptions {
-  /** _summary: 'true' (the summary elements), 'text', 'data', 'count' */
+  /** _summary: 'true' (the summary elements), 'text', 'data', 'count', or 'false' (the whole resource) */
   summary?: 'true' | 'text' | 'data' | 'count' | 'false';
   /** _elements: these top-level elements (and the mandatory ones) */
   elements?: readonly string[];
 }
 
+/** Options of `update()` and `patch()` */
 export interface FhirUpdateOptions extends FhirRequestOptions {
   /**
    * If-Match: update only that version (a version id), or the version in
@@ -72,19 +75,23 @@ export interface FhirUpdateOptions extends FhirRequestOptions {
   where?: FhirSearchParams;
 }
 
+/** Options of `create()` */
 export interface FhirCreateOptions extends FhirRequestOptions {
   /** If-None-Exist: create only when this search finds nothing (conditional create) */
   ifNoneExist?: FhirSearchParams;
 }
 
+/** Options of `search()` */
 export interface FhirSearchOptions extends FhirReadOptions {
   /** POST [type]/_search with the parameters in a form body (long queries, no parameters in logs) */
   method?: 'GET' | 'POST';
 }
 
+/** Options of `operation()` */
 export interface FhirOperationOptions extends FhirRequestOptions {
   /** On a type ('Patient/$match') or an instance ('Patient/1/$everything'); the server when neither */
   type?: ResourceTypeArg<any>;
+  /** The instance the operation is on; it needs `type` */
   id?: string;
   /** The input: a Parameters resource (or another resource the operation takes) */
   input?: object;
@@ -94,9 +101,13 @@ export interface FhirOperationOptions extends FhirRequestOptions {
 
 /** A JSON Patch operation (RFC 6902) */
 export interface JsonPatchOperation {
+  /** What the operation does */
   op: 'add' | 'remove' | 'replace' | 'move' | 'copy' | 'test';
+  /** The JSON Pointer of the target: `/name/0/family` */
   path: string;
+  /** The value of add, replace and test */
   value?: unknown;
+  /** The JSON Pointer of the source of move and copy */
   from?: string;
 }
 
@@ -146,10 +157,13 @@ const ID = /^[A-Za-z0-9\-.]{1,64}$/;
  * ```
  */
 export class FhirClient {
+  /** The server's base URL, without a trailing slash */
   readonly baseUrl: string;
+  /** The FHIR context resources are read and written with */
   readonly fhir: FhirContext;
   private readonly _fetch: typeof fetch;
 
+  /** @param options - The server, the FHIR context, and the client's options */
   constructor(readonly options: FhirClientOptions) {
     this.baseUrl = String(options.baseUrl).replace(/\/+$/, '');
     this.fhir = options.fhir;
@@ -227,6 +241,10 @@ export class FhirClient {
    * PUT [type]/[id]: replaces a resource (its id is the resource's own), or
    * PUT [type]?search with `where`; gives it back as stored. A resource read
    * in part (SUBSETTED) is refused: it would erase what was left out.
+   *
+   * @throws `TypeError` when the resource was read in part, has no id (and no
+   *   `where` is given), or has no meta.versionId for `ifMatch: true`;
+   *   `FhirClientError` when the server answers with an error
    */
   async update<T extends object>(
     resource: T,
@@ -272,7 +290,12 @@ export class FhirClient {
 
   /**
    * PATCH [type]/[id] (or [type]?search: the one resource it finds) with a
-   * JSON Patch; gives the resource back as stored
+   * JSON Patch; gives the resource back as stored.
+   *
+   * @param type - The resource type
+   * @param target - The id, or the search parameters of a conditional patch
+   * @param patch - The JSON Patch operations
+   * @param options - `ifMatch` with a version id; `ifMatch: true` and `where` are not used here
    */
   async patch<T = any>(
     type: ResourceTypeArg<T>,
@@ -373,6 +396,10 @@ export class FhirClient {
    * An operation: POST [type/[id]/]$name with `input` (or GET with `params`).
    * Gives the resource it answers with (Parameters, a Bundle ...), or
    * undefined when it answers without a body.
+   *
+   * @param name - The operation's name, with or without `$`: `$everything`
+   * @throws `TypeError` when the name is not an operation name, or `id` is
+   *   given without `type`
    */
   async operation<T = any>(
     name: string,
@@ -398,7 +425,10 @@ export class FhirClient {
 
   /**
    * Bulk Data export ($export): starts it on the server (Prefer:
-   * respond-async) and gives the export, to wait for and read
+   * respond-async) and gives the export, to wait for and read.
+   *
+   * @throws `FhirClientError` when the server does not start an export (no
+   *   202 with a Content-Location); `TypeError` for options that cannot be sent
    */
   async bulkExport(
     options: FhirBulkExportOptions = {},
@@ -436,7 +466,11 @@ export class FhirClient {
     return new FhirBulkExport(this, status, request);
   }
 
-  /** POST [base] with a transaction Bundle: all or nothing. Gives the response Bundle. */
+  /**
+   * POST [base] with a transaction Bundle: all or nothing. Gives the response Bundle.
+   *
+   * @throws `TypeError` when the Bundle's type is not `transaction`
+   */
   async transaction<T = any>(
     bundle: object,
     options?: FhirRequestOptions,
@@ -444,7 +478,11 @@ export class FhirClient {
     return this._bundle(bundle, 'transaction', options);
   }
 
-  /** POST [base] with a batch Bundle: each entry on its own. Gives the response Bundle. */
+  /**
+   * POST [base] with a batch Bundle: each entry on its own. Gives the response Bundle.
+   *
+   * @throws `TypeError` when the Bundle's type is not `batch`
+   */
   async batch<T = any>(
     bundle: object,
     options?: FhirRequestOptions,
@@ -460,7 +498,10 @@ export class FhirClient {
    * One HTTP exchange with the server, through the interceptors: `path` is
    * relative to the base URL, or an absolute URL on the same server (a
    * Bundle's next link). A resource body is written with the context's codec.
-   * Throws FhirClientError for a status other than 2xx.
+   *
+   * @throws `FhirClientError` for a status other than 2xx (and not in
+   *   `okStatus`), and, with status 0, for an absolute URL that is not under
+   *   the base URL
    */
   async request(
     method: string,
@@ -710,6 +751,13 @@ export class FhirClient {
 
 /** A page of a search (or history): its resources, and the way to the others */
 export class FhirSearchResult<T = any> {
+  /**
+   * Made by `FhirClient.search()` and `history()`.
+   *
+   * @param client - The client the next pages are read with
+   * @param bundle - The Bundle of this page
+   * @param options - Headers and signal of the requests for the next pages
+   */
   constructor(
     private readonly client: FhirClient,
     /** The Bundle of this page */

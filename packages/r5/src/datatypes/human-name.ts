@@ -9,6 +9,11 @@ import type { Period } from './period.js';
 /** HumanName Type: A name, normally of a human, that can be used for other living entities (e.g. animals but not organizations) that have been assigned names by a human and may need the use of name parts or the need for usage information. */
 @FhirComplexType({ url: 'http://hl7.org/fhir/StructureDefinition/HumanName' })
 export class HumanName extends DataType {
+  /**
+   * Creates a HumanName.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<HumanName>) {
     super(init);
   }

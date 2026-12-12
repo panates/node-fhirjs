@@ -14,6 +14,11 @@ import { DomainResource } from './domain-resource.js';
 /** Past list of status codes (the current status may be included to cover the start date of the status) */
 @FhirBackboneType({ path: 'EpisodeOfCare.statusHistory' })
 export class EpisodeOfCareStatusHistory extends BackboneElement {
+  /**
+   * Creates an EpisodeOfCareStatusHistory.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EpisodeOfCareStatusHistory>) {
     super(init);
   }
@@ -38,6 +43,11 @@ export class EpisodeOfCareStatusHistory extends BackboneElement {
 /** The list of medical reasons that are expected to be addressed during the episode of care */
 @FhirBackboneType({ path: 'EpisodeOfCare.reason' })
 export class EpisodeOfCareReason extends BackboneElement {
+  /**
+   * Creates an EpisodeOfCareReason.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EpisodeOfCareReason>) {
     super(init);
   }
@@ -70,6 +80,11 @@ export class EpisodeOfCareReason extends BackboneElement {
 /** The list of medical conditions that were addressed during the episode of care */
 @FhirBackboneType({ path: 'EpisodeOfCare.diagnosis' })
 export class EpisodeOfCareDiagnosis extends BackboneElement {
+  /**
+   * Creates an EpisodeOfCareDiagnosis.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EpisodeOfCareDiagnosis>) {
     super(init);
   }
@@ -102,8 +117,14 @@ export class EpisodeOfCareDiagnosis extends BackboneElement {
 /** An association between a patient and an organization / healthcare provider(s) during which time encounters may occur. The managing organization assumes a level of responsibility for the patient during this time. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/EpisodeOfCare' })
 export class EpisodeOfCare extends DomainResource {
+  /** Always 'EpisodeOfCare', set by the constructor */
   declare readonly resourceType: 'EpisodeOfCare';
 
+  /**
+   * Creates an EpisodeOfCare.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EpisodeOfCare>) {
     super(init);
   }

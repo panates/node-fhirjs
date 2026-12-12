@@ -9,6 +9,11 @@ import { Element } from './element.js';
   url: 'http://hl7.org/fhir/StructureDefinition/CodeableConcept',
 })
 export class CodeableConcept extends Element {
+  /**
+   * Creates a CodeableConcept.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CodeableConcept>) {
     super(init);
   }

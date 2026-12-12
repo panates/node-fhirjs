@@ -9,6 +9,11 @@ import { DataType } from './data-type.js';
   abstract: true,
 })
 export class PrimitiveType extends DataType {
+  /**
+   * Creates a PrimitiveType.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PrimitiveType>) {
     super(init);
   }

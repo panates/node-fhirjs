@@ -17,6 +17,11 @@ import { DomainResource } from './domain-resource.js';
 /** Message payload */
 @FhirBackboneType({ path: 'Communication.payload' })
 export class CommunicationPayload extends BackboneElement {
+  /**
+   * Creates a CommunicationPayload.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CommunicationPayload>) {
     super(init);
   }
@@ -43,8 +48,14 @@ export class CommunicationPayload extends BackboneElement {
 /** An occurrence of information being transmitted; e.g. an alert that was sent to a responsible provider, a public health agency that was notified about a reportable condition. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Communication' })
 export class Communication extends DomainResource {
+  /** Always 'Communication', set by the constructor */
   declare readonly resourceType: 'Communication';
 
+  /**
+   * Creates a Communication.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Communication>) {
     super(init);
   }

@@ -14,6 +14,11 @@ import type { Element } from './element.js';
     'start.hasValue().not() or end.hasValue().not() or (start.lowBoundary() <= end.highBoundary())',
 })
 export class Period extends DataType {
+  /**
+   * Creates a Period.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Period>) {
     super(init);
   }

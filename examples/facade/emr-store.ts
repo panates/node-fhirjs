@@ -47,23 +47,38 @@ import {
   telecomRows,
   UCUM,
 } from './mapping.js';
+import { type EmrSql, postgresSql } from './sql.js';
 
+/** The options of `EmrStore` */
 export interface EmrStoreOptions {
   /** An sqb client of the EMR's database */
   client: SqbClient;
+  /** The database's SQL: PostgreSQL by default, or oracleSql */
+  sql?: EmrSql;
 }
 
+/**
+ * The facade: a `SqlStore` over the EMR's tables, with Patient, Encounter
+ * and Observation read, searched and written.
+ */
 export class EmrStore extends SqlStore {
+  /**
+   * Describes the EMR's tables to the store.
+   *
+   * @param options - The client of the EMR's database, and its SQL
+   */
   constructor(options: EmrStoreOptions) {
+    const sql = options.sql ?? postgresSql;
     super({
       client: options.client,
+      dialect: sql.dialect,
       types: {
         Patient: {
           table: 'patients',
           lastUpdated: 'updated_at',
-          select: patientColumns,
+          select: patientColumns(sql),
           resource: patientOf,
-          row: patientRow,
+          row: patientRow(sql),
           children: {
             telecoms: childTable({
               table: 'patient_telecoms',
@@ -86,7 +101,9 @@ export class EmrStore extends SqlStore {
             gender: token(code('gender', { map: GENDER })),
             birthdate: date(day('birth_date')),
             active: token(
-              code('active', { map: { true: 'true', false: 'false' } }),
+              code(a => sql.bool(`${a}.active`), {
+                map: { true: 'true', false: 'false' },
+              }),
             ),
             // a ContactPoint's value is found with or without its system
             phone: child(
@@ -118,9 +135,9 @@ export class EmrStore extends SqlStore {
         Encounter: {
           table: 'encounters',
           lastUpdated: 'updated_at',
-          select: encounterColumns,
+          select: encounterColumns(sql),
           resource: encounterOf,
-          row: encounterRow,
+          row: encounterRow(sql),
           children: {
             // through the application's sqb entities
             diagnoses: linked(Encounter, 'diagnoses', {
@@ -153,9 +170,9 @@ export class EmrStore extends SqlStore {
         Observation: {
           table: 'lab_results',
           lastUpdated: 'updated_at',
-          select: observationColumns,
+          select: observationColumns(sql),
           resource: observationOf,
-          row: observationRow,
+          row: observationRow(sql),
           params: {
             patient: reference('patient_id', 'Patient'),
             subject: reference('patient_id', 'Patient'),

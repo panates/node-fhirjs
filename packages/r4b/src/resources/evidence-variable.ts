@@ -29,6 +29,11 @@ import { DomainResource } from './domain-resource.js';
 /** Observation time from study start */
 @FhirBackboneType({ path: 'EvidenceVariable.characteristic.timeFromStart' })
 export class EvidenceVariableCharacteristicTimeFromStart extends BackboneElement {
+  /**
+   * Creates an EvidenceVariableCharacteristicTimeFromStart.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EvidenceVariableCharacteristicTimeFromStart>) {
     super(init);
   }
@@ -54,6 +59,11 @@ export class EvidenceVariableCharacteristicTimeFromStart extends BackboneElement
 /** What defines the members of the evidence element */
 @FhirBackboneType({ path: 'EvidenceVariable.characteristic' })
 export class EvidenceVariableCharacteristic extends BackboneElement {
+  /**
+   * Creates an EvidenceVariableCharacteristic.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EvidenceVariableCharacteristic>) {
     super(init);
   }
@@ -140,6 +150,11 @@ export class EvidenceVariableCharacteristic extends BackboneElement {
 /** A grouping for ordinal or polychotomous variables */
 @FhirBackboneType({ path: 'EvidenceVariable.category' })
 export class EvidenceVariableCategory extends BackboneElement {
+  /**
+   * Creates an EvidenceVariableCategory.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EvidenceVariableCategory>) {
     super(init);
   }
@@ -175,8 +190,14 @@ export class EvidenceVariableCategory extends BackboneElement {
     "name.exists() implies name.matches('[A-Z]([A-Za-z0-9_]){0,254}')",
 })
 export class EvidenceVariable extends DomainResource {
+  /** Always 'EvidenceVariable', set by the constructor */
   declare readonly resourceType: 'EvidenceVariable';
 
+  /**
+   * Creates an EvidenceVariable.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EvidenceVariable>) {
     super(init);
   }

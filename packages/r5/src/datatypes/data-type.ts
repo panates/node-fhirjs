@@ -9,6 +9,11 @@ import { Element } from './element.js';
   abstract: true,
 })
 export class DataType extends Element {
+  /**
+   * Creates a DataType.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DataType>) {
     super(init);
   }

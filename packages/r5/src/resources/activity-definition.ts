@@ -36,6 +36,11 @@ import { DomainResource } from './domain-resource.js';
 /** Who should participate in the action */
 @FhirBackboneType({ path: 'ActivityDefinition.participant' })
 export class ActivityDefinitionParticipant extends BackboneElement {
+  /**
+   * Creates an ActivityDefinitionParticipant.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ActivityDefinitionParticipant>) {
     super(init);
   }
@@ -100,6 +105,11 @@ export class ActivityDefinitionParticipant extends BackboneElement {
 /** Dynamic aspects of the definition */
 @FhirBackboneType({ path: 'ActivityDefinition.dynamicValue' })
 export class ActivityDefinitionDynamicValue extends BackboneElement {
+  /**
+   * Creates an ActivityDefinitionDynamicValue.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ActivityDefinitionDynamicValue>) {
     super(init);
   }
@@ -127,8 +137,14 @@ export class ActivityDefinitionDynamicValue extends BackboneElement {
     "name.exists() implies name.matches('^[A-Z]([A-Za-z0-9_]){1,254}$')",
 })
 export class ActivityDefinition extends DomainResource {
+  /** Always 'ActivityDefinition', set by the constructor */
   declare readonly resourceType: 'ActivityDefinition';
 
+  /**
+   * Creates an ActivityDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ActivityDefinition>) {
     super(init);
   }

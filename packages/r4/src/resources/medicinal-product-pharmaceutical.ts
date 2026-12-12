@@ -14,6 +14,11 @@ import { DomainResource } from './domain-resource.js';
 /** Characteristics e.g. a products onset of action */
 @FhirBackboneType({ path: 'MedicinalProductPharmaceutical.characteristics' })
 export class MedicinalProductPharmaceuticalCharacteristics extends BackboneElement {
+  /**
+   * Creates a MedicinalProductPharmaceuticalCharacteristics.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductPharmaceuticalCharacteristics>) {
     super(init);
   }
@@ -32,6 +37,11 @@ export class MedicinalProductPharmaceuticalCharacteristics extends BackboneEleme
   path: 'MedicinalProductPharmaceutical.routeOfAdministration.targetSpecies.withdrawalPeriod',
 })
 export class MedicinalProductPharmaceuticalRouteOfAdministrationTargetSpeciesWithdrawalPeriod extends BackboneElement {
+  /**
+   * Creates a MedicinalProductPharmaceuticalRouteOfAdministrationTargetSpeciesWithdrawalPeriod.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<MedicinalProductPharmaceuticalRouteOfAdministrationTargetSpeciesWithdrawalPeriod>,
   ) {
@@ -57,6 +67,11 @@ export class MedicinalProductPharmaceuticalRouteOfAdministrationTargetSpeciesWit
   path: 'MedicinalProductPharmaceutical.routeOfAdministration.targetSpecies',
 })
 export class MedicinalProductPharmaceuticalRouteOfAdministrationTargetSpecies extends BackboneElement {
+  /**
+   * Creates a MedicinalProductPharmaceuticalRouteOfAdministrationTargetSpecies.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<MedicinalProductPharmaceuticalRouteOfAdministrationTargetSpecies>,
   ) {
@@ -81,6 +96,11 @@ export class MedicinalProductPharmaceuticalRouteOfAdministrationTargetSpecies ex
   path: 'MedicinalProductPharmaceutical.routeOfAdministration',
 })
 export class MedicinalProductPharmaceuticalRouteOfAdministration extends BackboneElement {
+  /**
+   * Creates a MedicinalProductPharmaceuticalRouteOfAdministration.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<MedicinalProductPharmaceuticalRouteOfAdministration>,
   ) {
@@ -125,8 +145,14 @@ export class MedicinalProductPharmaceuticalRouteOfAdministration extends Backbon
   url: 'http://hl7.org/fhir/StructureDefinition/MedicinalProductPharmaceutical',
 })
 export class MedicinalProductPharmaceutical extends DomainResource {
+  /** Always 'MedicinalProductPharmaceutical', set by the constructor */
   declare readonly resourceType: 'MedicinalProductPharmaceutical';
 
+  /**
+   * Creates a MedicinalProductPharmaceutical.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductPharmaceutical>) {
     super(init);
   }

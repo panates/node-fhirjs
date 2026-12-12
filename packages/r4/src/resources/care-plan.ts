@@ -26,6 +26,11 @@ import { DomainResource } from './domain-resource.js';
 /** In-line definition of activity */
 @FhirBackboneType({ path: 'CarePlan.activity.detail' })
 export class CarePlanActivityDetail extends BackboneElement {
+  /**
+   * Creates a CarePlanActivityDetail.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CarePlanActivityDetail>) {
     super(init);
   }
@@ -201,6 +206,11 @@ export class CarePlanActivityDetail extends BackboneElement {
   expression: 'detail.empty() or reference.empty()',
 })
 export class CarePlanActivity extends BackboneElement {
+  /**
+   * Creates a CarePlanActivity.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CarePlanActivity>) {
     super(init);
   }
@@ -249,8 +259,14 @@ export class CarePlanActivity extends BackboneElement {
 /** Describes the intention of how one or more practitioners intend to deliver care for a particular patient, group or community for a period of time, possibly limited to care for a specific condition or set of conditions. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/CarePlan' })
 export class CarePlan extends DomainResource {
+  /** Always 'CarePlan', set by the constructor */
   declare readonly resourceType: 'CarePlan';
 
+  /**
+   * Creates a CarePlan.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CarePlan>) {
     super(init);
   }

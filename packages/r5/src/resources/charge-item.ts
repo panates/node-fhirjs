@@ -18,6 +18,11 @@ import { DomainResource } from './domain-resource.js';
 /** Who performed charged service */
 @FhirBackboneType({ path: 'ChargeItem.performer' })
 export class ChargeItemPerformer extends BackboneElement {
+  /**
+   * Creates a ChargeItemPerformer.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ChargeItemPerformer>) {
     super(init);
   }
@@ -53,8 +58,14 @@ export class ChargeItemPerformer extends BackboneElement {
 /** The resource ChargeItem describes the provision of healthcare provider products for a certain patient, therefore referring not only to the product, but containing in addition details of the provision, like date, time, amounts and participating organizations and persons. Main Usage of the ChargeItem is to enable the billing process and internal cost allocation. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/ChargeItem' })
 export class ChargeItem extends DomainResource {
+  /** Always 'ChargeItem', set by the constructor */
   declare readonly resourceType: 'ChargeItem';
 
+  /**
+   * Creates a ChargeItem.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ChargeItem>) {
     super(init);
   }

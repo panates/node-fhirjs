@@ -28,6 +28,11 @@ import { DomainResource } from './domain-resource.js';
   expression: 'additionalUse.exists() implies use.exists()',
 })
 export class ValueSetComposeIncludeConceptDesignation extends BackboneElement {
+  /**
+   * Creates a ValueSetComposeIncludeConceptDesignation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ValueSetComposeIncludeConceptDesignation>) {
     super(init);
   }
@@ -73,6 +78,11 @@ export class ValueSetComposeIncludeConceptDesignation extends BackboneElement {
 /** A concept defined in the system */
 @FhirBackboneType({ path: 'ValueSet.compose.include.concept' })
 export class ValueSetComposeIncludeConcept extends BackboneElement {
+  /**
+   * Creates a ValueSetComposeIncludeConcept.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ValueSetComposeIncludeConcept>) {
     super(init);
   }
@@ -95,6 +105,11 @@ export class ValueSetComposeIncludeConcept extends BackboneElement {
 /** Select codes/concepts by their properties (including relationships) */
 @FhirBackboneType({ path: 'ValueSet.compose.include.filter' })
 export class ValueSetComposeIncludeFilter extends BackboneElement {
+  /**
+   * Creates a ValueSetComposeIncludeFilter.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ValueSetComposeIncludeFilter>) {
     super(init);
   }
@@ -144,6 +159,11 @@ export class ValueSetComposeIncludeFilter extends BackboneElement {
   expression: 'concept.empty() or filter.empty()',
 })
 export class ValueSetComposeInclude extends BackboneElement {
+  /**
+   * Creates a ValueSetComposeInclude.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ValueSetComposeInclude>) {
     super(init);
   }
@@ -189,6 +209,11 @@ export class ValueSetComposeInclude extends BackboneElement {
 /** Content logical definition of the value set (CLD) */
 @FhirBackboneType({ path: 'ValueSet.compose' })
 export class ValueSetCompose extends BackboneElement {
+  /**
+   * Creates a ValueSetCompose.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ValueSetCompose>) {
     super(init);
   }
@@ -225,6 +250,11 @@ export class ValueSetCompose extends BackboneElement {
 /** Parameter that controlled the expansion process */
 @FhirBackboneType({ path: 'ValueSet.expansion.parameter' })
 export class ValueSetExpansionParameter extends BackboneElement {
+  /**
+   * Creates a ValueSetExpansionParameter.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ValueSetExpansionParameter>) {
     super(init);
   }
@@ -273,6 +303,11 @@ export class ValueSetExpansionParameter extends BackboneElement {
 /** Additional information supplied about each concept */
 @FhirBackboneType({ path: 'ValueSet.expansion.property' })
 export class ValueSetExpansionProperty extends BackboneElement {
+  /**
+   * Creates a ValueSetExpansionProperty.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ValueSetExpansionProperty>) {
     super(init);
   }
@@ -291,6 +326,11 @@ export class ValueSetExpansionProperty extends BackboneElement {
 /** SubProperty value for the concept */
 @FhirBackboneType({ path: 'ValueSet.expansion.contains.property.subProperty' })
 export class ValueSetExpansionContainsPropertySubProperty extends BackboneElement {
+  /**
+   * Creates a ValueSetExpansionContainsPropertySubProperty.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ValueSetExpansionContainsPropertySubProperty>) {
     super(init);
   }
@@ -338,6 +378,11 @@ export class ValueSetExpansionContainsPropertySubProperty extends BackboneElemen
 /** Property value for the concept */
 @FhirBackboneType({ path: 'ValueSet.expansion.contains.property' })
 export class ValueSetExpansionContainsProperty extends BackboneElement {
+  /**
+   * Creates a ValueSetExpansionContainsProperty.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ValueSetExpansionContainsProperty>) {
     super(init);
   }
@@ -410,6 +455,11 @@ export class ValueSetExpansionContainsProperty extends BackboneElement {
   expression: 'code.empty() or system.exists()',
 })
 export class ValueSetExpansionContains extends BackboneElement {
+  /**
+   * Creates a ValueSetExpansionContains.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ValueSetExpansionContains>) {
     super(init);
   }
@@ -460,6 +510,11 @@ export class ValueSetExpansionContains extends BackboneElement {
 /** Used when the value set is "expanded" */
 @FhirBackboneType({ path: 'ValueSet.expansion' })
 export class ValueSetExpansion extends BackboneElement {
+  /**
+   * Creates a ValueSetExpansion.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ValueSetExpansion>) {
     super(init);
   }
@@ -505,6 +560,11 @@ export class ValueSetExpansion extends BackboneElement {
 /** Description of the semantic space the Value Set Expansion is intended to cover and should further clarify the text in ValueSet.description */
 @FhirBackboneType({ path: 'ValueSet.scope' })
 export class ValueSetScope extends BackboneElement {
+  /**
+   * Creates a ValueSetScope.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ValueSetScope>) {
     super(init);
   }
@@ -531,8 +591,14 @@ export class ValueSetScope extends BackboneElement {
     "name.exists() implies name.matches('^[A-Z]([A-Za-z0-9_]){1,254}$')",
 })
 export class ValueSet extends DomainResource {
+  /** Always 'ValueSet', set by the constructor */
   declare readonly resourceType: 'ValueSet';
 
+  /**
+   * Creates a ValueSet.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ValueSet>) {
     super(init);
   }

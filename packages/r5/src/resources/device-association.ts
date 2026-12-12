@@ -11,6 +11,11 @@ import { DomainResource } from './domain-resource.js';
 /** The details about the device when it is in use to describe its operation */
 @FhirBackboneType({ path: 'DeviceAssociation.operation' })
 export class DeviceAssociationOperation extends BackboneElement {
+  /**
+   * Creates a DeviceAssociationOperation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceAssociationOperation>) {
     super(init);
   }
@@ -47,8 +52,14 @@ export class DeviceAssociationOperation extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/DeviceAssociation',
 })
 export class DeviceAssociation extends DomainResource {
+  /** Always 'DeviceAssociation', set by the constructor */
   declare readonly resourceType: 'DeviceAssociation';
 
+  /**
+   * Creates a DeviceAssociation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceAssociation>) {
     super(init);
   }

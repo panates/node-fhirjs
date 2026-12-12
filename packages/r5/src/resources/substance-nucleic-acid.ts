@@ -11,6 +11,11 @@ import { DomainResource } from './domain-resource.js';
 /** The linkages between sugar residues will also be captured */
 @FhirBackboneType({ path: 'SubstanceNucleicAcid.subunit.linkage' })
 export class SubstanceNucleicAcidSubunitLinkage extends BackboneElement {
+  /**
+   * Creates a SubstanceNucleicAcidSubunitLinkage.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceNucleicAcidSubunitLinkage>) {
     super(init);
   }
@@ -38,6 +43,11 @@ export class SubstanceNucleicAcidSubunitLinkage extends BackboneElement {
 /** 5.3.6.8.1 Sugar ID (Mandatory) */
 @FhirBackboneType({ path: 'SubstanceNucleicAcid.subunit.sugar' })
 export class SubstanceNucleicAcidSubunitSugar extends BackboneElement {
+  /**
+   * Creates a SubstanceNucleicAcidSubunitSugar.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceNucleicAcidSubunitSugar>) {
     super(init);
   }
@@ -60,6 +70,11 @@ export class SubstanceNucleicAcidSubunitSugar extends BackboneElement {
 /** Subunits are listed in order of decreasing length; sequences of the same length will be ordered by molecular weight; subunits that have identical sequences will be repeated multiple times */
 @FhirBackboneType({ path: 'SubstanceNucleicAcid.subunit' })
 export class SubstanceNucleicAcidSubunit extends BackboneElement {
+  /**
+   * Creates a SubstanceNucleicAcidSubunit.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceNucleicAcidSubunit>) {
     super(init);
   }
@@ -113,8 +128,14 @@ export class SubstanceNucleicAcidSubunit extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/SubstanceNucleicAcid',
 })
 export class SubstanceNucleicAcid extends DomainResource {
+  /** Always 'SubstanceNucleicAcid', set by the constructor */
   declare readonly resourceType: 'SubstanceNucleicAcid';
 
+  /**
+   * Creates a SubstanceNucleicAcid.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceNucleicAcid>) {
     super(init);
   }

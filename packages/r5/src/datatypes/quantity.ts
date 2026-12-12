@@ -14,6 +14,11 @@ import type { Element } from './element.js';
   expression: 'code.empty() or system.exists()',
 })
 export class Quantity extends DataType {
+  /**
+   * Creates a Quantity.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Quantity>) {
     super(init);
   }
@@ -23,7 +28,7 @@ export class Quantity extends DataType {
   declare value?: number;
   declare _value?: Element;
 
-  /** < | <= | >= | > | ad - how to understand the value */
+  /** \< | \<= | \>= | \> | ad - how to understand the value */
   @FhirElement({
     type: 'code',
     binding: {

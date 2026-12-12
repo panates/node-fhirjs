@@ -25,6 +25,11 @@ import { DomainResource } from './domain-resource.js';
 /** Observations particularly relevant to this condition */
 @FhirBackboneType({ path: 'ConditionDefinition.observation' })
 export class ConditionDefinitionObservation extends BackboneElement {
+  /**
+   * Creates a ConditionDefinitionObservation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConditionDefinitionObservation>) {
     super(init);
   }
@@ -53,6 +58,11 @@ export class ConditionDefinitionObservation extends BackboneElement {
 /** Medications particularly relevant for this condition */
 @FhirBackboneType({ path: 'ConditionDefinition.medication' })
 export class ConditionDefinitionMedication extends BackboneElement {
+  /**
+   * Creates a ConditionDefinitionMedication.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConditionDefinitionMedication>) {
     super(init);
   }
@@ -82,6 +92,11 @@ export class ConditionDefinitionMedication extends BackboneElement {
 /** Observation that suggets this condition */
 @FhirBackboneType({ path: 'ConditionDefinition.precondition' })
 export class ConditionDefinitionPrecondition extends BackboneElement {
+  /**
+   * Creates a ConditionDefinitionPrecondition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConditionDefinitionPrecondition>) {
     super(init);
   }
@@ -122,6 +137,11 @@ export class ConditionDefinitionPrecondition extends BackboneElement {
 /** Questionnaire for this condition */
 @FhirBackboneType({ path: 'ConditionDefinition.questionnaire' })
 export class ConditionDefinitionQuestionnaire extends BackboneElement {
+  /**
+   * Creates a ConditionDefinitionQuestionnaire.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConditionDefinitionQuestionnaire>) {
     super(init);
   }
@@ -147,6 +167,11 @@ export class ConditionDefinitionQuestionnaire extends BackboneElement {
 /** Plan that is appropriate */
 @FhirBackboneType({ path: 'ConditionDefinition.plan' })
 export class ConditionDefinitionPlan extends BackboneElement {
+  /**
+   * Creates a ConditionDefinitionPlan.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConditionDefinitionPlan>) {
     super(init);
   }
@@ -173,8 +198,14 @@ export class ConditionDefinitionPlan extends BackboneElement {
     "name.exists() implies name.matches('^[A-Z]([A-Za-z0-9_]){1,254}$')",
 })
 export class ConditionDefinition extends DomainResource {
+  /** Always 'ConditionDefinition', set by the constructor */
   declare readonly resourceType: 'ConditionDefinition';
 
+  /**
+   * Creates a ConditionDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConditionDefinition>) {
     super(init);
   }

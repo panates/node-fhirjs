@@ -8,7 +8,7 @@ export interface FhirPathChild {
 
 /**
  * What FHIRPath needs from a FHIR model: the children of a type, its
- * hierarchy, and which types are primitives. @fhirjs/core gives one built on
+ * hierarchy, and which types are primitives. `@fhirjs/core` gives one built on
  * its FhirModel; without a model, navigation follows the JSON keys and type
  * tests know only the System types and resourceType.
  */

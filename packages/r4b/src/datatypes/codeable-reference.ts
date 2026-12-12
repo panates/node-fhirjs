@@ -10,6 +10,11 @@ import type { Reference } from './reference.js';
   url: 'http://hl7.org/fhir/StructureDefinition/CodeableReference',
 })
 export class CodeableReference extends Element {
+  /**
+   * Creates a CodeableReference.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CodeableReference>) {
     super(init);
   }

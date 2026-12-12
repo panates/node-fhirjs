@@ -16,6 +16,11 @@ import type { Period } from './period.js';
   expression: 'value.empty() or system.exists()',
 })
 export class ContactPoint extends Element {
+  /**
+   * Creates a ContactPoint.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ContactPoint>) {
     super(init);
   }

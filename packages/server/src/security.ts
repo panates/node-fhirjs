@@ -14,11 +14,13 @@ export interface FhirPrincipal {
   method: string;
   /** The scopes granted, as written */
   scopes: readonly string[];
-  /** The SMART launch context, when there is one */
+  /** The SMART launch patient, when there is one */
   patient?: string;
+  /** The SMART launch encounter, when there is one */
   encounter?: string;
   /** fhirUser: 'Practitioner/123' */
   fhirUser?: string;
+  /** The OAuth client the token was given to (client_id or azp) */
   clientId?: string;
   /** Every claim, for an authorizer of your own */
   claims: Readonly<Record<string, unknown>>;
@@ -62,13 +64,17 @@ export type FhirInteraction =
 export interface FhirAccess {
   /** undefined: nobody authenticated (with anonymous: true) */
   principal?: FhirPrincipal;
+  /** What is asked */
   interaction: FhirInteraction;
   /** The resource type; undefined for the history of the whole server */
   type?: string;
+  /** The resource id; undefined for an interaction on a type or the server */
   id?: string;
 }
 
+/** What an authorizer decided */
 export interface FhirAccessDecision {
+  /** Whether the access is allowed; false answers 403 */
   allowed: boolean;
   /** Why not, for the OperationOutcome of a 403 */
   reason?: string;
@@ -115,6 +121,7 @@ export interface FhirSecurityOptions {
 export interface FhirRequestContext {
   /** The caller; undefined on a server without security, or for an anonymous caller */
   principal?: FhirPrincipal;
+  /** The HTTP request */
   request: Request;
 }
 

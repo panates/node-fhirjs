@@ -30,6 +30,11 @@ import { DomainResource } from './domain-resource.js';
   expression: 'low.exists() or high.exists() or text.exists()',
 })
 export class ObservationReferenceRange extends BackboneElement {
+  /**
+   * Creates an ObservationReferenceRange.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ObservationReferenceRange>) {
     super(init);
   }
@@ -76,6 +81,11 @@ export class ObservationReferenceRange extends BackboneElement {
 /** Component results */
 @FhirBackboneType({ path: 'Observation.component' })
 export class ObservationComponent extends BackboneElement {
+  /**
+   * Creates an ObservationComponent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ObservationComponent>) {
     super(init);
   }
@@ -185,8 +195,14 @@ export class ObservationComponent extends BackboneElement {
     'value.empty() or component.code.where(coding.intersect(%resource.code.coding).exists()).empty()',
 })
 export class Observation extends DomainResource {
+  /** Always 'Observation', set by the constructor */
   declare readonly resourceType: 'Observation';
 
+  /**
+   * Creates an Observation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Observation>) {
     super(init);
   }

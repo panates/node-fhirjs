@@ -11,8 +11,14 @@ import type { Meta } from '../datatypes/meta.js';
   abstract: true,
 })
 export class Resource extends Base {
+  /** The type of the resource, set by the constructor from the class */
   declare readonly resourceType: string;
 
+  /**
+   * Creates a Resource.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Resource>) {
     super();
     const resourceType = resourceTypeOf(new.target);

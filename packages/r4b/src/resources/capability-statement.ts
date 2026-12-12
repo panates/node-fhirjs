@@ -34,6 +34,11 @@ import { DomainResource } from './domain-resource.js';
 /** Software that is covered by this capability statement */
 @FhirBackboneType({ path: 'CapabilityStatement.software' })
 export class CapabilityStatementSoftware extends BackboneElement {
+  /**
+   * Creates a CapabilityStatementSoftware.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CapabilityStatementSoftware>) {
     super(init);
   }
@@ -57,6 +62,11 @@ export class CapabilityStatementSoftware extends BackboneElement {
 /** If this describes a specific instance */
 @FhirBackboneType({ path: 'CapabilityStatement.implementation' })
 export class CapabilityStatementImplementation extends BackboneElement {
+  /**
+   * Creates a CapabilityStatementImplementation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CapabilityStatementImplementation>) {
     super(init);
   }
@@ -79,6 +89,11 @@ export class CapabilityStatementImplementation extends BackboneElement {
 /** Information about security of implementation */
 @FhirBackboneType({ path: 'CapabilityStatement.rest.security' })
 export class CapabilityStatementRestSecurity extends BackboneElement {
+  /**
+   * Creates a CapabilityStatementRestSecurity.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CapabilityStatementRestSecurity>) {
     super(init);
   }
@@ -109,6 +124,11 @@ export class CapabilityStatementRestSecurity extends BackboneElement {
 /** What operations are supported? */
 @FhirBackboneType({ path: 'CapabilityStatement.rest.resource.interaction' })
 export class CapabilityStatementRestResourceInteraction extends BackboneElement {
+  /**
+   * Creates a CapabilityStatementRestResourceInteraction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CapabilityStatementRestResourceInteraction>) {
     super(init);
   }
@@ -134,6 +154,11 @@ export class CapabilityStatementRestResourceInteraction extends BackboneElement 
 /** Search parameters supported by implementation */
 @FhirBackboneType({ path: 'CapabilityStatement.rest.resource.searchParam' })
 export class CapabilityStatementRestResourceSearchParam extends BackboneElement {
+  /**
+   * Creates a CapabilityStatementRestResourceSearchParam.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CapabilityStatementRestResourceSearchParam>) {
     super(init);
   }
@@ -169,6 +194,11 @@ export class CapabilityStatementRestResourceSearchParam extends BackboneElement 
 /** Definition of a resource operation */
 @FhirBackboneType({ path: 'CapabilityStatement.rest.resource.operation' })
 export class CapabilityStatementRestResourceOperation extends BackboneElement {
+  /**
+   * Creates a CapabilityStatementRestResourceOperation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CapabilityStatementRestResourceOperation>) {
     super(init);
   }
@@ -203,6 +233,11 @@ export class CapabilityStatementRestResourceOperation extends BackboneElement {
   expression: 'searchParam.select(name).isDistinct()',
 })
 export class CapabilityStatementRestResource extends BackboneElement {
+  /**
+   * Creates a CapabilityStatementRestResource.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CapabilityStatementRestResource>) {
     super(init);
   }
@@ -339,6 +374,11 @@ export class CapabilityStatementRestResource extends BackboneElement {
 /** What operations are supported? */
 @FhirBackboneType({ path: 'CapabilityStatement.rest.interaction' })
 export class CapabilityStatementRestInteraction extends BackboneElement {
+  /**
+   * Creates a CapabilityStatementRestInteraction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CapabilityStatementRestInteraction>) {
     super(init);
   }
@@ -370,6 +410,11 @@ export class CapabilityStatementRestInteraction extends BackboneElement {
   expression: 'resource.select(type).isDistinct()',
 })
 export class CapabilityStatementRest extends BackboneElement {
+  /**
+   * Creates a CapabilityStatementRest.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CapabilityStatementRest>) {
     super(init);
   }
@@ -433,6 +478,11 @@ export class CapabilityStatementRest extends BackboneElement {
 /** Where messages should be sent */
 @FhirBackboneType({ path: 'CapabilityStatement.messaging.endpoint' })
 export class CapabilityStatementMessagingEndpoint extends BackboneElement {
+  /**
+   * Creates a CapabilityStatementMessagingEndpoint.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CapabilityStatementMessagingEndpoint>) {
     super(init);
   }
@@ -457,6 +507,11 @@ export class CapabilityStatementMessagingEndpoint extends BackboneElement {
 /** Messages supported by this system */
 @FhirBackboneType({ path: 'CapabilityStatement.messaging.supportedMessage' })
 export class CapabilityStatementMessagingSupportedMessage extends BackboneElement {
+  /**
+   * Creates a CapabilityStatementMessagingSupportedMessage.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CapabilityStatementMessagingSupportedMessage>) {
     super(init);
   }
@@ -488,6 +543,11 @@ export class CapabilityStatementMessagingSupportedMessage extends BackboneElemen
 /** If messaging is supported */
 @FhirBackboneType({ path: 'CapabilityStatement.messaging' })
 export class CapabilityStatementMessaging extends BackboneElement {
+  /**
+   * Creates a CapabilityStatementMessaging.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CapabilityStatementMessaging>) {
     super(init);
   }
@@ -518,6 +578,11 @@ export class CapabilityStatementMessaging extends BackboneElement {
 /** Document definition */
 @FhirBackboneType({ path: 'CapabilityStatement.document' })
 export class CapabilityStatementDocument extends BackboneElement {
+  /**
+   * Creates a CapabilityStatementDocument.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CapabilityStatementDocument>) {
     super(init);
   }
@@ -615,8 +680,14 @@ export class CapabilityStatementDocument extends BackboneElement {
     "(kind!='requirements') or (implementation.exists().not() and software.exists().not())",
 })
 export class CapabilityStatement extends DomainResource {
+  /** Always 'CapabilityStatement', set by the constructor */
   declare readonly resourceType: 'CapabilityStatement';
 
+  /**
+   * Creates a CapabilityStatement.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CapabilityStatement>) {
     super(init);
   }

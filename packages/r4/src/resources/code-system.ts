@@ -25,6 +25,11 @@ import { DomainResource } from './domain-resource.js';
 /** Filter that can be used in a value set */
 @FhirBackboneType({ path: 'CodeSystem.filter' })
 export class CodeSystemFilter extends BackboneElement {
+  /**
+   * Creates a CodeSystemFilter.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CodeSystemFilter>) {
     super(init);
   }
@@ -62,6 +67,11 @@ export class CodeSystemFilter extends BackboneElement {
 /** Additional information supplied about each concept */
 @FhirBackboneType({ path: 'CodeSystem.property' })
 export class CodeSystemProperty extends BackboneElement {
+  /**
+   * Creates a CodeSystemProperty.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CodeSystemProperty>) {
     super(init);
   }
@@ -98,6 +108,11 @@ export class CodeSystemProperty extends BackboneElement {
 /** Additional representations for the concept */
 @FhirBackboneType({ path: 'CodeSystem.concept.designation' })
 export class CodeSystemConceptDesignation extends BackboneElement {
+  /**
+   * Creates a CodeSystemConceptDesignation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CodeSystemConceptDesignation>) {
     super(init);
   }
@@ -132,6 +147,11 @@ export class CodeSystemConceptDesignation extends BackboneElement {
 /** Property value for the concept */
 @FhirBackboneType({ path: 'CodeSystem.concept.property' })
 export class CodeSystemConceptProperty extends BackboneElement {
+  /**
+   * Creates a CodeSystemConceptProperty.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CodeSystemConceptProperty>) {
     super(init);
   }
@@ -179,6 +199,11 @@ export class CodeSystemConceptProperty extends BackboneElement {
 /** Concepts in the code system */
 @FhirBackboneType({ path: 'CodeSystem.concept' })
 export class CodeSystemConcept extends BackboneElement {
+  /**
+   * Creates a CodeSystemConcept.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CodeSystemConcept>) {
     super(init);
   }
@@ -228,8 +253,14 @@ export class CodeSystemConcept extends BackboneElement {
     'concept.code.combine($this.descendants().concept.code).isDistinct()',
 })
 export class CodeSystem extends DomainResource {
+  /** Always 'CodeSystem', set by the constructor */
   declare readonly resourceType: 'CodeSystem';
 
+  /**
+   * Creates a CodeSystem.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CodeSystem>) {
     super(init);
   }

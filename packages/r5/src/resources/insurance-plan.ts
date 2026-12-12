@@ -21,6 +21,11 @@ import { DomainResource } from './domain-resource.js';
 /** Benefit limits */
 @FhirBackboneType({ path: 'InsurancePlan.coverage.benefit.limit' })
 export class InsurancePlanCoverageBenefitLimit extends BackboneElement {
+  /**
+   * Creates an InsurancePlanCoverageBenefitLimit.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<InsurancePlanCoverageBenefitLimit>) {
     super(init);
   }
@@ -37,6 +42,11 @@ export class InsurancePlanCoverageBenefitLimit extends BackboneElement {
 /** List of benefits */
 @FhirBackboneType({ path: 'InsurancePlan.coverage.benefit' })
 export class InsurancePlanCoverageBenefit extends BackboneElement {
+  /**
+   * Creates an InsurancePlanCoverageBenefit.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<InsurancePlanCoverageBenefit>) {
     super(init);
   }
@@ -58,6 +68,11 @@ export class InsurancePlanCoverageBenefit extends BackboneElement {
 /** Coverage details */
 @FhirBackboneType({ path: 'InsurancePlan.coverage' })
 export class InsurancePlanCoverage extends BackboneElement {
+  /**
+   * Creates an InsurancePlanCoverage.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<InsurancePlanCoverage>) {
     super(init);
   }
@@ -78,6 +93,11 @@ export class InsurancePlanCoverage extends BackboneElement {
 /** Overall costs */
 @FhirBackboneType({ path: 'InsurancePlan.plan.generalCost' })
 export class InsurancePlanPlanGeneralCost extends BackboneElement {
+  /**
+   * Creates an InsurancePlanPlanGeneralCost.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<InsurancePlanPlanGeneralCost>) {
     super(init);
   }
@@ -104,6 +124,11 @@ export class InsurancePlanPlanGeneralCost extends BackboneElement {
 /** List of the costs */
 @FhirBackboneType({ path: 'InsurancePlan.plan.specificCost.benefit.cost' })
 export class InsurancePlanPlanSpecificCostBenefitCost extends BackboneElement {
+  /**
+   * Creates an InsurancePlanPlanSpecificCostBenefitCost.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<InsurancePlanPlanSpecificCostBenefitCost>) {
     super(init);
   }
@@ -135,6 +160,11 @@ export class InsurancePlanPlanSpecificCostBenefitCost extends BackboneElement {
 /** Benefits list */
 @FhirBackboneType({ path: 'InsurancePlan.plan.specificCost.benefit' })
 export class InsurancePlanPlanSpecificCostBenefit extends BackboneElement {
+  /**
+   * Creates an InsurancePlanPlanSpecificCostBenefit.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<InsurancePlanPlanSpecificCostBenefit>) {
     super(init);
   }
@@ -151,6 +181,11 @@ export class InsurancePlanPlanSpecificCostBenefit extends BackboneElement {
 /** Specific costs */
 @FhirBackboneType({ path: 'InsurancePlan.plan.specificCost' })
 export class InsurancePlanPlanSpecificCost extends BackboneElement {
+  /**
+   * Creates an InsurancePlanPlanSpecificCost.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<InsurancePlanPlanSpecificCost>) {
     super(init);
   }
@@ -167,6 +202,11 @@ export class InsurancePlanPlanSpecificCost extends BackboneElement {
 /** Plan details */
 @FhirBackboneType({ path: 'InsurancePlan.plan' })
 export class InsurancePlanPlan extends BackboneElement {
+  /**
+   * Creates an InsurancePlanPlan.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<InsurancePlanPlan>) {
     super(init);
   }
@@ -211,8 +251,14 @@ export class InsurancePlanPlan extends BackboneElement {
   expression: '(identifier.count() + name.count()) > 0',
 })
 export class InsurancePlan extends DomainResource {
+  /** Always 'InsurancePlan', set by the constructor */
   declare readonly resourceType: 'InsurancePlan';
 
+  /**
+   * Creates an InsurancePlan.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<InsurancePlan>) {
     super(init);
   }

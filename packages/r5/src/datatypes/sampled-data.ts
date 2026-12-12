@@ -14,6 +14,11 @@ import type { Quantity } from './quantity.js';
   expression: 'interval.exists().not() xor offsets.exists().not()',
 })
 export class SampledData extends DataType {
+  /**
+   * Creates a SampledData.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SampledData>) {
     super(init);
   }

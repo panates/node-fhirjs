@@ -14,6 +14,11 @@ import { DomainResource } from './domain-resource.js';
 /** Who performed the series */
 @FhirBackboneType({ path: 'ImagingStudy.series.performer' })
 export class ImagingStudySeriesPerformer extends BackboneElement {
+  /**
+   * Creates an ImagingStudySeriesPerformer.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImagingStudySeriesPerformer>) {
     super(init);
   }
@@ -50,6 +55,11 @@ export class ImagingStudySeriesPerformer extends BackboneElement {
 /** A single SOP instance from the series */
 @FhirBackboneType({ path: 'ImagingStudy.series.instance' })
 export class ImagingStudySeriesInstance extends BackboneElement {
+  /**
+   * Creates an ImagingStudySeriesInstance.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImagingStudySeriesInstance>) {
     super(init);
   }
@@ -85,6 +95,11 @@ export class ImagingStudySeriesInstance extends BackboneElement {
 /** Each study has one or more series of instances */
 @FhirBackboneType({ path: 'ImagingStudy.series' })
 export class ImagingStudySeries extends BackboneElement {
+  /**
+   * Creates an ImagingStudySeries.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImagingStudySeries>) {
     super(init);
   }
@@ -179,8 +194,14 @@ export class ImagingStudySeries extends BackboneElement {
 /** Representation of the content produced in a DICOM imaging study. A study comprises a set of series, each of which includes a set of Service-Object Pair Instances (SOP Instances - images or other data) acquired or produced in a common context. A series is of only one modality (e.g. X-ray, CT, MR, ultrasound), but a study may have multiple series of different modalities. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/ImagingStudy' })
 export class ImagingStudy extends DomainResource {
+  /** Always 'ImagingStudy', set by the constructor */
   declare readonly resourceType: 'ImagingStudy';
 
+  /**
+   * Creates an ImagingStudy.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImagingStudy>) {
     super(init);
   }

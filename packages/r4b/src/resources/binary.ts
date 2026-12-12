@@ -8,8 +8,14 @@ import { Resource } from './resource.js';
 /** A resource that represents the data of a single raw artifact as digital content accessible in its native format. A Binary resource can contain any content, whether text, image, pdf, zip archive, etc. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Binary' })
 export class Binary extends Resource {
+  /** Always 'Binary', set by the constructor */
   declare readonly resourceType: 'Binary';
 
+  /**
+   * Creates a Binary.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Binary>) {
     super(init);
   }

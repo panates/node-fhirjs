@@ -18,6 +18,11 @@ import { DomainResource } from './domain-resource.js';
 /** Settlement particulars */
 @FhirBackboneType({ path: 'PaymentReconciliation.detail' })
 export class PaymentReconciliationDetail extends BackboneElement {
+  /**
+   * Creates a PaymentReconciliationDetail.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PaymentReconciliationDetail>) {
     super(init);
   }
@@ -80,6 +85,11 @@ export class PaymentReconciliationDetail extends BackboneElement {
 /** Note concerning processing */
 @FhirBackboneType({ path: 'PaymentReconciliation.processNote' })
 export class PaymentReconciliationProcessNote extends BackboneElement {
+  /**
+   * Creates a PaymentReconciliationProcessNote.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PaymentReconciliationProcessNote>) {
     super(init);
   }
@@ -106,8 +116,14 @@ export class PaymentReconciliationProcessNote extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/PaymentReconciliation',
 })
 export class PaymentReconciliation extends DomainResource {
+  /** Always 'PaymentReconciliation', set by the constructor */
   declare readonly resourceType: 'PaymentReconciliation';
 
+  /**
+   * Creates a PaymentReconciliation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PaymentReconciliation>) {
     super(init);
   }

@@ -3,11 +3,14 @@
 FHIR for Node.js: resources as typed classes, a JSON codec with validation, profiles and IG
 packages, FHIRPath, and a REST client with SMART on FHIR.
 
-[![Test][ci-badge]][ci-url]
+[![NPM Version][npm-image]][npm-url]
+[![NPM Downloads][downloads-image]][downloads-url]
+[![CI Tests][ci-test-image]][ci-test-url]
+[![Test Coverage][coveralls-image]][coveralls-url]
 
 The resources of each FHIR version are generated as decorated TypeScript classes. The same
 classes carry what the codec needs to read, write and validate them, so a profile is a subclass
-with a few more decorators. The packages are not published to npm yet.
+with a few more decorators. The packages are published to npm, all under one version.
 
 ## Packages
 
@@ -21,6 +24,7 @@ with a few more decorators. The packages are not published to npm yet.
 | [`@fhirjs/client`](packages/client) | A REST client with search paging, conditional interactions and SMART on FHIR |
 | [`@fhirjs/server`](packages/server) | A REST server over stores of your own: in memory, or a facade over an existing database |
 | [`@fhirjs/smart`](packages/smart) | SMART on FHIR building blocks: JWT verification with JWK Sets, and SMART scopes |
+| [`@fhirjs/sql`](packages/sql) | A store for `@fhirjs/server` over an existing SQL database (PostgreSQL or Oracle), described table by table |
 
 ## Quick start
 
@@ -47,8 +51,12 @@ The classes use legacy decorators: set `"experimentalDecorators": true` in your 
 ## Documentation
 
 The design of the model and the measured results are in
-[`docs/design/decorator-model.md`](https://github.com/panates/fhirjs/blob/main/docs/design/decorator-model.md).
-A profile with a slice and extensions is in [`examples/profile`](examples/profile).
+[`docs/design/decorator-model.md`](https://github.com/panates/node-fhirjs/blob/main/docs/design/decorator-model.md),
+and the decisions behind the server, SMART, the SQL facade, Bulk Data and the releases in
+[`docs/decisions`](https://github.com/panates/node-fhirjs/tree/main/docs/decisions).
+A profile with a slice and extensions is in [`examples/profile`](examples/profile), and a facade
+over an EMR's database (PostgreSQL or Oracle) in [`examples/facade`](examples/facade). Planned work is in the
+[issues](https://github.com/panates/node-fhirjs/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement).
 
 ## Node.js
 
@@ -63,5 +71,11 @@ repository.
 
 BSD-3-Clause
 
-[ci-badge]: https://github.com/panates/fhirjs/actions/workflows/test.yml/badge.svg?branch=dev
-[ci-url]: https://github.com/panates/fhirjs/actions/workflows/test.yml
+[npm-image]: https://img.shields.io/npm/v/@fhirjs/core
+[npm-url]: https://npmjs.org/package/@fhirjs/core
+[downloads-image]: https://img.shields.io/npm/dm/@fhirjs/core.svg
+[downloads-url]: https://npmjs.org/package/@fhirjs/core
+[ci-test-image]: https://github.com/panates/node-fhirjs/actions/workflows/test.yml/badge.svg?branch=dev
+[ci-test-url]: https://github.com/panates/node-fhirjs/actions/workflows/test.yml
+[coveralls-image]: https://img.shields.io/coveralls/panates/node-fhirjs/main.svg
+[coveralls-url]: https://coveralls.io/r/panates/node-fhirjs

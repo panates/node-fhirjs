@@ -12,6 +12,11 @@ import { DomainResource } from './domain-resource.js';
 /** Related things */
 @FhirBackboneType({ path: 'DocumentManifest.related' })
 export class DocumentManifestRelated extends BackboneElement {
+  /**
+   * Creates a DocumentManifestRelated.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DocumentManifestRelated>) {
     super(init);
   }
@@ -30,8 +35,14 @@ export class DocumentManifestRelated extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/DocumentManifest',
 })
 export class DocumentManifest extends DomainResource {
+  /** Always 'DocumentManifest', set by the constructor */
   declare readonly resourceType: 'DocumentManifest';
 
+  /**
+   * Creates a DocumentManifest.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DocumentManifest>) {
     super(init);
   }

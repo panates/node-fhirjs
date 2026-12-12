@@ -6,8 +6,10 @@
 import { DataType } from '@sqb/builder';
 import { Column, Entity, Link, PrimaryKey } from '@sqb/connect';
 
+/** A diagnosis of an encounter: a row of `encounter_diagnoses` */
 @Entity('encounter_diagnoses')
 export class Diagnosis {
+  /** The row's id, given by the database */
   @PrimaryKey()
   @Column({
     dataType: DataType.BIGINT,
@@ -17,10 +19,11 @@ export class Diagnosis {
   })
   declare id: number;
 
+  /** The encounter's id, in the column `encounter_id` */
   @Column({ fieldName: 'encounter_id', dataType: DataType.BIGINT })
   declare encounterId: number;
 
-  /** ICD-10 */
+  /** The ICD-10 code */
   @Column({ dataType: DataType.TEXT, notNull: true })
   declare code: string;
 
@@ -29,12 +32,15 @@ export class Diagnosis {
   declare rank: number;
 }
 
+/** An encounter, as far as its diagnoses need: a row of `encounters` */
 @Entity('encounters')
 export class Encounter {
+  /** The encounter's id */
   @PrimaryKey()
   @Column({ dataType: DataType.BIGINT })
   declare id: number;
 
+  /** The encounter's diagnoses, the rows of `encounter_diagnoses` */
   @(Link().toMany(() => Diagnosis, {
     sourceKey: 'id',
     targetKey: 'encounterId',

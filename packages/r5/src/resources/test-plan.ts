@@ -21,6 +21,11 @@ import { DomainResource } from './domain-resource.js';
 /** The required criteria to execute the test plan - e.g. preconditions, previous tests */
 @FhirBackboneType({ path: 'TestPlan.dependency' })
 export class TestPlanDependency extends BackboneElement {
+  /**
+   * Creates a TestPlanDependency.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestPlanDependency>) {
     super(init);
   }
@@ -38,6 +43,11 @@ export class TestPlanDependency extends BackboneElement {
 /** Required criteria to execute the test case */
 @FhirBackboneType({ path: 'TestPlan.testCase.dependency' })
 export class TestPlanTestCaseDependency extends BackboneElement {
+  /**
+   * Creates a TestPlanTestCaseDependency.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestPlanTestCaseDependency>) {
     super(init);
   }
@@ -55,6 +65,11 @@ export class TestPlanTestCaseDependency extends BackboneElement {
 /** The test cases in a structured language e.g. gherkin, Postman, or FHIR TestScript */
 @FhirBackboneType({ path: 'TestPlan.testCase.testRun.script' })
 export class TestPlanTestCaseTestRunScript extends BackboneElement {
+  /**
+   * Creates a TestPlanTestCaseTestRunScript.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestPlanTestCaseTestRunScript>) {
     super(init);
   }
@@ -76,6 +91,11 @@ export class TestPlanTestCaseTestRunScript extends BackboneElement {
 /** The actual test to be executed */
 @FhirBackboneType({ path: 'TestPlan.testCase.testRun' })
 export class TestPlanTestCaseTestRun extends BackboneElement {
+  /**
+   * Creates a TestPlanTestCaseTestRun.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestPlanTestCaseTestRun>) {
     super(init);
   }
@@ -93,6 +113,11 @@ export class TestPlanTestCaseTestRun extends BackboneElement {
 /** The test data used in the test case */
 @FhirBackboneType({ path: 'TestPlan.testCase.testData' })
 export class TestPlanTestCaseTestData extends BackboneElement {
+  /**
+   * Creates a TestPlanTestCaseTestData.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestPlanTestCaseTestData>) {
     super(init);
   }
@@ -118,6 +143,11 @@ export class TestPlanTestCaseTestData extends BackboneElement {
 /** Test assertions or expectations */
 @FhirBackboneType({ path: 'TestPlan.testCase.assertion' })
 export class TestPlanTestCaseAssertion extends BackboneElement {
+  /**
+   * Creates a TestPlanTestCaseAssertion.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestPlanTestCaseAssertion>) {
     super(init);
   }
@@ -138,6 +168,11 @@ export class TestPlanTestCaseAssertion extends BackboneElement {
 /** The test cases that constitute this plan */
 @FhirBackboneType({ path: 'TestPlan.testCase' })
 export class TestPlanTestCase extends BackboneElement {
+  /**
+   * Creates a TestPlanTestCase.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestPlanTestCase>) {
     super(init);
   }
@@ -179,8 +214,14 @@ export class TestPlanTestCase extends BackboneElement {
     "name.exists() implies name.matches('^[A-Z]([A-Za-z0-9_]){1,254}$')",
 })
 export class TestPlan extends DomainResource {
+  /** Always 'TestPlan', set by the constructor */
   declare readonly resourceType: 'TestPlan';
 
+  /**
+   * Creates a TestPlan.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TestPlan>) {
     super(init);
   }

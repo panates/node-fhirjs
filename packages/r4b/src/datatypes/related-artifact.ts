@@ -10,6 +10,11 @@ import { Element } from './element.js';
   url: 'http://hl7.org/fhir/StructureDefinition/RelatedArtifact',
 })
 export class RelatedArtifact extends Element {
+  /**
+   * Creates a RelatedArtifact.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RelatedArtifact>) {
     super(init);
   }

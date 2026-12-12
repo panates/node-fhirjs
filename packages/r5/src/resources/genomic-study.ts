@@ -14,6 +14,11 @@ import { DomainResource } from './domain-resource.js';
 /** Inputs for the analysis event */
 @FhirBackboneType({ path: 'GenomicStudy.analysis.input' })
 export class GenomicStudyAnalysisInput extends BackboneElement {
+  /**
+   * Creates a GenomicStudyAnalysisInput.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<GenomicStudyAnalysisInput>) {
     super(init);
   }
@@ -52,6 +57,11 @@ export class GenomicStudyAnalysisInput extends BackboneElement {
 /** Outputs for the analysis event */
 @FhirBackboneType({ path: 'GenomicStudy.analysis.output' })
 export class GenomicStudyAnalysisOutput extends BackboneElement {
+  /**
+   * Creates a GenomicStudyAnalysisOutput.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<GenomicStudyAnalysisOutput>) {
     super(init);
   }
@@ -79,6 +89,11 @@ export class GenomicStudyAnalysisOutput extends BackboneElement {
 /** Performer for the analysis event */
 @FhirBackboneType({ path: 'GenomicStudy.analysis.performer' })
 export class GenomicStudyAnalysisPerformer extends BackboneElement {
+  /**
+   * Creates a GenomicStudyAnalysisPerformer.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<GenomicStudyAnalysisPerformer>) {
     super(init);
   }
@@ -98,6 +113,11 @@ export class GenomicStudyAnalysisPerformer extends BackboneElement {
 /** Devices used for the analysis (e.g., instruments, software), with settings and parameters */
 @FhirBackboneType({ path: 'GenomicStudy.analysis.device' })
 export class GenomicStudyAnalysisDevice extends BackboneElement {
+  /**
+   * Creates a GenomicStudyAnalysisDevice.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<GenomicStudyAnalysisDevice>) {
     super(init);
   }
@@ -114,6 +134,11 @@ export class GenomicStudyAnalysisDevice extends BackboneElement {
 /** Genomic Analysis Event */
 @FhirBackboneType({ path: 'GenomicStudy.analysis' })
 export class GenomicStudyAnalysis extends BackboneElement {
+  /**
+   * Creates a GenomicStudyAnalysis.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<GenomicStudyAnalysis>) {
     super(init);
   }
@@ -240,8 +265,14 @@ export class GenomicStudyAnalysis extends BackboneElement {
 /** A set of analyses performed to analyze and generate genomic data. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/GenomicStudy' })
 export class GenomicStudy extends DomainResource {
+  /** Always 'GenomicStudy', set by the constructor */
   declare readonly resourceType: 'GenomicStudy';
 
+  /**
+   * Creates a GenomicStudy.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<GenomicStudy>) {
     super(init);
   }

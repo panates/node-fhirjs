@@ -40,6 +40,11 @@ import { DomainResource } from './domain-resource.js';
     '(genomeBuild.count()+referenceSeqId.count()+ referenceSeqPointer.count()+ referenceSeqString.count()) = 1',
 })
 export class MolecularSequenceReferenceSeq extends BackboneElement {
+  /**
+   * Creates a MolecularSequenceReferenceSeq.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MolecularSequenceReferenceSeq>) {
     super(init);
   }
@@ -122,6 +127,11 @@ export class MolecularSequenceReferenceSeq extends BackboneElement {
 /** Variant in sequence */
 @FhirBackboneType({ path: 'MolecularSequence.variant' })
 export class MolecularSequenceVariant extends BackboneElement {
+  /**
+   * Creates a MolecularSequenceVariant.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MolecularSequenceVariant>) {
     super(init);
   }
@@ -159,6 +169,11 @@ export class MolecularSequenceVariant extends BackboneElement {
 /** Receiver Operator Characteristic (ROC) Curve */
 @FhirBackboneType({ path: 'MolecularSequence.quality.roc' })
 export class MolecularSequenceQualityRoc extends BackboneElement {
+  /**
+   * Creates a MolecularSequenceQualityRoc.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MolecularSequenceQualityRoc>) {
     super(init);
   }
@@ -202,6 +217,11 @@ export class MolecularSequenceQualityRoc extends BackboneElement {
 /** An set of value as quality of sequence */
 @FhirBackboneType({ path: 'MolecularSequence.quality' })
 export class MolecularSequenceQuality extends BackboneElement {
+  /**
+   * Creates a MolecularSequenceQuality.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MolecularSequenceQuality>) {
     super(init);
   }
@@ -304,6 +324,11 @@ export class MolecularSequenceQuality extends BackboneElement {
 /** External repository which contains detailed report related with observedSeq in this resource */
 @FhirBackboneType({ path: 'MolecularSequence.repository' })
 export class MolecularSequenceRepository extends BackboneElement {
+  /**
+   * Creates a MolecularSequenceRepository.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MolecularSequenceRepository>) {
     super(init);
   }
@@ -350,6 +375,11 @@ export class MolecularSequenceRepository extends BackboneElement {
 /** Structural variant outer */
 @FhirBackboneType({ path: 'MolecularSequence.structureVariant.outer' })
 export class MolecularSequenceStructureVariantOuter extends BackboneElement {
+  /**
+   * Creates a MolecularSequenceStructureVariantOuter.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MolecularSequenceStructureVariantOuter>) {
     super(init);
   }
@@ -368,6 +398,11 @@ export class MolecularSequenceStructureVariantOuter extends BackboneElement {
 /** Structural variant inner */
 @FhirBackboneType({ path: 'MolecularSequence.structureVariant.inner' })
 export class MolecularSequenceStructureVariantInner extends BackboneElement {
+  /**
+   * Creates a MolecularSequenceStructureVariantInner.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MolecularSequenceStructureVariantInner>) {
     super(init);
   }
@@ -386,6 +421,11 @@ export class MolecularSequenceStructureVariantInner extends BackboneElement {
 /** Structural variant */
 @FhirBackboneType({ path: 'MolecularSequence.structureVariant' })
 export class MolecularSequenceStructureVariant extends BackboneElement {
+  /**
+   * Creates a MolecularSequenceStructureVariant.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MolecularSequenceStructureVariant>) {
     super(init);
   }
@@ -437,8 +477,14 @@ export class MolecularSequenceStructureVariant extends BackboneElement {
   expression: 'coordinateSystem = 1 or coordinateSystem = 0',
 })
 export class MolecularSequence extends DomainResource {
+  /** Always 'MolecularSequence', set by the constructor */
   declare readonly resourceType: 'MolecularSequence';
 
+  /**
+   * Creates a MolecularSequence.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MolecularSequence>) {
     super(init);
   }

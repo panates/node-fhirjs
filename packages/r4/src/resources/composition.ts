@@ -25,6 +25,11 @@ import { DomainResource } from './domain-resource.js';
 /** Attests to accuracy of composition */
 @FhirBackboneType({ path: 'Composition.attester' })
 export class CompositionAttester extends BackboneElement {
+  /**
+   * Creates a CompositionAttester.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CompositionAttester>) {
     super(init);
   }
@@ -64,6 +69,11 @@ export class CompositionAttester extends BackboneElement {
 /** Relationships to other compositions/documents */
 @FhirBackboneType({ path: 'Composition.relatesTo' })
 export class CompositionRelatesTo extends BackboneElement {
+  /**
+   * Creates a CompositionRelatesTo.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CompositionRelatesTo>) {
     super(init);
   }
@@ -97,6 +107,11 @@ export class CompositionRelatesTo extends BackboneElement {
 /** The clinical service(s) being documented */
 @FhirBackboneType({ path: 'Composition.event' })
 export class CompositionEvent extends BackboneElement {
+  /**
+   * Creates a CompositionEvent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CompositionEvent>) {
     super(init);
   }
@@ -143,6 +158,11 @@ export class CompositionEvent extends BackboneElement {
   expression: 'emptyReason.empty() or entry.empty()',
 })
 export class CompositionSection extends BackboneElement {
+  /**
+   * Creates a CompositionSection.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CompositionSection>) {
     super(init);
   }
@@ -228,8 +248,14 @@ export class CompositionSection extends BackboneElement {
 /** A set of healthcare-related information that is assembled together into a single logical package that provides a single coherent statement of meaning, establishes its own context and that has clinical attestation with regard to who is making the statement. A Composition defines the structure and narrative content necessary for a document. However, a Composition alone does not constitute a document. Rather, the Composition must be the first entry in a Bundle where Bundle.type=document, and any other resources referenced from Composition must be included as subsequent entries in the Bundle (for example Patient, Practitioner, Encounter, etc.). */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Composition' })
 export class Composition extends DomainResource {
+  /** Always 'Composition', set by the constructor */
   declare readonly resourceType: 'Composition';
 
+  /**
+   * Creates a Composition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Composition>) {
     super(init);
   }

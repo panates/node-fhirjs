@@ -16,6 +16,11 @@ import { DomainResource } from './domain-resource.js';
 /** General characteristics of this item */
 @FhirBackboneType({ path: 'ManufacturedItemDefinition.property' })
 export class ManufacturedItemDefinitionProperty extends BackboneElement {
+  /**
+   * Creates a ManufacturedItemDefinitionProperty.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ManufacturedItemDefinitionProperty>) {
     super(init);
   }
@@ -72,6 +77,11 @@ export class ManufacturedItemDefinitionProperty extends BackboneElement {
 /** A reference to a constituent of the manufactured item as a whole, linked here so that its component location within the item can be indicated. This not where the item's ingredient are primarily stated (for which see Ingredient.for or ManufacturedItemDefinition.ingredient) */
 @FhirBackboneType({ path: 'ManufacturedItemDefinition.component.constituent' })
 export class ManufacturedItemDefinitionComponentConstituent extends BackboneElement {
+  /**
+   * Creates a ManufacturedItemDefinitionComponentConstituent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ManufacturedItemDefinitionComponentConstituent>) {
     super(init);
   }
@@ -101,6 +111,11 @@ export class ManufacturedItemDefinitionComponentConstituent extends BackboneElem
 /** Physical parts of the manufactured item, that it is intrisically made from. This is distinct from the ingredients that are part of its chemical makeup */
 @FhirBackboneType({ path: 'ManufacturedItemDefinition.component' })
 export class ManufacturedItemDefinitionComponent extends BackboneElement {
+  /**
+   * Creates a ManufacturedItemDefinitionComponent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ManufacturedItemDefinitionComponent>) {
     super(init);
   }
@@ -147,8 +162,14 @@ export class ManufacturedItemDefinitionComponent extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/ManufacturedItemDefinition',
 })
 export class ManufacturedItemDefinition extends DomainResource {
+  /** Always 'ManufacturedItemDefinition', set by the constructor */
   declare readonly resourceType: 'ManufacturedItemDefinition';
 
+  /**
+   * Creates a ManufacturedItemDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ManufacturedItemDefinition>) {
     super(init);
   }

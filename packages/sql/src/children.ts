@@ -6,7 +6,9 @@
  * parent, or code of the application for any other shape.
  */
 import { FhirServerError } from '@fhirjs/server';
+import { Insert, Param } from '@sqb/builder';
 import type { ParamSql } from './columns.js';
+import type { SqlDialect } from './dialect.js';
 import type { SqlRunner } from './writes.js';
 
 type Row = Record<string, any>;
@@ -14,7 +16,7 @@ type Row = Record<string, any>;
 /** Rows of a resource in a table of their own */
 export interface SqlChild {
   /** Called once, before the child is first used: what it must look up (sqb's metadata) */
-  prepare?(): Promise<void>;
+  prepare?(dialect: SqlDialect): Promise<void>;
   /**
    * The rows of each parent, by the parent's id as text, in their order; a
    * parent without rows may be left out. Called once for a read and once
@@ -51,15 +53,30 @@ export interface SqlChild {
 
 /** A search parameter over the rows of a child */
 export interface ChildParam extends ParamSql {
+  /** The child's name (or path), the parameter on one of its rows, and the SQL that limits the rows */
   child: { name: string; param: ParamSql; where?: (alias: string) => string };
 }
 
 /**
  * A parameter answered from the rows of the child `name`: a resource
  * matches when one of its rows does, and has a value when one of its rows
- * has. `where` limits the rows (`a => \`${a}.system = 'phone'\``). Sorted by
- * the lowest of its rows' keys ascending, the highest descending. A child
- * of a child is named by its path: `addresses.lines`.
+ * has. Sorted by the lowest of its rows' keys ascending, the highest
+ * descending. Use it in the `params` of a `SqlStore` table only.
+ *
+ * @param name - The child, as named in the table's `children`; a child of
+ *   a child by its path: `addresses.lines`
+ * @param param - The parameter on one row of the child
+ * @param where - SQL that limits the rows, on the alias of a row
+ * @returns The parameter, which the store resolves
+ *
+ * @example
+ * ```ts
+ * const phone = child(
+ *   'telecoms',
+ *   token(code('value')),
+ *   a => `${a}.kind = 'phone'`,
+ * );
+ * ```
  */
 export function child(
   name: string,
@@ -77,6 +94,7 @@ export function child(
   };
 }
 
+/** The options of `childTable()` */
 export interface ChildTableOptions {
   /** The table, with its schema if need be */
   table: string;
@@ -121,7 +139,12 @@ const quoteKey = (row: Row, key: readonly string[]) =>
  * A child in a table with a foreign key to the parent's id. Writes match
  * the resource's rows to the table's by `key`: the same key is updated, a
  * new one inserted, one gone deleted. Without a key, the parent's rows are
- * deleted and inserted again.
+ * deleted and inserted again. The child's `write()` throws
+ * FhirServerError 422 when two rows of the resource have the same key.
+ *
+ * @param options - The table and how its rows map
+ * @returns The child, for a table's `children`
+ * @throws TypeError when `children` is given without `id`
  */
 export function childTable(options: ChildTableOptions): SqlChild {
   const { table, fk, key, id } = options;
@@ -147,7 +170,7 @@ export function childTable(options: ChildTableOptions): SqlChild {
     const params: Row = {};
     return (
       await db.rows(
-        `select cast(${id} as text) as id from ${table} where ${ofParent(params, parentId)}`,
+        `select ${db.dialect.text(id!)} as id from ${table} where ${ofParent(params, parentId)}`,
         params,
       )
     ).map(r => r.id as string);
@@ -156,25 +179,27 @@ export function childTable(options: ChildTableOptions): SqlChild {
     params.parent = parentId;
     return `${fk} = :parent`;
   };
-  const keyIs = (params: Row, row: Row) =>
+  const keyIs = (db: SqlRunner, params: Row, row: Row) =>
     key!
       .map((k, i) => {
         params[`k${i}`] = String(row[k]);
-        return `cast(${k} as text) = :k${i}`;
+        return `${db.dialect.text(k)} = :k${i}`;
       })
       .join(' and ');
   const insert = async (db: SqlRunner, parentId: string, row: Row) => {
     const params: Row = { parent: parentId };
-    const columns = columnsOf(row);
-    columns.forEach((c, i) => (params[`v${i}`] = row[c] ?? null));
-    const inserted = await db.rows(
-      `insert into ${table} (${[fk, ...columns].join(', ')})
-        values (:parent, ${columns.map((_, i) => `:v${i}`).join(', ')})${
-          nested.length ? ` returning cast(${id} as text) as id` : ''
-        }`,
-      params,
-    );
-    if (nested.length) await writeNested(inserted[0].id, row, db);
+    const values: Row = { [fk]: Param('parent') };
+    columnsOf(row).forEach((c, i) => {
+      params[`v${i}`] = row[c] ?? null;
+      values[c] = Param(`v${i}`);
+    });
+    // the new row's id for its own children, from the database
+    const query = nested.length
+      ? Insert(table, values).returning(id!)
+      : Insert(table, values);
+    const inserted = await db.rows(query, params);
+    if (nested.length)
+      await writeNested(String(Object.values(inserted[0])[0]), row, db);
   };
   return {
     async read(parentIds, db) {
@@ -188,9 +213,11 @@ export function childTable(options: ChildTableOptions): SqlChild {
         })
         .join(', ');
       const order = options.order ? `, ${options.order('c')}` : '';
-      const rowId = nested.length ? `, cast(c.${id} as text) as ${ROW}` : '';
+      const rowId = nested.length
+        ? `, ${db.dialect.text(`c.${id}`)} as ${ROW}`
+        : '';
       const rows = await db.rows(
-        `select cast(c.${fk} as text) as ${PARENT}${rowId}, ${options.select('c')}
+        `select ${db.dialect.text(`c.${fk}`)} as ${PARENT}${rowId}, ${options.select('c')}
           from ${table} c where c.${fk} in (${list}) order by c.${fk}${order}`,
         params,
       );
@@ -246,8 +273,8 @@ export function childTable(options: ChildTableOptions): SqlChild {
           const params: Row = {};
           const current = await db.rows(
             `select ${[
-              ...key.map(k => `cast(${k} as text) as ${k}`),
-              ...(nested.length ? [`cast(${id} as text) as ${ROW}`] : []),
+              ...key.map(k => `${db.dialect.text(k)} as ${k}`),
+              ...(nested.length ? [`${db.dialect.text(id!)} as ${ROW}`] : []),
             ].join(', ')}
               from ${table} where ${ofParent(params, parentId)} for update`,
             params,
@@ -256,7 +283,7 @@ export function childTable(options: ChildTableOptions): SqlChild {
           for (const row of current) {
             const k = quoteKey(row, key);
             const p: Row = {};
-            const where = `${ofParent(p, parentId)} and ${keyIs(p, row)}`;
+            const where = `${ofParent(p, parentId)} and ${keyIs(db, p, row)}`;
             const next = wanted.get(k);
             if (!next) {
               if (nested.length) await removeNested(row[ROW], db);

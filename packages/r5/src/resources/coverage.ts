@@ -15,6 +15,11 @@ import { DomainResource } from './domain-resource.js';
 /** Self-pay parties and responsibility */
 @FhirBackboneType({ path: 'Coverage.paymentBy' })
 export class CoveragePaymentBy extends BackboneElement {
+  /**
+   * Creates a CoveragePaymentBy.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CoveragePaymentBy>) {
     super(init);
   }
@@ -37,6 +42,11 @@ export class CoveragePaymentBy extends BackboneElement {
 /** Additional coverage classifications */
 @FhirBackboneType({ path: 'Coverage.class' })
 export class CoverageClass extends BackboneElement {
+  /**
+   * Creates a CoverageClass.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CoverageClass>) {
     super(init);
   }
@@ -66,6 +76,11 @@ export class CoverageClass extends BackboneElement {
 /** Exceptions for patient payments */
 @FhirBackboneType({ path: 'Coverage.costToBeneficiary.exception' })
 export class CoverageCostToBeneficiaryException extends BackboneElement {
+  /**
+   * Creates a CoverageCostToBeneficiaryException.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CoverageCostToBeneficiaryException>) {
     super(init);
   }
@@ -90,6 +105,11 @@ export class CoverageCostToBeneficiaryException extends BackboneElement {
 /** Patient payments for services/products */
 @FhirBackboneType({ path: 'Coverage.costToBeneficiary' })
 export class CoverageCostToBeneficiary extends BackboneElement {
+  /**
+   * Creates a CoverageCostToBeneficiary.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CoverageCostToBeneficiary>) {
     super(init);
   }
@@ -161,8 +181,14 @@ export class CoverageCostToBeneficiary extends BackboneElement {
 /** Financial instrument which may be used to reimburse or pay for health care products and services. Includes both insurance and self-payment. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Coverage' })
 export class Coverage extends DomainResource {
+  /** Always 'Coverage', set by the constructor */
   declare readonly resourceType: 'Coverage';
 
+  /**
+   * Creates a Coverage.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Coverage>) {
     super(init);
   }

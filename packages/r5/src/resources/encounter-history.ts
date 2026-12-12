@@ -15,6 +15,11 @@ import { DomainResource } from './domain-resource.js';
 /** Location of the patient at this point in the encounter */
 @FhirBackboneType({ path: 'EncounterHistory.location' })
 export class EncounterHistoryLocation extends BackboneElement {
+  /**
+   * Creates an EncounterHistoryLocation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EncounterHistoryLocation>) {
     super(init);
   }
@@ -39,8 +44,14 @@ export class EncounterHistoryLocation extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/EncounterHistory',
 })
 export class EncounterHistory extends DomainResource {
+  /** Always 'EncounterHistory', set by the constructor */
   declare readonly resourceType: 'EncounterHistory';
 
+  /**
+   * Creates an EncounterHistory.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EncounterHistory>) {
     super(init);
   }

@@ -29,6 +29,11 @@ import { DomainResource } from './domain-resource.js';
   expression: '(comparator.exists() and modifier.exists()).not()',
 })
 export class SubscriptionFilterBy extends BackboneElement {
+  /**
+   * Creates a SubscriptionFilterBy.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubscriptionFilterBy>) {
     super(init);
   }
@@ -81,6 +86,11 @@ export class SubscriptionFilterBy extends BackboneElement {
 /** Channel type */
 @FhirBackboneType({ path: 'Subscription.parameter' })
 export class SubscriptionParameter extends BackboneElement {
+  /**
+   * Creates a SubscriptionParameter.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubscriptionParameter>) {
     super(init);
   }
@@ -99,8 +109,14 @@ export class SubscriptionParameter extends BackboneElement {
 /** The subscription resource describes a particular client's request to be notified about a SubscriptionTopic. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Subscription' })
 export class Subscription extends DomainResource {
+  /** Always 'Subscription', set by the constructor */
   declare readonly resourceType: 'Subscription';
 
+  /**
+   * Creates a Subscription.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Subscription>) {
     super(init);
   }

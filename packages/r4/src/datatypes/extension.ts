@@ -43,6 +43,11 @@ import type { UsageContext } from './usage-context.js';
   expression: 'extension.exists() != value.exists()',
 })
 export class Extension extends Element {
+  /**
+   * Creates an Extension.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Extension>) {
     super(init);
   }

@@ -18,6 +18,11 @@ import { DomainResource } from './domain-resource.js';
 /** Entries in the list */
 @FhirBackboneType({ path: 'List.entry' })
 export class ListEntry extends BackboneElement {
+  /**
+   * Creates a ListEntry.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ListEntry>) {
     super(init);
   }
@@ -69,8 +74,14 @@ export class ListEntry extends BackboneElement {
   expression: "mode = 'working' or entry.date.empty()",
 })
 export class List extends DomainResource {
+  /** Always 'List', set by the constructor */
   declare readonly resourceType: 'List';
 
+  /**
+   * Creates a List.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<List>) {
     super(init);
   }

@@ -11,8 +11,14 @@ import { DomainResource } from './domain-resource.js';
 /** Record details about an anatomical structure. This resource may be used when a coded concept does not provide the necessary detail needed for the use case. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/BodyStructure' })
 export class BodyStructure extends DomainResource {
+  /** Always 'BodyStructure', set by the constructor */
   declare readonly resourceType: 'BodyStructure';
 
+  /**
+   * Creates a BodyStructure.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<BodyStructure>) {
     super(init);
   }

@@ -14,6 +14,11 @@ import { DomainResource } from './domain-resource.js';
 /** Key images associated with this report */
 @FhirBackboneType({ path: 'DiagnosticReport.media' })
 export class DiagnosticReportMedia extends BackboneElement {
+  /**
+   * Creates a DiagnosticReportMedia.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DiagnosticReportMedia>) {
     super(init);
   }
@@ -33,8 +38,14 @@ export class DiagnosticReportMedia extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/DiagnosticReport',
 })
 export class DiagnosticReport extends DomainResource {
+  /** Always 'DiagnosticReport', set by the constructor */
   declare readonly resourceType: 'DiagnosticReport';
 
+  /**
+   * Creates a DiagnosticReport.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DiagnosticReport>) {
     super(init);
   }

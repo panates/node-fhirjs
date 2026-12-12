@@ -13,6 +13,11 @@ import { DomainResource } from './domain-resource.js';
 /** Message destination application(s) */
 @FhirBackboneType({ path: 'MessageHeader.destination' })
 export class MessageHeaderDestination extends BackboneElement {
+  /**
+   * Creates a MessageHeaderDestination.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MessageHeaderDestination>) {
     super(init);
   }
@@ -43,6 +48,11 @@ export class MessageHeaderDestination extends BackboneElement {
 /** Message source application */
 @FhirBackboneType({ path: 'MessageHeader.source' })
 export class MessageHeaderSource extends BackboneElement {
+  /**
+   * Creates a MessageHeaderSource.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MessageHeaderSource>) {
     super(init);
   }
@@ -75,6 +85,11 @@ export class MessageHeaderSource extends BackboneElement {
 /** If this is a reply to prior message */
 @FhirBackboneType({ path: 'MessageHeader.response' })
 export class MessageHeaderResponse extends BackboneElement {
+  /**
+   * Creates a MessageHeaderResponse.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MessageHeaderResponse>) {
     super(init);
   }
@@ -109,8 +124,14 @@ export class MessageHeaderResponse extends BackboneElement {
 /** The header for a message exchange that is either requesting or responding to an action. The reference(s) that are the subject of the action as well as other information related to the action are typically transmitted in a bundle in which the MessageHeader resource instance is the first resource in the bundle. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/MessageHeader' })
 export class MessageHeader extends DomainResource {
+  /** Always 'MessageHeader', set by the constructor */
   declare readonly resourceType: 'MessageHeader';
 
+  /**
+   * Creates a MessageHeader.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MessageHeader>) {
     super(init);
   }

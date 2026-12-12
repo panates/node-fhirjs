@@ -21,6 +21,11 @@ import { DomainResource } from './domain-resource.js';
 /** Who or what participated in the activities related to the allergy or intolerance and how they were involved */
 @FhirBackboneType({ path: 'AllergyIntolerance.participant' })
 export class AllergyIntoleranceParticipant extends BackboneElement {
+  /**
+   * Creates an AllergyIntoleranceParticipant.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AllergyIntoleranceParticipant>) {
     super(init);
   }
@@ -57,6 +62,11 @@ export class AllergyIntoleranceParticipant extends BackboneElement {
 /** Adverse Reaction Events linked to exposure to substance */
 @FhirBackboneType({ path: 'AllergyIntolerance.reaction' })
 export class AllergyIntoleranceReaction extends BackboneElement {
+  /**
+   * Creates an AllergyIntoleranceReaction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AllergyIntoleranceReaction>) {
     super(init);
   }
@@ -125,8 +135,14 @@ export class AllergyIntoleranceReaction extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/AllergyIntolerance',
 })
 export class AllergyIntolerance extends DomainResource {
+  /** Always 'AllergyIntolerance', set by the constructor */
   declare readonly resourceType: 'AllergyIntolerance';
 
+  /**
+   * Creates an AllergyIntolerance.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AllergyIntolerance>) {
     super(init);
   }

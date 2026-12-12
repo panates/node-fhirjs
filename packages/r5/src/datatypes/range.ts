@@ -14,6 +14,11 @@ import type { Quantity } from './quantity.js';
     'low.value.empty() or high.value.empty() or low.lowBoundary().comparable(high.highBoundary()).not() or (low.lowBoundary() <= high.highBoundary())',
 })
 export class Range extends DataType {
+  /**
+   * Creates a Range.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Range>) {
     super(init);
   }

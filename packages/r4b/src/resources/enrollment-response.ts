@@ -15,8 +15,14 @@ import { DomainResource } from './domain-resource.js';
   url: 'http://hl7.org/fhir/StructureDefinition/EnrollmentResponse',
 })
 export class EnrollmentResponse extends DomainResource {
+  /** Always 'EnrollmentResponse', set by the constructor */
   declare readonly resourceType: 'EnrollmentResponse';
 
+  /**
+   * Creates an EnrollmentResponse.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EnrollmentResponse>) {
     super(init);
   }

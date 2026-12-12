@@ -20,6 +20,11 @@ import type { Element } from './element.js';
     "name.hasValue() implies name.matches('[A-Za-z][A-Za-z0-9\\\\_]{0,63}')",
 })
 export class Expression extends DataType {
+  /**
+   * Creates an Expression.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Expression>) {
     super(init);
   }

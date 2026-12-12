@@ -14,8 +14,14 @@ import { DomainResource } from './domain-resource.js';
   url: 'http://hl7.org/fhir/StructureDefinition/OrganizationAffiliation',
 })
 export class OrganizationAffiliation extends DomainResource {
+  /** Always 'OrganizationAffiliation', set by the constructor */
   declare readonly resourceType: 'OrganizationAffiliation';
 
+  /**
+   * Creates an OrganizationAffiliation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<OrganizationAffiliation>) {
     super(init);
   }
