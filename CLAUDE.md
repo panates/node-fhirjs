@@ -2,7 +2,7 @@
 
 A FHIR library for Node.js: resources as decorated TypeScript classes, a JSON codec with
 validation, profiles and IG packages, a FHIRPath engine of its own, and a REST client with SMART
-on FHIR. The packages are published under the `@fhirjs` scope (not yet published).
+on FHIR. The packages are published under the `@fhirjs` scope.
 
 The design and every measured result are in
 [`docs/design/decorator-model.md`](docs/design/decorator-model.md) (sections 11–13), the
@@ -72,7 +72,7 @@ a feature branch: open a pull request to get a run.
   `pnpm build` before `pnpm examples`. A package's `tsconfig.json` maps its siblings to their
   sources (the tests, `rman check`); the root `tsconfig-build.json` maps them to their `build/`.
 - **Releases** are made by `release.yml` on a merge into `main`: one version for every package,
-  a beta for now (`version.preid: beta` in `.rmanrc.yml`, each on npm's `latest`). Decided in
+  on npm's `latest`, from 1.0.0 on. Decided in
   [`docs/decisions/release.md`](docs/decisions/release.md).
 - **valgen is Panates' own package.** Report a problem found in valgen to its maintainers; do not
   work around it or patch it here. The codec needs valgen 7.0.13 or later.

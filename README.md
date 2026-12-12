@@ -10,7 +10,7 @@ packages, FHIRPath, and a REST client with SMART on FHIR.
 
 The resources of each FHIR version are generated as decorated TypeScript classes. The same
 classes carry what the codec needs to read, write and validate them, so a profile is a subclass
-with a few more decorators. The packages are published to npm as betas of 1.0.0.
+with a few more decorators. The packages are published to npm, all under one version.
 
 ## Packages
 
