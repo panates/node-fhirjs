@@ -19,7 +19,7 @@
     "sqb",
     "emr"
   ],
-  "version": "1.0.0-beta.1",
+  "version": "1.0.0",
   "private": true,
   "license": "BSD-3-Clause",
   "type": "module",

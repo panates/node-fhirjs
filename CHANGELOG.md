@@ -1,5 +1,62 @@
 # Changelog
-<!-- rman:documented-up-to d50dd8cb9e778675c32476946961263a0a065dbf -->
+<!-- rman:documented-up-to b00fce6e4e871ae6b312677b130610f211995dc3 -->
+
+## v1.0.0 (2026-12-12)
+
+### ✨ Features
+
+- **sql:** an Oracle dialect (d8866fc)
+- **examples:** the facade example on Oracle (5f4e024)
+
+### 🐛 Bug Fixes
+
+- take minimatch 11 through overrides (4fdcb24)
+
+### 📚 Documentation
+
+- the beta and placeholder dist-tags are removed (cc59e8f)
+- add the npm, CI and coverage badges (25be4e1)
+- retire HANDOVER.md for the issues, the README and the decisions (28b2dd7)
+- Oracle in @fhirjs/sql, and the decisions behind it (ff5ed02)
+- **models:** TSDoc of constructors and resourceType, escaped where TSDoc reads tags (845f281)
+- **server:** TSDoc of every export, and fixes to wrong blocks (989135a)
+- **fhirpath:** TSDoc of every export, developer notes out of TSDoc, fixes to wrong blocks (8f7161a)
+- **smart:** TSDoc of every export, and fixes to wrong blocks (a29dc8b)
+- **client:** TSDoc of every export, and fixes to wrong blocks (c6693eb)
+- **core:** TSDoc of every export, developer notes out of TSDoc, fixes to wrong blocks (8800ea3)
+- **test:** TSDoc syntax in the test helpers (e508f84)
+- **sql:** TSDoc syntax of child() and Column (68fda56)
+- **sql:** TSDoc of every export, developer notes out of TSDoc, fixes to wrong blocks (0e7b36f)
+- timeZone has no default (0e8ee5f)
+- **sql:** TSDoc syntax in the specs' database helper (6c6e307)
+- the repository's new name in the release decisions (60bc12b)
+
+### 📦 Build System
+
+- sqb 6.7.2, with @sqb/oracle and oracledb for the tests (b88baef)
+- @panates/eslint-config-ts 2.5.4, which checks TSDoc syntax (e19a770)
+- release 1.0.0, without betas (9c522c9)
+
+### 🤖 Continuous Integration
+
+- send coverage to Coveralls from the release (4727de3)
+- run the SQL specs on Oracle too (56b80af)
+- actions/cache v6 (5424633)
+
+### 🧹 Chores
+
+- publish the betas to latest until 1.0.0 (2f8d519)
+- keep the handoff note in .claude/local (dfa6f71)
+- add the issue templates (492349d)
+- the shared prettier config (271add6)
+- c8 prints the coverage of each file (b924704)
+- the repository's new name, panates/node-fhirjs (008e3b4)
+
+### 💬 General Changes
+
+- Merge branch 'dev' into feat/sql-oracle (1160f7b)
+
+---
 
 ## v1.0.0-beta.1 (2026-11-24)
 
