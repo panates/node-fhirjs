@@ -21,9 +21,9 @@ reads it first.
 | `packages/client`          | `@fhirjs/client`                          | REST client, SMART on FHIR                                                                                                   |
 | `packages/server`          | `@fhirjs/server`                          | REST server: a fetch-style handler over stores per resource type ([design](docs/decisions/server.md)), Bulk Data `$export`   |
 | `packages/smart`           | `@fhirjs/smart`                           | JWT verification (JWK Sets, key rotation) and SMART scopes, for the client and the server. No dependency                     |
-| `packages/sql`             | `@fhirjs/sql`                             | A store over an existing SQL database, described table by table, on sqb (a peer dependency). PostgreSQL                      |
+| `packages/sql`             | `@fhirjs/sql`                             | A store over an existing SQL database, described table by table, on sqb (a peer dependency). PostgreSQL and Oracle           |
 | `support/`                 |                                           | `build-models.mts` (the generator), `fetch-packages.mts`, benchmarks                                                         |
-| `examples/`                |                                           | A profile example (`pnpm examples`); a facade store over an EMR in PostgreSQL (`examples/facade`, tested with `FHIR_PG_URL`) |
+| `examples/`                |                                           | A profile example (`pnpm examples`); a facade store over an EMR (`examples/facade`, tested with `FHIR_PG_URL`, `FHIR_ORA_URL`) |
 
 ## Commands
 
@@ -46,8 +46,9 @@ a feature branch: open a pull request to get a run.
 ## Rules and traps
 
 - **Run `pnpm fetch-packages` before you measure.** Without it the tests that need the HL7
-  packages are skipped, and the test count is not the real one (359 with them; 396 when
-  `FHIR_PG_URL` names a PostgreSQL database for `@fhirjs/sql` and the facade example, as in CI).
+  packages are skipped, and the test count is not the real one (361 with them; 397 when
+  `FHIR_PG_URL` names a PostgreSQL database for `@fhirjs/sql` and the facade example; 433 when
+  `FHIR_ORA_URL` also names an Oracle one, as in CI).
 - **Tag a slow test `#slow`** at the end of its title: one that runs over every example of a
   version or takes about a second or more. CI runs the tagged tests in a second job, in parallel
   and without coverage (`mocha --grep '#slow'`), and the others with `--invert`. Ten are tagged;
@@ -80,6 +81,11 @@ a feature branch: open a pull request to get a run.
   `packages/core/test/_support/fhirpath-suite.ts`; a new failure is a regression.
 - **Errors in the specification are kept as known in the tests**, not worked around in the
   model: `cid-0`, `cnl-0`, R4B's `sdf-24` and `sdf-25`, and R4B's `Element.id` typed as `id`.
+- **The SQL specs run on PostgreSQL and Oracle**, each with its URL (`FHIR_PG_URL`,
+  `FHIR_ORA_URL=oracle://user:password@host:1521/service`); a new spec of `@fhirjs/sql` runs on
+  both (`packages/sql/test/_support/databases.ts`). On Oracle the specs make their tables in the
+  user's own schema, and the user needs `grant select on sys.v_$mystat` (sqb reads it when it
+  connects). Locally: `gvenzl/oracle-free:23-slim`, as in CI.
 - **Ask before a test writes to an outside server** (for example HAPI's public test server).
 - When a pull request or issue names an `@fhirjs/...` package, put it in backticks: a bare
   `@name` tags a GitHub user.

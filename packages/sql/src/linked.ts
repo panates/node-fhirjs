@@ -13,10 +13,12 @@ import {
 } from '@sqb/connect';
 import type { SqlChild } from './children.js';
 import type { Column } from './columns.js';
+import type { SqlDialect } from './dialect.js';
 
 type Row = Record<string, any>;
 type Ctor = new (...args: any[]) => any;
 
+/** The options of `linked()` */
 export interface LinkedOptions {
   /** The order of a parent's rows: properties of the child's entity, `-` before one for descending */
   sort?: readonly string[];
@@ -84,13 +86,14 @@ async function conditionSql(
   table: string,
   conditions: any[],
   alias: string,
+  dialect: SqlDialect,
 ): Promise<string | undefined> {
   if (!conditions.length) return;
   const op = await prepareEntityFilter(target, conditions, alias);
   const { sql } = Select(Raw('1'))
     .from(`${table} ${alias}`)
     .where(op)
-    .generate();
+    .generate({ dialect: dialect.name });
   return sql.slice(sql.indexOf(' where ') + 7);
 }
 
@@ -121,6 +124,18 @@ export type LinkedChild = SqlChild & {
  * A link of more than one hop (`toMany(Care).toOne(Doctor)`, through a
  * table between) is read through the parent's entity, as sqb follows it,
  * and searched; it is not written (`rows` is refused).
+ *
+ * The child reads and writes with sqb's Repository on the store's
+ * connection, so it works only in a `SqlStore`.
+ *
+ * @param parent - The parent's entity class
+ * @param field - The name of its `toMany` link field
+ * @param options - The order of the rows, and how they are written
+ * @returns The child, for a table's `children`, with `column()`
+ * @throws TypeError when the store prepares the child (not when `linked()`
+ *   is called): `parent` is not an entity with the link `field`, the link
+ *   is not toMany, a link of more than one hop has `rows`, or a child
+ *   written by `key` has no primary key
  */
 export function linked(
   parent: Ctor,
@@ -150,7 +165,7 @@ export function linked(
     rep.createOnly({ ...row, [r().fkProperty]: parentId });
 
   return {
-    async prepare() {
+    async prepare(dialect) {
       if (resolved) return;
       const meta = EntityMetadata.get(parent);
       const link = meta && EntityMetadata.getAssociationField(meta, field);
@@ -182,6 +197,7 @@ export function linked(
               table,
               node.conditions ?? [],
               `fhir_hop${i}__`,
+              dialect,
             ),
           });
         }
@@ -218,7 +234,13 @@ export function linked(
         conditions,
         // the conditions as SQL of the child's columns on an alias, as sqb
         // writes them; a search puts its own alias in its place
-        conditionSql: await conditionSql(target, table, conditions, ALIAS),
+        conditionSql: await conditionSql(
+          target,
+          table,
+          conditions,
+          ALIAS,
+          dialect,
+        ),
         columns: columnsOf(target),
       };
     },

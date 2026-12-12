@@ -86,9 +86,10 @@ export interface SqlTable {
    * the type is read-only. It gives every column it maps, null where the
    * resource has no value (an update replaces the resource), and refuses
    * (FhirServerError 422) an element it cannot keep: `onlyElements()`. The
-   * store sets the id and `lastUpdated` columns, then reads the row back and
-   * refuses the write when an element did not come back. `db` runs SQL in
-   * the write's transaction, for a code kept in a table of its own. The
+   * database gives a new row its id; the store sets the `lastUpdated`
+   * column when it is a column name, then reads the row back and refuses
+   * the write when an element did not come back. `db` runs SQL in the
+   * write's transaction, for a code kept in a table of its own. The
    * children write their rows after the row.
    */
   row?(
@@ -99,10 +100,19 @@ export interface SqlTable {
 
 /** A sort key of its own: SQL of the row of the alias */
 export interface SqlSortKey {
+  /** The code of the parameter it sorts by */
   param: string;
+  /**
+   * The key to sort by, as SQL.
+   *
+   * @param alias - The alias of the row
+   * @param descending - The sort is descending
+   * @returns SQL of the row: the store sorts by it, nulls last
+   */
   key(alias: string, descending: boolean): string;
 }
 
+/** The options of `SqlStore` */
 export interface SqlStoreOptions {
   /** An sqb client of the database */
   client: SqbClient;
@@ -110,6 +120,13 @@ export interface SqlStoreOptions {
   types: Record<string, SqlTable>;
   /** The SQL of the database; PostgreSQL by default */
   dialect?: SqlDialect;
+  /**
+   * The zone of the times kept in columns without one (Oracle's DATE and
+   * TIMESTAMP, PostgreSQL's timestamp): `Europe/Istanbul`. Without it,
+   * the database reads such a column in the time zone of its session.
+   * Columns with a zone (timestamptz) need none.
+   */
+  timeZone?: string;
 }
 
 interface Resolved {
@@ -180,15 +197,26 @@ const ID = 'fhir_id__';
 export class SqlStore implements FhirStore {
   private readonly _client: SqbClient;
   private readonly _dialect: SqlDialect;
+  private readonly _timeZone?: string;
   private readonly _types = new Map<string, Resolved>();
   /** The connection of the transaction this view runs in */
   private _connection?: SqbConnection;
   /** The children prepared, once */
   private _prepared?: Promise<void>;
 
+  /**
+   * Checks the tables' descriptions and resolves their parameters; it
+   * does not connect to the database.
+   *
+   * @param options - The client, the tables, the dialect and the time zone
+   * @throws TypeError when a sort parameter has no key of its kind, when a
+   *   table that is written has its id as an expression, not a column name,
+   *   or when `child(name)` names no child that can be joined
+   */
   constructor(options: SqlStoreOptions) {
     this._client = options.client;
     this._dialect = options.dialect ?? postgres;
+    this._timeZone = options.timeZone;
     for (const [type, def] of Object.entries(options.types)) {
       const id = def.id ?? 'id';
       const params: Record<string, ParamSql | CustomParam> = {
@@ -225,6 +253,14 @@ export class SqlStore implements FhirStore {
     }
   }
 
+  /**
+   * Read and search for every table; create, update and delete for a table
+   * with `row`; the current version only when `lastUpdated` is a column
+   * name of a written table; chains to the types of this store.
+   *
+   * @param type - The resource type
+   * @returns Undefined for a type the store has no table for
+   */
   capabilities(type: string): StoreCapabilities | undefined {
     const t = this._types.get(type);
     if (!t) return;
@@ -240,6 +276,13 @@ export class SqlStore implements FhirStore {
     };
   }
 
+  /**
+   * Reads the row and the rows of its children.
+   *
+   * @param type - The resource type
+   * @param id - The resource's id, compared with the id column as text
+   * @returns Undefined when there is no row
+   */
   async read(type: string, id: string): Promise<StoredResource | undefined> {
     await this._prepare();
     return this._read(this._db, type, id);
@@ -259,6 +302,18 @@ export class SqlStore implements FhirStore {
     return (await this._stored(db, type, t, rows))[0];
   }
 
+  /**
+   * Translates the search to SQL: one query for the page, one for the
+   * count, and one for each child. Rows are sorted by `query.sort`, then by
+   * id.
+   *
+   * @param type - The resource type
+   * @param query - The parsed search
+   * @returns A page of resources, and the count of all that match
+   * @throws FhirServerError 400 for a parameter or sort the table does not
+   *   have, or a modifier or prefix it does not support. A chain or `_has`
+   *   through a type the store does not have matches nothing.
+   */
   async search(
     type: string,
     query: SearchQuery,
@@ -294,6 +349,17 @@ export class SqlStore implements FhirStore {
     };
   }
 
+  /**
+   * Inserts the row from the table's `row()` in a transaction, writes the
+   * children, and reads the resource back.
+   *
+   * @param type - The resource type
+   * @param resource - The resource, in its JSON form
+   * @returns The new version, with the id the database gave
+   * @throws FhirServerError 422 when an element does not come back, when it
+   *   refers to a row the database does not have, or when the database
+   *   refuses a value; 409 when a unique value exists
+   */
   async create(
     type: string,
     resource: Record<string, any>,
@@ -312,6 +378,19 @@ export class SqlStore implements FhirStore {
     });
   }
 
+  /**
+   * Locks the row, checks `ifMatch`, updates the row and the children in a
+   * transaction, and reads the resource back. It never creates a row.
+   *
+   * @param type - The resource type
+   * @param id - The resource's id
+   * @param resource - The resource, in its JSON form
+   * @param ifMatch - The version the client read; checked only when the
+   *   table has versions
+   * @returns The new version; undefined when there is no row
+   * @throws FhirServerError 405 when the table is not written, 412 when
+   *   `ifMatch` is not the current version, and as `create()` does
+   */
   async update(
     type: string,
     id: string,
@@ -342,6 +421,18 @@ export class SqlStore implements FhirStore {
     });
   }
 
+  /**
+   * Locks the row, checks `ifMatch`, removes the children's rows and
+   * deletes the row, in a transaction.
+   *
+   * @param type - The resource type
+   * @param id - The resource's id
+   * @param ifMatch - The version the client read; checked only when the
+   *   table has versions
+   * @returns The deletion; undefined when there is no row
+   * @throws FhirServerError 405 when the table is not written, 412 when
+   *   `ifMatch` is not the current version, 409 when other rows refer to it
+   */
   async delete(
     type: string,
     id: string,
@@ -362,6 +453,14 @@ export class SqlStore implements FhirStore {
     });
   }
 
+  /**
+   * Runs `work` in one database transaction, on one connection: committed
+   * when the work resolves, rolled back when it throws. The view has no
+   * `transaction()` of its own.
+   *
+   * @param work - The work, given a view of the store
+   * @returns What the work returns
+   */
   async transaction<T>(work: (tx: FhirStore) => Promise<T>): Promise<T> {
     return this._client.acquire(async (connection: SqbConnection) => {
       await connection.startTransaction();
@@ -462,9 +561,7 @@ export class SqlStore implements FhirStore {
   ): Promise<string | undefined> {
     if (!t.def.row)
       throw new FhirServerError(405, `${type} is not written`, 'not-supported');
-    const version = t.versioned
-      ? this._dialect.epochMillis(columnSql(t.def.lastUpdated!, 't'))
-      : `''`;
+    const version = t.versioned ? this._version(t, 't') : `''`;
     const [row] = await this._rows(
       db,
       `select ${version} as v from ${t.def.table} t
@@ -489,12 +586,17 @@ export class SqlStore implements FhirStore {
     now: number,
   ): Promise<Record<string, unknown>> {
     const columns = { ...(await t.def.row!(resource, this._runner(db))) };
-    if (t.versioned) columns[t.def.lastUpdated as string] = new Date(now);
+    if (t.versioned)
+      columns[t.def.lastUpdated as string] = this._dialect.writeInstant(
+        now,
+        this._timeZone,
+      );
     return columns;
   }
 
   private _runner(db: Db): SqlRunner {
     return {
+      dialect: this._dialect,
       rows: async (sql, params) => this._rows(db, sql, params ?? {}),
       repository: entity => db.getRepository(entity),
     };
@@ -504,7 +606,9 @@ export class SqlStore implements FhirStore {
   private _prepare(): Promise<void> {
     this._prepared ??= Promise.all(
       [...this._types.values()].flatMap(t =>
-        Object.values(t.def.children ?? {}).map(c => c.prepare?.()),
+        Object.values(t.def.children ?? {}).map(c =>
+          c.prepare?.(this._dialect),
+        ),
       ),
     ).then(
       () => undefined,
@@ -546,10 +650,16 @@ export class SqlStore implements FhirStore {
     if (t.def.children)
       list += `, ${this._dialect.text(columnSql(t.id, alias))} as ${ID}`;
     return t.versioned
-      ? `${list}, ${this._dialect.epochMillis(
-          columnSql(t.def.lastUpdated!, alias),
-        )} as ${VERSION}`
+      ? `${list}, ${this._version(t, alias)} as ${VERSION}`
       : list;
+  }
+
+  /** The version of a row: the milliseconds of its lastUpdated */
+  private _version(t: Resolved, alias: string): string {
+    const d = this._dialect;
+    return d.epochMillis(
+      d.instant(columnSql(t.def.lastUpdated!, alias), this._timeZone),
+    );
   }
 
   /** The row's id is the value: compared as text */
@@ -723,7 +833,12 @@ export class SqlStore implements FhirStore {
   }
 
   private _ctx(alias: string, params: SqlParams): SqlContext {
-    return { alias, params, dialect: this._dialect };
+    return {
+      alias,
+      params,
+      dialect: this._dialect,
+      timeZone: this._timeZone,
+    };
   }
 
   /** One criterion as a condition on the row of `ctx.alias` */
@@ -821,12 +936,14 @@ export class SqlStore implements FhirStore {
     const result = await db.execute(query, {
       params: { ...params },
       objectRows: true,
+      namingStrategy: this._dialect.fieldNaming,
     });
     return (result.rows ?? []) as Record<string, any>[];
   }
 }
 
-/** Columns to values as parameters: sqb would write a Date into the SQL text */
+/** Columns to values as parameters */
+// sqb would write a Date into the SQL text
 function valuesOf(
   columns: Record<string, unknown>,
   p: SqlParams,

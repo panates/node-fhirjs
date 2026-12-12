@@ -36,7 +36,9 @@ jobs:
       !contains(github.event.head_commit.message, 'no-test')
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    # PostgreSQL for the facade example (examples/facade): its tests make a schema of their own
+    # PostgreSQL and Oracle for @fhirjs/sql and the facade example (examples/facade): the same
+    # specs run on both. On PostgreSQL they make a schema of their own; on Oracle they make
+    # their tables in the user's schema (APP_USER, created by the image in FREEPDB1).
     services:
       postgres:
         image: postgres:17
@@ -49,8 +51,24 @@ jobs:
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
+      # The image sqb's own CI tests Oracle on; it starts in about a minute
+      oracle:
+        image: gvenzl/oracle-free:23-slim
+        env:
+          ORACLE_PASSWORD: fhirjs_test
+          APP_USER: fhirjs_test
+          APP_USER_PASSWORD: fhirjs_test
+        ports:
+          - 1521:1521
+        options: >-
+          --health-cmd healthcheck.sh
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 20
+          --health-start-period 30s
     env:
       FHIR_PG_URL: postgres://postgres@localhost:5432/postgres
+      FHIR_ORA_URL: oracle://fhirjs_test:fhirjs_test@localhost:1521/FREEPDB1
     steps:
       # Checks the repository out and installs what the lockfile pins
       - name: Setup Environment
@@ -90,6 +108,14 @@ jobs:
             echo "::error::The generated sources differ from what pnpm generate writes"
             exit 1
           fi
+
+      # sqb's Oracle adapter reads v$mystat when it connects
+      - name: Let the Oracle user read v$mystat
+        run: |
+          docker exec -i ${{ job.services.oracle.id }} sqlplus -s / as sysdba <<'SQL'
+          alter session set container = FREEPDB1;
+          grant select on sys.v_$mystat to fhirjs_test;
+          SQL
 
       - name: Run unit tests
         run: pnpm exec c8 mocha --grep '#slow' --invert
