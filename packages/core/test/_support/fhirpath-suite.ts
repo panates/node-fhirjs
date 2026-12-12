@@ -94,7 +94,7 @@ export function readSuite(file: string): SuiteCase[] {
 }
 
 /** Whether an item is the output the suite expects */
-/** An item as a FHIRPath literal: @2014-01, @T10:30, 1.50, 1.5 'cm' */
+/** An item as a FHIRPath literal: `@2014-01`, `@T10:30`, `1.50`, `1.5 'cm'` */
 function literalOf(item: Item): string {
   const v = item.v;
   if (v instanceof FpTemporal) return (v.kind === 'Time' ? '@T' : '@') + v.text;

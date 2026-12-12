@@ -1,6 +1,7 @@
 /** decode: wire (JSON) to model; encode: model to wire */
 export type FhirCodecMode = 'decode' | 'encode';
 
+/** How the codecs read and write values */
 export interface FhirCodecOptions {
   /**
    * Elements the definition does not have: 'error' (default) fails, 'keep'
@@ -46,6 +47,7 @@ export interface FhirCodecOptions {
 
 /** One problem found by a codec, in the form of an OperationOutcome.issue */
 export interface FhirIssue {
+  /** How bad it is: error and fatal make a value invalid */
   severity: 'fatal' | 'error' | 'warning' | 'information';
   /** OperationOutcome issue type */
   code:
@@ -60,5 +62,6 @@ export interface FhirIssue {
     | 'informational';
   /** Where: 'Patient.name[0].given[1]' */
   expression: string;
+  /** What is wrong, in words */
   diagnostics: string;
 }

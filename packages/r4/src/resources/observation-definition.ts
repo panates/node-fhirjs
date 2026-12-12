@@ -17,6 +17,11 @@ import { DomainResource } from './domain-resource.js';
 /** Characteristics of quantitative results */
 @FhirBackboneType({ path: 'ObservationDefinition.quantitativeDetails' })
 export class ObservationDefinitionQuantitativeDetails extends BackboneElement {
+  /**
+   * Creates an ObservationDefinitionQuantitativeDetails.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ObservationDefinitionQuantitativeDetails>) {
     super(init);
   }
@@ -55,6 +60,11 @@ export class ObservationDefinitionQuantitativeDetails extends BackboneElement {
 /** Qualified range for continuous and ordinal observation results */
 @FhirBackboneType({ path: 'ObservationDefinition.qualifiedInterval' })
 export class ObservationDefinitionQualifiedInterval extends BackboneElement {
+  /**
+   * Creates an ObservationDefinitionQualifiedInterval.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ObservationDefinitionQualifiedInterval>) {
     super(init);
   }
@@ -125,8 +135,14 @@ export class ObservationDefinitionQualifiedInterval extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/ObservationDefinition',
 })
 export class ObservationDefinition extends DomainResource {
+  /** Always 'ObservationDefinition', set by the constructor */
   declare readonly resourceType: 'ObservationDefinition';
 
+  /**
+   * Creates an ObservationDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ObservationDefinition>) {
     super(init);
   }

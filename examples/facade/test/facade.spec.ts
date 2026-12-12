@@ -3,7 +3,7 @@
  * searches on a server over the facade (SQL) and on a server over the same
  * resources matched by FHIRPath (as the memory store matches) must find the
  * same resources, in the same order. Needs PostgreSQL: FHIR_PG_URL
- * (postgres://postgres@localhost:5432/postgres); skipped without it.
+ * (`postgres://postgres@localhost:5432/postgres`); skipped without it.
  */
 import { FhirContext } from '@fhirjs/core';
 import { r4Model } from '@fhirjs/r4';

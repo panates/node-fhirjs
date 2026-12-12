@@ -57,9 +57,23 @@ export interface ChildParam extends ParamSql {
 /**
  * A parameter answered from the rows of the child `name`: a resource
  * matches when one of its rows does, and has a value when one of its rows
- * has. `where` limits the rows (`a => \`${a}.system = 'phone'\``). Sorted by
- * the lowest of its rows' keys ascending, the highest descending. A child
- * of a child is named by its path: `addresses.lines`.
+ * has. Sorted by the lowest of its rows' keys ascending, the highest
+ * descending. Use it in the `params` of a `SqlStore` table only.
+ *
+ * @param name - The child, as named in the table's `children`; a child of
+ *   a child by its path: `addresses.lines`
+ * @param param - The parameter on one row of the child
+ * @param where - SQL that limits the rows, on the alias of a row
+ * @returns The parameter, which the store resolves
+ *
+ * @example
+ * ```ts
+ * const phone = child(
+ *   'telecoms',
+ *   token(code('value')),
+ *   a => `${a}.kind = 'phone'`,
+ * );
+ * ```
  */
 export function child(
   name: string,

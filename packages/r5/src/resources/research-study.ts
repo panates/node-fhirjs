@@ -16,6 +16,11 @@ import { DomainResource } from './domain-resource.js';
 /** Additional names for the study */
 @FhirBackboneType({ path: 'ResearchStudy.label' })
 export class ResearchStudyLabel extends BackboneElement {
+  /**
+   * Creates a ResearchStudyLabel.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ResearchStudyLabel>) {
     super(init);
   }
@@ -39,6 +44,11 @@ export class ResearchStudyLabel extends BackboneElement {
 /** Sponsors, collaborators, and other parties */
 @FhirBackboneType({ path: 'ResearchStudy.associatedParty' })
 export class ResearchStudyAssociatedParty extends BackboneElement {
+  /**
+   * Creates a ResearchStudyAssociatedParty.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ResearchStudyAssociatedParty>) {
     super(init);
   }
@@ -86,6 +96,11 @@ export class ResearchStudyAssociatedParty extends BackboneElement {
 /** Status of study with time for that status */
 @FhirBackboneType({ path: 'ResearchStudy.progressStatus' })
 export class ResearchStudyProgressStatus extends BackboneElement {
+  /**
+   * Creates a ResearchStudyProgressStatus.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ResearchStudyProgressStatus>) {
     super(init);
   }
@@ -114,6 +129,11 @@ export class ResearchStudyProgressStatus extends BackboneElement {
 /** Target or actual group of participants enrolled in study */
 @FhirBackboneType({ path: 'ResearchStudy.recruitment' })
 export class ResearchStudyRecruitment extends BackboneElement {
+  /**
+   * Creates a ResearchStudyRecruitment.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ResearchStudyRecruitment>) {
     super(init);
   }
@@ -140,6 +160,11 @@ export class ResearchStudyRecruitment extends BackboneElement {
 /** Defined path through the study for a subject */
 @FhirBackboneType({ path: 'ResearchStudy.comparisonGroup' })
 export class ResearchStudyComparisonGroup extends BackboneElement {
+  /**
+   * Creates a ResearchStudyComparisonGroup.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ResearchStudyComparisonGroup>) {
     super(init);
   }
@@ -181,6 +206,11 @@ export class ResearchStudyComparisonGroup extends BackboneElement {
 /** A goal for the study */
 @FhirBackboneType({ path: 'ResearchStudy.objective' })
 export class ResearchStudyObjective extends BackboneElement {
+  /**
+   * Creates a ResearchStudyObjective.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ResearchStudyObjective>) {
     super(init);
   }
@@ -209,6 +239,11 @@ export class ResearchStudyObjective extends BackboneElement {
 /** A variable measured during the study */
 @FhirBackboneType({ path: 'ResearchStudy.outcomeMeasure' })
 export class ResearchStudyOutcomeMeasure extends BackboneElement {
+  /**
+   * Creates a ResearchStudyOutcomeMeasure.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ResearchStudyOutcomeMeasure>) {
     super(init);
   }
@@ -242,8 +277,14 @@ export class ResearchStudyOutcomeMeasure extends BackboneElement {
 /** A scientific study of nature that sometimes includes processes involved in health and disease. For example, clinical trials are research studies that involve people. These studies may be related to new ways to screen, prevent, diagnose, and treat disease. They may also study certain outcomes and certain groups of people by looking at data collected in the past or future. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/ResearchStudy' })
 export class ResearchStudy extends DomainResource {
+  /** Always 'ResearchStudy', set by the constructor */
   declare readonly resourceType: 'ResearchStudy';
 
+  /**
+   * Creates a ResearchStudy.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ResearchStudy>) {
     super(init);
   }

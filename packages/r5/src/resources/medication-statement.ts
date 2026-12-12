@@ -17,6 +17,11 @@ import { DomainResource } from './domain-resource.js';
 /** Indicates whether the medication is or is not being consumed or administered */
 @FhirBackboneType({ path: 'MedicationStatement.adherence' })
 export class MedicationStatementAdherence extends BackboneElement {
+  /**
+   * Creates a MedicationStatementAdherence.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationStatementAdherence>) {
     super(init);
   }
@@ -49,8 +54,14 @@ export class MedicationStatementAdherence extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/MedicationStatement',
 })
 export class MedicationStatement extends DomainResource {
+  /** Always 'MedicationStatement', set by the constructor */
   declare readonly resourceType: 'MedicationStatement';
 
+  /**
+   * Creates a MedicationStatement.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationStatement>) {
     super(init);
   }

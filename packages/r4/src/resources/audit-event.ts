@@ -22,6 +22,11 @@ import { DomainResource } from './domain-resource.js';
 /** Logical network location for application activity */
 @FhirBackboneType({ path: 'AuditEvent.agent.network' })
 export class AuditEventAgentNetwork extends BackboneElement {
+  /**
+   * Creates an AuditEventAgentNetwork.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AuditEventAgentNetwork>) {
     super(init);
   }
@@ -46,6 +51,11 @@ export class AuditEventAgentNetwork extends BackboneElement {
 /** Actor involved in the event */
 @FhirBackboneType({ path: 'AuditEvent.agent' })
 export class AuditEventAgent extends BackboneElement {
+  /**
+   * Creates an AuditEventAgent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AuditEventAgent>) {
     super(init);
   }
@@ -139,6 +149,11 @@ export class AuditEventAgent extends BackboneElement {
 /** Audit Event Reporter */
 @FhirBackboneType({ path: 'AuditEvent.source' })
 export class AuditEventSource extends BackboneElement {
+  /**
+   * Creates an AuditEventSource.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AuditEventSource>) {
     super(init);
   }
@@ -179,6 +194,11 @@ export class AuditEventSource extends BackboneElement {
 /** Additional Information about the entity */
 @FhirBackboneType({ path: 'AuditEvent.entity.detail' })
 export class AuditEventEntityDetail extends BackboneElement {
+  /**
+   * Creates an AuditEventEntityDetail.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AuditEventEntityDetail>) {
     super(init);
   }
@@ -208,6 +228,11 @@ export class AuditEventEntityDetail extends BackboneElement {
   expression: 'name.empty() or query.empty()',
 })
 export class AuditEventEntity extends BackboneElement {
+  /**
+   * Creates an AuditEventEntity.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AuditEventEntity>) {
     super(init);
   }
@@ -280,8 +305,14 @@ export class AuditEventEntity extends BackboneElement {
 /** A record of an event made for purposes of maintaining a security log. Typical uses include detection of intrusion attempts and monitoring for inappropriate usage. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/AuditEvent' })
 export class AuditEvent extends DomainResource {
+  /** Always 'AuditEvent', set by the constructor */
   declare readonly resourceType: 'AuditEvent';
 
+  /**
+   * Creates an AuditEvent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AuditEvent>) {
     super(init);
   }

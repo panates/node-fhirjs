@@ -22,6 +22,11 @@ import { DomainResource } from './domain-resource.js';
 /** Associated or related medication information */
 @FhirBackboneType({ path: 'MedicationKnowledge.relatedMedicationKnowledge' })
 export class MedicationKnowledgeRelatedMedicationKnowledge extends BackboneElement {
+  /**
+   * Creates a MedicationKnowledgeRelatedMedicationKnowledge.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationKnowledgeRelatedMedicationKnowledge>) {
     super(init);
   }
@@ -43,6 +48,11 @@ export class MedicationKnowledgeRelatedMedicationKnowledge extends BackboneEleme
 /** Associated documentation about the medication */
 @FhirBackboneType({ path: 'MedicationKnowledge.monograph' })
 export class MedicationKnowledgeMonograph extends BackboneElement {
+  /**
+   * Creates a MedicationKnowledgeMonograph.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationKnowledgeMonograph>) {
     super(init);
   }
@@ -59,6 +69,11 @@ export class MedicationKnowledgeMonograph extends BackboneElement {
 /** The pricing of the medication */
 @FhirBackboneType({ path: 'MedicationKnowledge.cost' })
 export class MedicationKnowledgeCost extends BackboneElement {
+  /**
+   * Creates a MedicationKnowledgeCost.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationKnowledgeCost>) {
     super(init);
   }
@@ -104,6 +119,11 @@ export class MedicationKnowledgeCost extends BackboneElement {
 /** Program under which a medication is reviewed */
 @FhirBackboneType({ path: 'MedicationKnowledge.monitoringProgram' })
 export class MedicationKnowledgeMonitoringProgram extends BackboneElement {
+  /**
+   * Creates a MedicationKnowledgeMonitoringProgram.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationKnowledgeMonitoringProgram>) {
     super(init);
   }
@@ -123,6 +143,11 @@ export class MedicationKnowledgeMonitoringProgram extends BackboneElement {
   path: 'MedicationKnowledge.indicationGuideline.dosingGuideline.dosage',
 })
 export class MedicationKnowledgeIndicationGuidelineDosingGuidelineDosage extends BackboneElement {
+  /**
+   * Creates a MedicationKnowledgeIndicationGuidelineDosingGuidelineDosage.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<MedicationKnowledgeIndicationGuidelineDosingGuidelineDosage>,
   ) {
@@ -143,6 +168,11 @@ export class MedicationKnowledgeIndicationGuidelineDosingGuidelineDosage extends
   path: 'MedicationKnowledge.indicationGuideline.dosingGuideline.patientCharacteristic',
 })
 export class MedicationKnowledgeIndicationGuidelineDosingGuidelinePatientCharacteristic extends BackboneElement {
+  /**
+   * Creates a MedicationKnowledgeIndicationGuidelineDosingGuidelinePatientCharacteristic.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<MedicationKnowledgeIndicationGuidelineDosingGuidelinePatientCharacteristic>,
   ) {
@@ -171,6 +201,11 @@ export class MedicationKnowledgeIndicationGuidelineDosingGuidelinePatientCharact
   path: 'MedicationKnowledge.indicationGuideline.dosingGuideline',
 })
 export class MedicationKnowledgeIndicationGuidelineDosingGuideline extends BackboneElement {
+  /**
+   * Creates a MedicationKnowledgeIndicationGuidelineDosingGuideline.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<MedicationKnowledgeIndicationGuidelineDosingGuideline>,
   ) {
@@ -203,6 +238,11 @@ export class MedicationKnowledgeIndicationGuidelineDosingGuideline extends Backb
 /** Guidelines or protocols for administration of the medication for an indication */
 @FhirBackboneType({ path: 'MedicationKnowledge.indicationGuideline' })
 export class MedicationKnowledgeIndicationGuideline extends BackboneElement {
+  /**
+   * Creates a MedicationKnowledgeIndicationGuideline.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationKnowledgeIndicationGuideline>) {
     super(init);
   }
@@ -226,6 +266,11 @@ export class MedicationKnowledgeIndicationGuideline extends BackboneElement {
 /** Categorization of the medication within a formulary or classification system */
 @FhirBackboneType({ path: 'MedicationKnowledge.medicineClassification' })
 export class MedicationKnowledgeMedicineClassification extends BackboneElement {
+  /**
+   * Creates a MedicationKnowledgeMedicineClassification.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationKnowledgeMedicineClassification>) {
     super(init);
   }
@@ -252,6 +297,11 @@ export class MedicationKnowledgeMedicineClassification extends BackboneElement {
 /** Details about packaged medications */
 @FhirBackboneType({ path: 'MedicationKnowledge.packaging' })
 export class MedicationKnowledgePackaging extends BackboneElement {
+  /**
+   * Creates a MedicationKnowledgePackaging.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationKnowledgePackaging>) {
     super(init);
   }
@@ -270,6 +320,11 @@ export class MedicationKnowledgePackaging extends BackboneElement {
   path: 'MedicationKnowledge.storageGuideline.environmentalSetting',
 })
 export class MedicationKnowledgeStorageGuidelineEnvironmentalSetting extends BackboneElement {
+  /**
+   * Creates a MedicationKnowledgeStorageGuidelineEnvironmentalSetting.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<MedicationKnowledgeStorageGuidelineEnvironmentalSetting>,
   ) {
@@ -296,6 +351,11 @@ export class MedicationKnowledgeStorageGuidelineEnvironmentalSetting extends Bac
 /** How the medication should be stored */
 @FhirBackboneType({ path: 'MedicationKnowledge.storageGuideline' })
 export class MedicationKnowledgeStorageGuideline extends BackboneElement {
+  /**
+   * Creates a MedicationKnowledgeStorageGuideline.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationKnowledgeStorageGuideline>) {
     super(init);
   }
@@ -324,6 +384,11 @@ export class MedicationKnowledgeStorageGuideline extends BackboneElement {
 /** Specifies if changes are allowed when dispensing a medication from a regulatory perspective */
 @FhirBackboneType({ path: 'MedicationKnowledge.regulatory.substitution' })
 export class MedicationKnowledgeRegulatorySubstitution extends BackboneElement {
+  /**
+   * Creates a MedicationKnowledgeRegulatorySubstitution.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationKnowledgeRegulatorySubstitution>) {
     super(init);
   }
@@ -341,6 +406,11 @@ export class MedicationKnowledgeRegulatorySubstitution extends BackboneElement {
 /** The maximum number of units of the medication that can be dispensed in a period */
 @FhirBackboneType({ path: 'MedicationKnowledge.regulatory.maxDispense' })
 export class MedicationKnowledgeRegulatoryMaxDispense extends BackboneElement {
+  /**
+   * Creates a MedicationKnowledgeRegulatoryMaxDispense.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationKnowledgeRegulatoryMaxDispense>) {
     super(init);
   }
@@ -357,6 +427,11 @@ export class MedicationKnowledgeRegulatoryMaxDispense extends BackboneElement {
 /** Regulatory information about a medication */
 @FhirBackboneType({ path: 'MedicationKnowledge.regulatory' })
 export class MedicationKnowledgeRegulatory extends BackboneElement {
+  /**
+   * Creates a MedicationKnowledgeRegulatory.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationKnowledgeRegulatory>) {
     super(init);
   }
@@ -381,6 +456,11 @@ export class MedicationKnowledgeRegulatory extends BackboneElement {
 /** Active or inactive ingredient */
 @FhirBackboneType({ path: 'MedicationKnowledge.definitional.ingredient' })
 export class MedicationKnowledgeDefinitionalIngredient extends BackboneElement {
+  /**
+   * Creates a MedicationKnowledgeDefinitionalIngredient.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationKnowledgeDefinitionalIngredient>) {
     super(init);
   }
@@ -444,6 +524,11 @@ export class MedicationKnowledgeDefinitionalIngredient extends BackboneElement {
   path: 'MedicationKnowledge.definitional.drugCharacteristic',
 })
 export class MedicationKnowledgeDefinitionalDrugCharacteristic extends BackboneElement {
+  /**
+   * Creates a MedicationKnowledgeDefinitionalDrugCharacteristic.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<MedicationKnowledgeDefinitionalDrugCharacteristic>,
   ) {
@@ -487,6 +572,11 @@ export class MedicationKnowledgeDefinitionalDrugCharacteristic extends BackboneE
 /** Minimal definition information about the medication */
 @FhirBackboneType({ path: 'MedicationKnowledge.definitional' })
 export class MedicationKnowledgeDefinitional extends BackboneElement {
+  /**
+   * Creates a MedicationKnowledgeDefinitional.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationKnowledgeDefinitional>) {
     super(init);
   }
@@ -541,8 +631,14 @@ export class MedicationKnowledgeDefinitional extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/MedicationKnowledge',
 })
 export class MedicationKnowledge extends DomainResource {
+  /** Always 'MedicationKnowledge', set by the constructor */
   declare readonly resourceType: 'MedicationKnowledge';
 
+  /**
+   * Creates a MedicationKnowledge.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationKnowledge>) {
     super(init);
   }

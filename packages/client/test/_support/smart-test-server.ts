@@ -22,12 +22,12 @@ const b64urlDecode = (s: string) =>
 
 export class SmartTestServer {
   baseUrl = '';
-  /** Clients of backend services: id -> public JWK and its algorithm */
+  /** Clients of backend services by id: the public JWK and its algorithm */
   readonly backendClients = new Map<
     string,
     { jwk: JsonWebKey; alg: 'RS384' | 'ES384' }
   >();
-  /** Clients of app launch: id -> secret (undefined: a public client) */
+  /** Clients of app launch by id: the secret (undefined: a public client) */
   readonly appClients = new Map<string, string | undefined>();
   readonly tokenRequests: {
     headers: http.IncomingHttpHeaders;

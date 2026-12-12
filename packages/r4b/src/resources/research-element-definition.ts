@@ -30,6 +30,11 @@ import { DomainResource } from './domain-resource.js';
 /** What defines the members of the research element */
 @FhirBackboneType({ path: 'ResearchElementDefinition.characteristic' })
 export class ResearchElementDefinitionCharacteristic extends BackboneElement {
+  /**
+   * Creates a ResearchElementDefinitionCharacteristic.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ResearchElementDefinitionCharacteristic>) {
     super(init);
   }
@@ -179,8 +184,14 @@ export class ResearchElementDefinitionCharacteristic extends BackboneElement {
     "name.exists() implies name.matches('[A-Z]([A-Za-z0-9_]){0,254}')",
 })
 export class ResearchElementDefinition extends DomainResource {
+  /** Always 'ResearchElementDefinition', set by the constructor */
   declare readonly resourceType: 'ResearchElementDefinition';
 
+  /**
+   * Creates a ResearchElementDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ResearchElementDefinition>) {
     super(init);
   }

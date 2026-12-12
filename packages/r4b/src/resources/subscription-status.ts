@@ -19,6 +19,11 @@ import { DomainResource } from './domain-resource.js';
 /** Detailed information about any events relevant to this notification */
 @FhirBackboneType({ path: 'SubscriptionStatus.notificationEvent' })
 export class SubscriptionStatusNotificationEvent extends BackboneElement {
+  /**
+   * Creates a SubscriptionStatusNotificationEvent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubscriptionStatusNotificationEvent>) {
     super(init);
   }
@@ -54,8 +59,14 @@ export class SubscriptionStatusNotificationEvent extends BackboneElement {
     "type = 'event-notification' implies (notificationEvent.exists() and notificationEvent.first().exists())",
 })
 export class SubscriptionStatus extends DomainResource {
+  /** Always 'SubscriptionStatus', set by the constructor */
   declare readonly resourceType: 'SubscriptionStatus';
 
+  /**
+   * Creates a SubscriptionStatus.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubscriptionStatus>) {
     super(init);
   }

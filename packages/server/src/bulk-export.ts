@@ -1,4 +1,4 @@
-/**
+/*
  * Bulk Data export (FHIR Bulk Data Access IG 2.0): `$export` of the whole
  * server, of the patients, or of a group's patients, as NDJSON files. A
  * kick-off answers 202 with a status URL; the export runs in the server's
@@ -34,21 +34,29 @@ export interface ExportStorage {
   url?(jobId: string, file: string): Promise<string>;
 }
 
+/** A file of an export being written */
 export interface ExportWriter {
+  /** Writes one line (a resource); the line break is added */
   write(line: string): Promise<void>;
+  /** Ends the file */
   close(): Promise<void>;
 }
 
 /** A file of an export, as the manifest lists it */
 export interface ExportFile {
+  /** The resource type of its lines */
   type: string;
+  /** Its name in the storage: 'Observation-1.ndjson' */
   file: string;
+  /** How many resources it has */
   count: number;
 }
 
 /** An export: what it was asked for, and where it stands */
 export interface ExportJob {
+  /** The id of the export, in its status URL */
   id: string;
+  /** Where it stands */
   status: 'in-progress' | 'completed' | 'failed';
   /** The kick-off request's URL */
   request: string;
@@ -56,6 +64,7 @@ export interface ExportJob {
   owner?: string;
   /** Resources changed after it are not in the export */
   transactionTime: string;
+  /** What is exported: the whole server, the patients, or a group's patients */
   level: 'system' | 'patient' | 'group';
   /** The group of a group export */
   group?: string;
@@ -73,6 +82,7 @@ export interface ExportJob {
   associated?: 'latest' | 'relevant';
   /** The type being exported: 'Observation (3 of 5)' */
   progress?: string;
+  /** The files of the resources exported */
   output: ExportFile[];
   /** Files of OperationOutcomes: types left out, and why */
   error: ExportFile[];
@@ -89,13 +99,17 @@ export interface ExportJob {
 
 /** Where exports are kept between the kick-off and their files' deletion */
 export interface ExportJobStore {
+  /** An export by id; undefined when there is none */
   get(id: string): Promise<ExportJob | undefined>;
+  /** Keeps an export, new or changed */
   put(job: ExportJob): Promise<void>;
+  /** Forgets an export */
   delete(id: string): Promise<void>;
   /** Every export, to delete those whose files are past `keep` */
   list(): Promise<ExportJob[]>;
 }
 
+/** The options of Bulk Data export */
 export interface BulkExportOptions {
   /** Where the files are written */
   storage: ExportStorage;
@@ -230,7 +244,12 @@ export class BulkExport {
   private readonly _jobs: ExportJobStore;
   private readonly _running = new Map<string, Running>();
 
+  /**
+   * @param options - Where the files and the exports are kept, and the limits
+   * @param _host - What the export asks of the server it runs in
+   */
   constructor(
+    /** The options it was made with */
     readonly options: BulkExportOptions,
     private readonly _host: ExportHost,
   ) {
@@ -1015,19 +1034,23 @@ function ownerOf(principal: FhirPrincipal | undefined): string | undefined {
 export class MemoryExportJobStore implements ExportJobStore {
   private readonly _jobs = new Map<string, ExportJob>();
 
+  /** A copy of an export; undefined when there is none */
   async get(id: string) {
     const job = this._jobs.get(id);
     return job && structuredClone(job);
   }
 
+  /** Keeps a copy of an export */
   async put(job: ExportJob) {
     this._jobs.set(job.id, structuredClone(job));
   }
 
+  /** Forgets an export */
   async delete(id: string) {
     this._jobs.delete(id);
   }
 
+  /** Copies of every export */
   async list() {
     return [...this._jobs.values()].map(j => structuredClone(j));
   }
@@ -1037,6 +1060,7 @@ export class MemoryExportJobStore implements ExportJobStore {
 export class MemoryExportStorage implements ExportStorage {
   private readonly _files = new Map<string, Map<string, string[]>>();
 
+  /** A file to write, in memory */
   async create(jobId: string, file: string): Promise<ExportWriter> {
     const lines: string[] = [];
     let files = this._files.get(jobId);
@@ -1048,6 +1072,7 @@ export class MemoryExportStorage implements ExportStorage {
     };
   }
 
+  /** A file written, as a stream of its lines; undefined when there is none */
   async read(jobId: string, file: string) {
     const lines = this._files.get(jobId)?.get(file);
     if (!lines) return;
@@ -1055,6 +1080,7 @@ export class MemoryExportStorage implements ExportStorage {
     return new Response(text).body!;
   }
 
+  /** Deletes every file of an export */
   async delete(jobId: string) {
     this._files.delete(jobId);
   }
@@ -1067,8 +1093,18 @@ export class MemoryExportStorage implements ExportStorage {
 
 /** Files in a folder of the file system: a folder an export */
 export class FileExportStorage implements ExportStorage {
-  constructor(readonly dir: string) {}
+  /** @param dir - The folder that holds a folder for each export */
+  constructor(
+    /** The folder that holds a folder for each export */
+    readonly dir: string,
+  ) {}
 
+  /**
+   * A file to write, in the export's folder (made when needed).
+   *
+   * @throws FhirServerError(404) for a job id or file name that is not one
+   *   segment of a path
+   */
   async create(jobId: string, file: string): Promise<ExportWriter> {
     const folder = join(this.dir, safe(jobId));
     await mkdir(folder, { recursive: true });
@@ -1089,6 +1125,12 @@ export class FileExportStorage implements ExportStorage {
     };
   }
 
+  /**
+   * A file written, as a stream; undefined when there is none.
+   *
+   * @throws FhirServerError(404) for a job id or file name that is not one
+   *   segment of a path
+   */
   async read(jobId: string, file: string) {
     const path = join(this.dir, safe(jobId), safe(file));
     const stream = createReadStream(path);
@@ -1103,6 +1145,7 @@ export class FileExportStorage implements ExportStorage {
     return Readable.toWeb(stream) as ReadableStream<Uint8Array>;
   }
 
+  /** Deletes the export's folder */
   async delete(jobId: string) {
     await rm(join(this.dir, safe(jobId)), { recursive: true, force: true });
   }

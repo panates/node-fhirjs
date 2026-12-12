@@ -26,6 +26,11 @@ import { DomainResource } from './domain-resource.js';
 /** Another Implementation guide this depends on */
 @FhirBackboneType({ path: 'ImplementationGuide.dependsOn' })
 export class ImplementationGuideDependsOn extends BackboneElement {
+  /**
+   * Creates an ImplementationGuideDependsOn.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImplementationGuideDependsOn>) {
     super(init);
   }
@@ -59,6 +64,11 @@ export class ImplementationGuideDependsOn extends BackboneElement {
 /** Profiles that apply globally */
 @FhirBackboneType({ path: 'ImplementationGuide.global' })
 export class ImplementationGuideGlobal extends BackboneElement {
+  /**
+   * Creates an ImplementationGuideGlobal.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImplementationGuideGlobal>) {
     super(init);
   }
@@ -90,6 +100,11 @@ export class ImplementationGuideGlobal extends BackboneElement {
 /** Grouping used to present related resources in the IG */
 @FhirBackboneType({ path: 'ImplementationGuide.definition.grouping' })
 export class ImplementationGuideDefinitionGrouping extends BackboneElement {
+  /**
+   * Creates an ImplementationGuideDefinitionGrouping.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImplementationGuideDefinitionGrouping>) {
     super(init);
   }
@@ -108,6 +123,11 @@ export class ImplementationGuideDefinitionGrouping extends BackboneElement {
 /** Resource in the implementation guide */
 @FhirBackboneType({ path: 'ImplementationGuide.definition.resource' })
 export class ImplementationGuideDefinitionResource extends BackboneElement {
+  /**
+   * Creates an ImplementationGuideDefinitionResource.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImplementationGuideDefinitionResource>) {
     super(init);
   }
@@ -167,6 +187,11 @@ export class ImplementationGuideDefinitionResource extends BackboneElement {
   expression: "generation='generated' implies source.empty()",
 })
 export class ImplementationGuideDefinitionPage extends BackboneElement {
+  /**
+   * Creates an ImplementationGuideDefinitionPage.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImplementationGuideDefinitionPage>) {
     super(init);
   }
@@ -216,6 +241,11 @@ export class ImplementationGuideDefinitionPage extends BackboneElement {
 /** Defines how IG is built by tools */
 @FhirBackboneType({ path: 'ImplementationGuide.definition.parameter' })
 export class ImplementationGuideDefinitionParameter extends BackboneElement {
+  /**
+   * Creates an ImplementationGuideDefinitionParameter.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImplementationGuideDefinitionParameter>) {
     super(init);
   }
@@ -240,6 +270,11 @@ export class ImplementationGuideDefinitionParameter extends BackboneElement {
 /** A template for building resources */
 @FhirBackboneType({ path: 'ImplementationGuide.definition.template' })
 export class ImplementationGuideDefinitionTemplate extends BackboneElement {
+  /**
+   * Creates an ImplementationGuideDefinitionTemplate.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImplementationGuideDefinitionTemplate>) {
     super(init);
   }
@@ -270,6 +305,11 @@ export class ImplementationGuideDefinitionTemplate extends BackboneElement {
   expression: 'resource.groupingId.all(%context.grouping.id contains $this)',
 })
 export class ImplementationGuideDefinition extends BackboneElement {
+  /**
+   * Creates an ImplementationGuideDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImplementationGuideDefinition>) {
     super(init);
   }
@@ -298,6 +338,11 @@ export class ImplementationGuideDefinition extends BackboneElement {
 /** Resource in the implementation guide */
 @FhirBackboneType({ path: 'ImplementationGuide.manifest.resource' })
 export class ImplementationGuideManifestResource extends BackboneElement {
+  /**
+   * Creates an ImplementationGuideManifestResource.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImplementationGuideManifestResource>) {
     super(init);
   }
@@ -334,6 +379,11 @@ export class ImplementationGuideManifestResource extends BackboneElement {
 /** HTML page within the parent IG */
 @FhirBackboneType({ path: 'ImplementationGuide.manifest.page' })
 export class ImplementationGuideManifestPage extends BackboneElement {
+  /**
+   * Creates an ImplementationGuideManifestPage.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImplementationGuideManifestPage>) {
     super(init);
   }
@@ -357,6 +407,11 @@ export class ImplementationGuideManifestPage extends BackboneElement {
 /** Information about an assembled IG */
 @FhirBackboneType({ path: 'ImplementationGuide.manifest' })
 export class ImplementationGuideManifest extends BackboneElement {
+  /**
+   * Creates an ImplementationGuideManifest.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImplementationGuideManifest>) {
     super(init);
   }
@@ -411,8 +466,14 @@ export class ImplementationGuideManifest extends BackboneElement {
     'definition.resource.fhirVersion.all(%context.fhirVersion contains $this)',
 })
 export class ImplementationGuide extends DomainResource {
+  /** Always 'ImplementationGuide', set by the constructor */
   declare readonly resourceType: 'ImplementationGuide';
 
+  /**
+   * Creates an ImplementationGuide.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ImplementationGuide>) {
     super(init);
   }

@@ -17,6 +17,11 @@ import { DomainResource } from './domain-resource.js';
 /** Participant in creation of this Invoice */
 @FhirBackboneType({ path: 'Invoice.participant' })
 export class InvoiceParticipant extends BackboneElement {
+  /**
+   * Creates an InvoiceParticipant.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<InvoiceParticipant>) {
     super(init);
   }
@@ -44,6 +49,11 @@ export class InvoiceParticipant extends BackboneElement {
 /** Components of total line item price */
 @FhirBackboneType({ path: 'Invoice.lineItem.priceComponent' })
 export class InvoiceLineItemPriceComponent extends BackboneElement {
+  /**
+   * Creates an InvoiceLineItemPriceComponent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<InvoiceLineItemPriceComponent>) {
     super(init);
   }
@@ -77,6 +87,11 @@ export class InvoiceLineItemPriceComponent extends BackboneElement {
 /** Line items of this Invoice */
 @FhirBackboneType({ path: 'Invoice.lineItem' })
 export class InvoiceLineItem extends BackboneElement {
+  /**
+   * Creates an InvoiceLineItem.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<InvoiceLineItem>) {
     super(init);
   }
@@ -107,8 +122,14 @@ export class InvoiceLineItem extends BackboneElement {
 /** Invoice containing collected ChargeItems from an Account with calculated individual and total price for Billing purpose. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Invoice' })
 export class Invoice extends DomainResource {
+  /** Always 'Invoice', set by the constructor */
   declare readonly resourceType: 'Invoice';
 
+  /**
+   * Creates an Invoice.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Invoice>) {
     super(init);
   }

@@ -21,6 +21,11 @@ import { DomainResource } from './domain-resource.js';
 /** First fill details */
 @FhirBackboneType({ path: 'MedicationRequest.dispenseRequest.initialFill' })
 export class MedicationRequestDispenseRequestInitialFill extends BackboneElement {
+  /**
+   * Creates a MedicationRequestDispenseRequestInitialFill.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationRequestDispenseRequestInitialFill>) {
     super(init);
   }
@@ -37,6 +42,11 @@ export class MedicationRequestDispenseRequestInitialFill extends BackboneElement
 /** Medication supply authorization */
 @FhirBackboneType({ path: 'MedicationRequest.dispenseRequest' })
 export class MedicationRequestDispenseRequest extends BackboneElement {
+  /**
+   * Creates a MedicationRequestDispenseRequest.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationRequestDispenseRequest>) {
     super(init);
   }
@@ -74,6 +84,11 @@ export class MedicationRequestDispenseRequest extends BackboneElement {
 /** Any restrictions on medication substitution */
 @FhirBackboneType({ path: 'MedicationRequest.substitution' })
 export class MedicationRequestSubstitution extends BackboneElement {
+  /**
+   * Creates a MedicationRequestSubstitution.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationRequestSubstitution>) {
     super(init);
   }
@@ -122,8 +137,14 @@ export class MedicationRequestSubstitution extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/MedicationRequest',
 })
 export class MedicationRequest extends DomainResource {
+  /** Always 'MedicationRequest', set by the constructor */
   declare readonly resourceType: 'MedicationRequest';
 
+  /**
+   * Creates a MedicationRequest.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationRequest>) {
     super(init);
   }

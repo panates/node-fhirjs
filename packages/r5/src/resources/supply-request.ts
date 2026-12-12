@@ -17,6 +17,11 @@ import { DomainResource } from './domain-resource.js';
 /** Ordered item details */
 @FhirBackboneType({ path: 'SupplyRequest.parameter' })
 export class SupplyRequestParameter extends BackboneElement {
+  /**
+   * Creates a SupplyRequestParameter.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SupplyRequestParameter>) {
     super(init);
   }
@@ -46,8 +51,14 @@ export class SupplyRequestParameter extends BackboneElement {
 /** A record of a non-patient specific request for a medication, substance, device, certain types of biologically derived product, and nutrition product used in the healthcare setting. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/SupplyRequest' })
 export class SupplyRequest extends DomainResource {
+  /** Always 'SupplyRequest', set by the constructor */
   declare readonly resourceType: 'SupplyRequest';
 
+  /**
+   * Creates a SupplyRequest.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SupplyRequest>) {
     super(init);
   }

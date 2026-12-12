@@ -14,6 +14,11 @@ import { DomainResource } from './domain-resource.js';
 /** Times the Service Site is available */
 @FhirBackboneType({ path: 'PractitionerRole.availableTime' })
 export class PractitionerRoleAvailableTime extends BackboneElement {
+  /**
+   * Creates a PractitionerRoleAvailableTime.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PractitionerRoleAvailableTime>) {
     super(init);
   }
@@ -49,6 +54,11 @@ export class PractitionerRoleAvailableTime extends BackboneElement {
 /** Not available during this time due to provided reason */
 @FhirBackboneType({ path: 'PractitionerRole.notAvailable' })
 export class PractitionerRoleNotAvailable extends BackboneElement {
+  /**
+   * Creates a PractitionerRoleNotAvailable.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PractitionerRoleNotAvailable>) {
     super(init);
   }
@@ -68,8 +78,14 @@ export class PractitionerRoleNotAvailable extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/PractitionerRole',
 })
 export class PractitionerRole extends DomainResource {
+  /** Always 'PractitionerRole', set by the constructor */
   declare readonly resourceType: 'PractitionerRole';
 
+  /**
+   * Creates a PractitionerRole.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PractitionerRole>) {
     super(init);
   }

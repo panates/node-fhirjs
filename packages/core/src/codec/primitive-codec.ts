@@ -124,14 +124,21 @@ export function isBase64(s: string): boolean {
   return n > 0 && n % 4 === 0;
 }
 
-/** Unicode spaces JavaScript's \s takes and XML Schema's does not */
+/** Unicode spaces JavaScript's `\s` takes and XML Schema's does not */
 const NON_XSD_SPACES =
   '\\u000B\\u000C\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF';
 
 /**
- * The specification's regexes follow XML Schema, where \s is only space, tab,
- * CR and LF. In JavaScript \s also takes other Unicode spaces (U+00A0 ...),
- * so a value starting with a no-break space would fail [ \r\n\t\S]+.
+ * A regex of the specification (XML Schema syntax) as JavaScript regex
+ * source: `\s` matches only space, tab, CR and LF, and `\S` everything else,
+ * as in XML Schema.
+ *
+ * @param src - The regex as the specification writes it
+ * @returns The source of the same regex for `new RegExp()`
+ */
+/*
+ * In JavaScript \s also takes other Unicode spaces (U+00A0 ...), so a value
+ * starting with a no-break space would fail [ \r\n\t\S]+.
  */
 export function xsdToJsRegex(src: string): string {
   let out = '';

@@ -30,31 +30,43 @@ const BINDING_RANK: Record<FhirBindingStrength, number> = {
 
 /** A property that is an extension entry on the wire */
 export interface FhirExtensionInfo {
+  /** The property holding it */
   property: string;
   /** Absolute, or relative ('code') for a part of a complex extension */
   url: string;
+  /** Least number of entries */
   min: number;
+  /** Most number of entries; Infinity for '*' */
   max: number;
+  /** The property holds an array (max above 1) */
   isArray: boolean;
   /** In modifierExtension */
   modifier: boolean;
-  /** Its definition class (@FhirExtensionType), when it has one */
+  /** Its definition class (`@FhirExtensionType`), when it has one */
   definition?: FhirTypeInfo;
   /** A complex extension: its value is an instance of the definition */
   complex: boolean;
   /** A simple one: the type of its value[x] */
   valueType?: string;
+  /** The value set its value is bound to */
   binding?: FhirBindingOptions;
 }
 
 /** A property that is one slice of a repeating element */
 export interface FhirSliceInfo {
+  /** The property holding it */
   property: string;
+  /** The slice's name in the profile */
   name: string;
+  /** The sliced element */
   element: FhirElementInfo;
+  /** Least number of items */
   min: number;
+  /** Most number of items; Infinity for '*' */
   max: number;
+  /** The property holds an array (max above 1) */
   isArray: boolean;
+  /** What an item of the slice has: an item matches when it has every value */
   pattern: unknown;
   /** Type of the items */
   itemType: string;
@@ -72,26 +84,49 @@ export interface FhirElementTypeInfo {
   key: string;
   /** The property holding it */
   property: string;
+  /** Allowed target resources of a Reference or canonical */
   targets?: string[];
 }
 
 /** An element of a type, built from its decorated properties */
 export class FhirElementInfo {
+  /** The element is an array in JSON (it repeats) */
   readonly isArray: boolean;
+  /** Its allowed types: one, or one per JSON key for a choice */
   readonly types: FhirElementTypeInfo[] = [];
+  /** Least number of values */
   readonly min: number;
+  /** Most number of values; Infinity for '*' */
   readonly max: number;
+  /** The value set the element is bound to */
   readonly binding?: FhirBindingOptions;
+  /** Part of the summary view */
   readonly summary: boolean;
+  /** Changes the meaning of the resource */
   readonly modifier: boolean;
+  /** A profile marks it must-support */
   readonly mustSupport: boolean;
+  /** A primitive that cannot carry an id or extensions (no `_x` key) */
   readonly noExtension: boolean;
+  /** The value the element must have exactly */
   readonly fixed?: unknown;
+  /** Values the element must have, at least */
   readonly pattern?: unknown;
+  /** What the element is, in words */
   readonly description?: string;
+  /** The invariants of the element */
   readonly constraints: FhirConstraintOptions[] = [];
 
+  /**
+   * Builds an element from its options. The model builds elements; you
+   * read them from `FhirTypeInfo.elements`.
+   *
+   * @param owner - The type the element belongs to
+   * @param name - 'name', or 'deceased[x]' for a choice
+   * @param options - The element's options, as `@FhirElement` takes them
+   */
   constructor(
+    /** The type the element belongs to */
     readonly owner: FhirTypeInfo,
     /** 'name', or 'deceased[x]' for a choice */
     readonly name: string,
@@ -116,11 +151,17 @@ export class FhirElementInfo {
     return this.owner.path + '.' + this.name;
   }
 
+  /** Whether the element is a choice: its name ends with [x] */
   get isChoice(): boolean {
     return this.name.endsWith('[x]');
   }
 
-  /** The definition of one of its types (the first by default) */
+  /**
+   * The definition of one of its types (the first by default)
+   *
+   * @param index - Position in `types`
+   * @throws RangeError when the element has no type at `index`
+   */
   getType(index = 0): FhirTypeInfo {
     const t = this.types[index];
     if (!t) throw new RangeError(`${this.path} has no type #${index}`);
@@ -130,14 +171,23 @@ export class FhirElementInfo {
 
 /** A type of the model: its kind, base and elements (own and inherited) */
 export class FhirTypeInfo {
+  /** The kind of type */
   readonly kind: FhirTypeKind;
+  /** The type's name: 'Patient', 'PatientContact' */
   readonly name: string;
+  /** Canonical URL of the StructureDefinition, profile or extension */
   readonly url?: string;
+  /** An abstract type */
   readonly abstract: boolean;
+  /** What the type is, in words */
   readonly description?: string;
+  /** For a primitive type: the regex of its value */
   readonly regex?: string;
+  /** For a primitive type: how a value is written in JSON */
   readonly json?: 'string' | 'number' | 'boolean';
+  /** The type it extends, if any */
   readonly base?: FhirTypeInfo;
+  /** The type's own invariants (a base's are on the base) */
   readonly constraints: FhirConstraintOptions[];
   /** By element name ('deceased[x]'), own and inherited, base first */
   readonly elements = new Map<string, FhirElementInfo>();
@@ -155,8 +205,22 @@ export class FhirTypeInfo {
   readonly dataSlices: FhirDataSlicing[] = [];
   private readonly _path?: string;
 
+  /**
+   * Builds a type from the metadata of its class. The model builds types;
+   * you get them from `FhirModel.getType()`.
+   *
+   * @param model - The model the type belongs to
+   * @param ctor - The class of its instances
+   * @param meta - What the decorators stored on the class
+   * @param base - The type it is built on, for a type without its own class
+   * @throws TypeError when the declaration is not valid: a profile that does
+   *   not extend a FHIR type or has no url, an element with no type, a
+   *   profile that loosens its base, a bad extension or slice property
+   */
   constructor(
+    /** The model the type belongs to */
     readonly model: FhirModel,
+    /** The class of its instances */
     readonly ctor: Function,
     meta: FhirTypeMetadata,
     /** The type it is built on, for a type without its own class */
@@ -332,7 +396,7 @@ export class FhirTypeInfo {
   }
 
   /**
-   * A profile's @FhirElement on an inherited element: merges over it, and
+   * A profile's `@FhirElement` on an inherited element: merges over it, and
    * may only tighten it
    */
   private _constrain(property: string, options: FhirElementOptions): void {
@@ -413,6 +477,7 @@ export class FhirTypeInfo {
     return this.elements.get(nameOrKey) || this.keys.get(nameOrKey);
   }
 
+  /** Whether the type is the named type or extends it */
   isA(name: string): boolean {
     for (let t: FhirTypeInfo | undefined = this; t; t = t.base)
       if (t.name === name) return true;
@@ -425,7 +490,7 @@ export class FhirTypeInfo {
   }
 }
 
-/** 'Patient.contact' -> 'PatientContact' */
+/** `'Patient.contact'` to `'PatientContact'` */
 function pathToName(path: string): string {
   return path
     .split('.')
@@ -464,12 +529,21 @@ export class FhirModel {
   private _compartments: Record<string, Record<string, string[]>> = {};
   private _warnings: string[] = [];
 
+  /**
+   * Creates a model of one FHIR version from its decorated classes.
+   *
+   * @param fhirVersion - The FHIR version: '4.0.1'
+   * @param classes - The decorated classes of the version
+   * @param options - Value sets, search parameters and compartments of the
+   *   version
+   * @throws TypeError when a class is not a decorated FHIR type
+   */
   constructor(
     /** '4.0.1' */
     readonly fhirVersion: string,
     classes: Iterable<Function>,
     options?: {
-      /** Codes of value sets by canonical URL: code system -> codes */
+      /** Codes of value sets: by canonical URL, by code system, the codes */
       valueSets?: Record<string, Record<string, string[]>>;
       /** The search parameters of the version */
       searchParameters?: Iterable<FhirSearchParameter>;
@@ -486,7 +560,7 @@ export class FhirModel {
 
   /**
    * The search parameters that put a resource of a type in a compartment
-   * ('Patient', 'Observation' -> ['subject', 'performer']); undefined when
+   * (`'Patient', 'Observation'` gives `['subject', 'performer']`); undefined when
    * the type is not in the compartment. The compartment's own type is in it
    * by its id too (a Patient is in its own Patient compartment).
    */
@@ -535,7 +609,7 @@ export class FhirModel {
     return this.searchParameters(type).get(code);
   }
 
-  /** Adds or replaces value sets: canonical URL -> code system -> codes */
+  /** Adds or replaces value sets: by canonical URL, by code system, the codes */
   addValueSets(data: Record<string, Record<string, string[]>>): void {
     for (const [url, entries] of Object.entries(data)) {
       this._valueSetData.set(url, entries);
@@ -599,7 +673,11 @@ export class FhirModel {
     return codes;
   }
 
-  /** Registers a decorated class; a later class of the same name replaces it */
+  /**
+   * Registers a decorated class; a later class of the same name replaces it
+   *
+   * @throws TypeError when the class is not a decorated FHIR type
+   */
   addClass(ctor: Function): void {
     const meta = getOwnTypeMetadata(ctor);
     if (!meta?.kind) throw new TypeError(`${ctor.name} is not a FHIR type`);
@@ -611,8 +689,9 @@ export class FhirModel {
   }
 
   /**
-   * A new model with this one's classes and value sets, and the given
-   * classes (profiles, extension definitions, replacements) added
+   * A new model with this one's classes, value sets, loaded packages, search
+   * parameters and compartments, and the given classes (profiles, extension
+   * definitions, replacements) added. This model is not changed.
    */
   extend(classes: Iterable<Function>): FhirModel {
     const model = new FhirModel(this.fhirVersion, this._ctors.values());
@@ -772,6 +851,10 @@ export class FhirModel {
     return this.hasType(ctor) ? this.getType(ctor) : undefined;
   }
 
+  /**
+   * Whether the model has a type: by name, or by class (the class registered
+   * under its type's name)
+   */
   hasType(nameOrCtor: string | Function): boolean {
     return typeof nameOrCtor === 'string'
       ? this._ctors.has(nameOrCtor) || this._defs.has(nameOrCtor)
@@ -779,6 +862,13 @@ export class FhirModel {
           this._ctors.get(this._nameOf(nameOrCtor)) === nameOrCtor;
   }
 
+  /**
+   * A type by name or by class. A decorated class the model does not have is
+   * registered first.
+   *
+   * @throws TypeError when the name is unknown, or the class is not a
+   *   decorated FHIR type
+   */
   getType(nameOrCtor: string | Function): FhirTypeInfo {
     if (typeof nameOrCtor === 'string') {
       const def = this._defs.get(nameOrCtor);
@@ -799,7 +889,10 @@ export class FhirModel {
     return info;
   }
 
-  /** Names of every registered type */
+  /**
+   * Names of the types registered by class (profiles read from a package are
+   * not listed)
+   */
   typeNames(): IterableIterator<string> {
     return this._ctors.keys();
   }
@@ -831,7 +924,12 @@ export class FhirValueSet {
   private readonly _bySystem = new Map<string, Set<string>>();
   private readonly _all = new Set<string>();
 
+  /**
+   * @param url - Canonical URL of the value set
+   * @param entries - Its codes, by code system
+   */
   constructor(
+    /** Canonical URL of the value set */
     readonly url: string,
     entries: Record<string, string[]>,
   ) {
@@ -858,7 +956,9 @@ export class FhirValueSet {
 export interface FhirPackageReport {
   /** 'hl7.fhir.us.core#6.1.0' */
   package: string;
+  /** Profiles of the package loaded */
   profiles: number;
+  /** Extension definitions of the package loaded */
   extensions: number;
   /** SearchParameter resources of the package added to the model */
   searchParameters: number;
@@ -869,5 +969,6 @@ export interface FhirPackageReport {
    * package not loaded): those bindings are not checked
    */
   valueSetsNotListed: string[];
+  /** What could not be loaded, and why */
   warnings: string[];
 }

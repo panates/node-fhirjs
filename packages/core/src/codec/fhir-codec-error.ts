@@ -3,7 +3,13 @@ import type { FhirIssue } from './types.js';
 
 /** A codec failed: its issues, in the form of OperationOutcome.issue */
 export class FhirCodecError extends Error {
-  constructor(readonly issues: FhirIssue[]) {
+  /**
+   * @param issues - The issues found; the message names the first three
+   */
+  constructor(
+    /** The issues found */
+    readonly issues: FhirIssue[],
+  ) {
     super(
       issues.length === 1
         ? `${issues[0].expression}: ${issues[0].diagnostics}`

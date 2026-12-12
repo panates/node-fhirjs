@@ -8,6 +8,11 @@ import { Element } from './element.js';
 /** Base StructureDefinition for Contributor Type: A contributor to the content of a knowledge asset, including authors, editors, reviewers, and endorsers. */
 @FhirComplexType({ url: 'http://hl7.org/fhir/StructureDefinition/Contributor' })
 export class Contributor extends Element {
+  /**
+   * Creates a Contributor.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Contributor>) {
     super(init);
   }

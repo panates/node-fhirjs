@@ -26,8 +26,14 @@ import { DomainResource } from './domain-resource.js';
     "name.exists() implies name.matches('^[A-Z]([A-Za-z0-9_]){1,254}$')",
 })
 export class ActorDefinition extends DomainResource {
+  /** Always 'ActorDefinition', set by the constructor */
   declare readonly resourceType: 'ActorDefinition';
 
+  /**
+   * Creates an ActorDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ActorDefinition>) {
     super(init);
   }

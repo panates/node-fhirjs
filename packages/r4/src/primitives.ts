@@ -112,7 +112,7 @@ export class MarkdownType {}
 })
 export class OidType {}
 
-/** Base StructureDefinition for positiveInt type: An integer with a value that is positive (e.g. >0) */
+/** Base StructureDefinition for positiveInt type: An integer with a value that is positive (e.g. \>0) */
 @FhirPrimitiveType({
   name: 'positiveInt',
   url: 'http://hl7.org/fhir/StructureDefinition/positiveInt',
@@ -139,7 +139,7 @@ export class StringType {}
 })
 export class TimeType {}
 
-/** Base StructureDefinition for unsignedInt type: An integer with a value that is not negative (e.g. >= 0) */
+/** Base StructureDefinition for unsignedInt type: An integer with a value that is not negative (e.g. \>= 0) */
 @FhirPrimitiveType({
   name: 'unsignedInt',
   url: 'http://hl7.org/fhir/StructureDefinition/unsignedInt',

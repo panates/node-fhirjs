@@ -32,6 +32,11 @@ import { DomainResource } from './domain-resource.js';
   expression: 'name.exists() or uri.exists()',
 })
 export class StructureDefinitionMapping extends BackboneElement {
+  /**
+   * Creates a StructureDefinitionMapping.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<StructureDefinitionMapping>) {
     super(init);
   }
@@ -60,6 +65,11 @@ export class StructureDefinitionMapping extends BackboneElement {
 /** If an extension, where it can be used in instances */
 @FhirBackboneType({ path: 'StructureDefinition.context' })
 export class StructureDefinitionContext extends BackboneElement {
+  /**
+   * Creates a StructureDefinitionContext.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<StructureDefinitionContext>) {
     super(init);
   }
@@ -108,6 +118,11 @@ export class StructureDefinitionContext extends BackboneElement {
   expression: 'element.all(base.exists())',
 })
 export class StructureDefinitionSnapshot extends BackboneElement {
+  /**
+   * Creates a StructureDefinitionSnapshot.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<StructureDefinitionSnapshot>) {
     super(init);
   }
@@ -141,6 +156,11 @@ export class StructureDefinitionSnapshot extends BackboneElement {
     "(%resource.kind = 'logical' or element.first().path.startsWith(%resource.type)) and (element.tail().empty() or element.tail().all(path.startsWith(%resource.differential.element.first().path.replaceMatches('\\\\..*','')&'.')))",
 })
 export class StructureDefinitionDifferential extends BackboneElement {
+  /**
+   * Creates a StructureDefinitionDifferential.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<StructureDefinitionDifferential>) {
     super(init);
   }
@@ -276,8 +296,14 @@ export class StructureDefinitionDifferential extends BackboneElement {
     "(snapshot | differential).element.all(path.contains('.').not() implies sliceName.empty())",
 })
 export class StructureDefinition extends DomainResource {
+  /** Always 'StructureDefinition', set by the constructor */
   declare readonly resourceType: 'StructureDefinition';
 
+  /**
+   * Creates a StructureDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<StructureDefinition>) {
     super(init);
   }

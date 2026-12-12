@@ -11,8 +11,14 @@ import { DomainResource } from './domain-resource.js';
   url: 'http://hl7.org/fhir/StructureDefinition/MedicinalProductUndesirableEffect',
 })
 export class MedicinalProductUndesirableEffect extends DomainResource {
+  /** Always 'MedicinalProductUndesirableEffect', set by the constructor */
   declare readonly resourceType: 'MedicinalProductUndesirableEffect';
 
+  /**
+   * Creates a MedicinalProductUndesirableEffect.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductUndesirableEffect>) {
     super(init);
   }

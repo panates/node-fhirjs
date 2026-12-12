@@ -15,6 +15,11 @@ import { DomainResource } from './domain-resource.js';
 /** Who performed event */
 @FhirBackboneType({ path: 'DeviceDispense.performer' })
 export class DeviceDispensePerformer extends BackboneElement {
+  /**
+   * Creates a DeviceDispensePerformer.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceDispensePerformer>) {
     super(init);
   }
@@ -43,8 +48,14 @@ export class DeviceDispensePerformer extends BackboneElement {
 /** Indicates that a device is to be or has been dispensed for a named person/patient. This includes a description of the product (supply) provided and the instructions for using the device. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/DeviceDispense' })
 export class DeviceDispense extends DomainResource {
+  /** Always 'DeviceDispense', set by the constructor */
   declare readonly resourceType: 'DeviceDispense';
 
+  /**
+   * Creates a DeviceDispense.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DeviceDispense>) {
     super(init);
   }

@@ -1,5 +1,11 @@
 /** An HTTP error from a FHIR server, with the OperationOutcome it sent */
 export class FhirClientError extends Error {
+  /**
+   * @param message - What went wrong
+   * @param status - The HTTP status; 0 when there was no response
+   * @param outcome - The OperationOutcome of the response
+   * @param request - The method and URL of the request
+   */
   constructor(
     message: string,
     /** The HTTP status: 404, 412, 422 ... */

@@ -14,6 +14,11 @@ import { DomainResource } from './domain-resource.js';
 /** Indicates who or what performed an action */
 @FhirBackboneType({ path: 'BiologicallyDerivedProductDispense.performer' })
 export class BiologicallyDerivedProductDispensePerformer extends BackboneElement {
+  /**
+   * Creates a BiologicallyDerivedProductDispensePerformer.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<BiologicallyDerivedProductDispensePerformer>) {
     super(init);
   }
@@ -45,8 +50,14 @@ export class BiologicallyDerivedProductDispensePerformer extends BackboneElement
   url: 'http://hl7.org/fhir/StructureDefinition/BiologicallyDerivedProductDispense',
 })
 export class BiologicallyDerivedProductDispense extends DomainResource {
+  /** Always 'BiologicallyDerivedProductDispense', set by the constructor */
   declare readonly resourceType: 'BiologicallyDerivedProductDispense';
 
+  /**
+   * Creates a BiologicallyDerivedProductDispense.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<BiologicallyDerivedProductDispense>) {
     super(init);
   }

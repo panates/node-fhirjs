@@ -7,24 +7,37 @@
 import type { JwksClient } from './jwks.js';
 import { JwtError } from './jwt-error.js';
 
+/** The header of a JWT */
 export interface JwtHeader {
+  /** The algorithm it is signed with: `RS256`, `ES384` ... */
   alg: string;
+  /** The id of the key it is signed with */
   kid?: string;
+  /** The type of the token: `JWT` ... */
   typ?: string;
+  /** Other header fields */
   [key: string]: unknown;
 }
 
 /** The claims of a JWT: the registered ones, and the rest */
 export interface JwtClaims {
+  /** The issuer */
   iss?: string;
+  /** The subject */
   sub?: string;
+  /** The audience: who the token is for */
   aud?: string | string[];
+  /** When it expires, in seconds since the epoch */
   exp?: number;
+  /** When it becomes valid, in seconds since the epoch */
   nbf?: number;
+  /** When it was issued, in seconds since the epoch */
   iat?: number;
+  /** Other claims */
   [key: string]: unknown;
 }
 
+/** Options of {@link verifyJwt} */
 export interface VerifyJwtOptions {
   /** Where the issuer's keys come from */
   keys: JwksClient;
@@ -87,7 +100,14 @@ const b64urlBytes = (s: string): Uint8Array<ArrayBuffer> => {
 const b64urlJson = (s: string): any =>
   JSON.parse(new TextDecoder().decode(b64urlBytes(s)));
 
-/** A JWT's parts, read but not verified */
+/**
+ * Reads the parts of a JWT without verifying it.
+ *
+ * @param token - The JWT, in compact form
+ * @param name - What the token is called in error messages (default `token`)
+ * @returns Its header and claims, the signed part (`header.claims`) and the signature
+ * @throws `JwtError` with code `malformed` when the token is not a JWS of three parts or cannot be read
+ */
 export function decodeJwt(
   token: string,
   name = 'token',
@@ -119,10 +139,17 @@ export function decodeJwt(
 }
 
 /**
- * Verifies a JWT: its algorithm is one taken, it comes from the issuer
- * expected, it is signed with a key of that issuer, it is for the audience
- * (when given), and it is within its time (exp, nbf, iat). Gives its header
- * and claims; throws JwtError otherwise.
+ * Verifies a JWT. Its algorithm must be one taken, it must come from the
+ * issuer expected and be signed with a key of that issuer, and it must be for
+ * the audience (when given). It must have an exp that has not passed, an nbf
+ * (when it has one) that has passed, and, with `requireIat`, an iat that is
+ * not in the future.
+ *
+ * @param token - The JWT, in compact form
+ * @param options - The keys, the issuer, the audience and the other checks
+ * @returns The header and claims of the token
+ * @throws `JwtError` when the token does not verify (its `code` says why), or
+ *   when the keys cannot be read
  */
 export async function verifyJwt(
   token: string,

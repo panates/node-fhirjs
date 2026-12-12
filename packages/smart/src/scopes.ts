@@ -14,15 +14,18 @@ export type SmartPermission = 'c' | 'r' | 'u' | 'd' | 's';
 export interface SmartScope {
   /** As written: 'patient/Observation.rs?category=laboratory' */
   scope: string;
+  /** Whose data: `patient`, `user` or `system` */
   context: SmartContext;
   /** A resource type, or '*' for every type */
   resourceType: string;
+  /** What the scope allows; a v1 scope as its v2 letters (`read` is `r` and `s`) */
   permissions: ReadonlySet<SmartPermission>;
   /**
    * v2: the query the scope is restricted to ('category=laboratory'),
    * without '?'. A resource is in the scope when it matches it as a search.
    */
   query?: string;
+  /** The SMART version the scope is written in */
   version: 1 | 2;
 }
 
@@ -32,9 +35,12 @@ const V1: Record<string, string> = { read: 'rs', write: 'cud', '*': 'cruds' };
 const ORDER = 'cruds';
 
 /**
- * A scope on resources; undefined for any other scope (openid, fhirUser,
- * launch/patient, offline_access) and for one that is not well formed
- * (v2 letters out of the order c, r, u, d, s).
+ * Parses a scope on resources.
+ *
+ * @param scope - One scope: `patient/Observation.read`, `user/*.rs?category=laboratory`
+ * @returns The scope; undefined for any other scope (openid, fhirUser,
+ *   launch/patient, offline_access) and for one that is not well formed (v2
+ *   letters out of the order c, r, u, d, s)
  */
 export function parseScope(scope: string): SmartScope | undefined {
   const m =
@@ -71,7 +77,12 @@ export function parseScope(scope: string): SmartScope | undefined {
   return s;
 }
 
-/** The scopes on resources of a scope string ('openid patient/*.rs') or list; the others left out */
+/**
+ * Parses the scopes on resources of a scope string or list. Other scopes are
+ * left out.
+ *
+ * @param scopes - A scope string (`'openid patient/*.rs'`) or a list of scopes
+ */
 export function parseScopes(scopes: string | readonly string[]): SmartScope[] {
   const list = typeof scopes === 'string' ? scopes.split(/\s+/) : scopes;
   return list
@@ -81,8 +92,13 @@ export function parseScopes(scopes: string | readonly string[]): SmartScope[] {
 }
 
 /**
- * The scopes that grant a permission on a resource type, in one of the
- * contexts (any, when not given): what an authorizer checks a request with
+ * The scopes that grant a permission on a resource type. An authorizer checks
+ * a request with them.
+ *
+ * @param scopes - The parsed scopes
+ * @param permission - The permission asked for
+ * @param resourceType - The resource type
+ * @param contexts - The contexts taken; any context when not given
  */
 export function grantingScopes(
   scopes: readonly SmartScope[],

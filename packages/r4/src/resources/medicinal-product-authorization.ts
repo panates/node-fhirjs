@@ -14,6 +14,11 @@ import { DomainResource } from './domain-resource.js';
   path: 'MedicinalProductAuthorization.jurisdictionalAuthorization',
 })
 export class MedicinalProductAuthorizationJurisdictionalAuthorization extends BackboneElement {
+  /**
+   * Creates a MedicinalProductAuthorizationJurisdictionalAuthorization.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<MedicinalProductAuthorizationJurisdictionalAuthorization>,
   ) {
@@ -44,6 +49,11 @@ export class MedicinalProductAuthorizationJurisdictionalAuthorization extends Ba
 /** The regulatory procedure for granting or amending a marketing authorization */
 @FhirBackboneType({ path: 'MedicinalProductAuthorization.procedure' })
 export class MedicinalProductAuthorizationProcedure extends BackboneElement {
+  /**
+   * Creates a MedicinalProductAuthorizationProcedure.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductAuthorizationProcedure>) {
     super(init);
   }
@@ -79,8 +89,14 @@ export class MedicinalProductAuthorizationProcedure extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/MedicinalProductAuthorization',
 })
 export class MedicinalProductAuthorization extends DomainResource {
+  /** Always 'MedicinalProductAuthorization', set by the constructor */
   declare readonly resourceType: 'MedicinalProductAuthorization';
 
+  /**
+   * Creates a MedicinalProductAuthorization.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicinalProductAuthorization>) {
     super(init);
   }

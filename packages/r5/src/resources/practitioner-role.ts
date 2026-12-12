@@ -15,8 +15,14 @@ import { DomainResource } from './domain-resource.js';
   url: 'http://hl7.org/fhir/StructureDefinition/PractitionerRole',
 })
 export class PractitionerRole extends DomainResource {
+  /** Always 'PractitionerRole', set by the constructor */
   declare readonly resourceType: 'PractitionerRole';
 
+  /**
+   * Creates a PractitionerRole.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PractitionerRole>) {
     super(init);
   }

@@ -35,6 +35,11 @@ import { DomainResource } from './domain-resource.js';
   expression: "type = 'code' implies system.exists()",
 })
 export class ConceptMapProperty extends BackboneElement {
+  /**
+   * Creates a ConceptMapProperty.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConceptMapProperty>) {
     super(init);
   }
@@ -76,6 +81,11 @@ export class ConceptMapProperty extends BackboneElement {
 /** Definition of an additional attribute to act as a data source or target */
 @FhirBackboneType({ path: 'ConceptMap.additionalAttribute' })
 export class ConceptMapAdditionalAttribute extends BackboneElement {
+  /**
+   * Creates a ConceptMapAdditionalAttribute.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConceptMapAdditionalAttribute>) {
     super(init);
   }
@@ -109,9 +119,14 @@ export class ConceptMapAdditionalAttribute extends BackboneElement {
   declare _type?: Element;
 }
 
-/** Property value for the source -> target mapping */
+/** Property value for the source -\> target mapping */
 @FhirBackboneType({ path: 'ConceptMap.group.element.target.property' })
 export class ConceptMapGroupElementTargetProperty extends BackboneElement {
+  /**
+   * Creates a ConceptMapGroupElementTargetProperty.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConceptMapGroupElementTargetProperty>) {
     super(init);
   }
@@ -166,6 +181,11 @@ export class ConceptMapGroupElementTargetProperty extends BackboneElement {
     '(value.exists() and valueSet.empty()) or (value.empty() and valueSet.exists())',
 })
 export class ConceptMapGroupElementTargetDependsOn extends BackboneElement {
+  /**
+   * Creates a ConceptMapGroupElementTargetDependsOn.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConceptMapGroupElementTargetDependsOn>) {
     super(init);
   }
@@ -222,6 +242,11 @@ export class ConceptMapGroupElementTargetDependsOn extends BackboneElement {
     '(code.exists() and valueSet.empty()) or (code.empty() and valueSet.exists())',
 })
 export class ConceptMapGroupElementTarget extends BackboneElement {
+  /**
+   * Creates a ConceptMapGroupElementTarget.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConceptMapGroupElementTarget>) {
     super(init);
   }
@@ -259,7 +284,7 @@ export class ConceptMapGroupElementTarget extends BackboneElement {
   declare comment?: string;
   declare _comment?: Element;
 
-  /** Property value for the source -> target mapping */
+  /** Property value for the source -\> target mapping */
   @FhirElement({ type: 'ConceptMapGroupElementTargetProperty', max: '*' })
   declare property?: ConceptMapGroupElementTargetProperty[];
 
@@ -288,6 +313,11 @@ export class ConceptMapGroupElementTarget extends BackboneElement {
     '(code.exists() and valueSet.empty()) or (code.empty() and valueSet.exists())',
 })
 export class ConceptMapGroupElement extends BackboneElement {
+  /**
+   * Creates a ConceptMapGroupElement.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConceptMapGroupElement>) {
     super(init);
   }
@@ -354,6 +384,11 @@ export class ConceptMapGroupElement extends BackboneElement {
   expression: "(mode != 'other-map') implies otherMap.empty()",
 })
 export class ConceptMapGroupUnmapped extends BackboneElement {
+  /**
+   * Creates a ConceptMapGroupUnmapped.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConceptMapGroupUnmapped>) {
     super(init);
   }
@@ -406,6 +441,11 @@ export class ConceptMapGroupUnmapped extends BackboneElement {
 /** Same source and target systems */
 @FhirBackboneType({ path: 'ConceptMap.group' })
 export class ConceptMapGroup extends BackboneElement {
+  /**
+   * Creates a ConceptMapGroup.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConceptMapGroup>) {
     super(init);
   }
@@ -440,8 +480,14 @@ export class ConceptMapGroup extends BackboneElement {
     "name.exists() implies name.matches('^[A-Z]([A-Za-z0-9_]){1,254}$')",
 })
 export class ConceptMap extends DomainResource {
+  /** Always 'ConceptMap', set by the constructor */
   declare readonly resourceType: 'ConceptMap';
 
+  /**
+   * Creates a ConceptMap.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ConceptMap>) {
     super(init);
   }

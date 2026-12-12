@@ -26,6 +26,11 @@ import { DomainResource } from './domain-resource.js';
   expression: 'probability is decimal implies (probability as decimal) <= 100',
 })
 export class RiskAssessmentPrediction extends BackboneElement {
+  /**
+   * Creates a RiskAssessmentPrediction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RiskAssessmentPrediction>) {
     super(init);
   }
@@ -89,8 +94,14 @@ export class RiskAssessmentPrediction extends BackboneElement {
 /** An assessment of the likely outcome(s) for a patient or other subject as well as the likelihood of each outcome. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/RiskAssessment' })
 export class RiskAssessment extends DomainResource {
+  /** Always 'RiskAssessment', set by the constructor */
   declare readonly resourceType: 'RiskAssessment';
 
+  /**
+   * Creates a RiskAssessment.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RiskAssessment>) {
     super(init);
   }

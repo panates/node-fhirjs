@@ -18,6 +18,11 @@ import { DomainResource } from './domain-resource.js';
 /** Event information */
 @FhirBackboneType({ path: 'CoverageEligibilityRequest.event' })
 export class CoverageEligibilityRequestEvent extends BackboneElement {
+  /**
+   * Creates a CoverageEligibilityRequestEvent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CoverageEligibilityRequestEvent>) {
     super(init);
   }
@@ -46,6 +51,11 @@ export class CoverageEligibilityRequestEvent extends BackboneElement {
 /** Supporting information */
 @FhirBackboneType({ path: 'CoverageEligibilityRequest.supportingInfo' })
 export class CoverageEligibilityRequestSupportingInfo extends BackboneElement {
+  /**
+   * Creates a CoverageEligibilityRequestSupportingInfo.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CoverageEligibilityRequestSupportingInfo>) {
     super(init);
   }
@@ -68,6 +78,11 @@ export class CoverageEligibilityRequestSupportingInfo extends BackboneElement {
 /** Patient insurance information */
 @FhirBackboneType({ path: 'CoverageEligibilityRequest.insurance' })
 export class CoverageEligibilityRequestInsurance extends BackboneElement {
+  /**
+   * Creates a CoverageEligibilityRequestInsurance.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CoverageEligibilityRequestInsurance>) {
     super(init);
   }
@@ -90,6 +105,11 @@ export class CoverageEligibilityRequestInsurance extends BackboneElement {
 /** Applicable diagnosis */
 @FhirBackboneType({ path: 'CoverageEligibilityRequest.item.diagnosis' })
 export class CoverageEligibilityRequestItemDiagnosis extends BackboneElement {
+  /**
+   * Creates a CoverageEligibilityRequestItemDiagnosis.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CoverageEligibilityRequestItemDiagnosis>) {
     super(init);
   }
@@ -121,6 +141,11 @@ export class CoverageEligibilityRequestItemDiagnosis extends BackboneElement {
 /** Item to be evaluated for eligibiity */
 @FhirBackboneType({ path: 'CoverageEligibilityRequest.item' })
 export class CoverageEligibilityRequestItem extends BackboneElement {
+  /**
+   * Creates a CoverageEligibilityRequestItem.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CoverageEligibilityRequestItem>) {
     super(init);
   }
@@ -194,8 +219,14 @@ export class CoverageEligibilityRequestItem extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/CoverageEligibilityRequest',
 })
 export class CoverageEligibilityRequest extends DomainResource {
+  /** Always 'CoverageEligibilityRequest', set by the constructor */
   declare readonly resourceType: 'CoverageEligibilityRequest';
 
+  /**
+   * Creates a CoverageEligibilityRequest.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CoverageEligibilityRequest>) {
     super(init);
   }

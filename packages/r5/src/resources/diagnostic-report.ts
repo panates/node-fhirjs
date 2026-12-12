@@ -20,6 +20,11 @@ import { DomainResource } from './domain-resource.js';
 /** Additional information supporting the diagnostic report */
 @FhirBackboneType({ path: 'DiagnosticReport.supportingInfo' })
 export class DiagnosticReportSupportingInfo extends BackboneElement {
+  /**
+   * Creates a DiagnosticReportSupportingInfo.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DiagnosticReportSupportingInfo>) {
     super(init);
   }
@@ -47,6 +52,11 @@ export class DiagnosticReportSupportingInfo extends BackboneElement {
 /** Key images or data associated with this report */
 @FhirBackboneType({ path: 'DiagnosticReport.media' })
 export class DiagnosticReportMedia extends BackboneElement {
+  /**
+   * Creates a DiagnosticReportMedia.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DiagnosticReportMedia>) {
     super(init);
   }
@@ -79,8 +89,14 @@ export class DiagnosticReportMedia extends BackboneElement {
     'composition.exists() implies (composition.resolve().section.entry.reference.where(resolve() is Observation) in (result.reference|result.reference.resolve().hasMember.reference))',
 })
 export class DiagnosticReport extends DomainResource {
+  /** Always 'DiagnosticReport', set by the constructor */
   declare readonly resourceType: 'DiagnosticReport';
 
+  /**
+   * Creates a DiagnosticReport.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<DiagnosticReport>) {
     super(init);
   }

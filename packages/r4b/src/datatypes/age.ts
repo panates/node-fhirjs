@@ -14,6 +14,11 @@ import { Quantity } from './quantity.js';
     '(code.exists() or value.empty()) and (system.empty() or system = %ucum) and (value.empty() or value.hasValue().not() or value > 0)',
 })
 export class Age extends Quantity {
+  /**
+   * Creates an Age.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Age>) {
     super(init);
   }

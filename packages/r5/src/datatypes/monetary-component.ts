@@ -7,11 +7,16 @@ import { DataType } from './data-type.js';
 import type { Element } from './element.js';
 import type { Money } from './money.js';
 
-/** MonetaryComponent Type: Availability data for an {item}. */
+/** MonetaryComponent Type: Availability data for an \{item\}. */
 @FhirComplexType({
   url: 'http://hl7.org/fhir/StructureDefinition/MonetaryComponent',
 })
 export class MonetaryComponent extends DataType {
+  /**
+   * Creates a MonetaryComponent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MonetaryComponent>) {
     super(init);
   }

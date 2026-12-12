@@ -7,8 +7,9 @@
 
 /** A unit as a factor of the base units and their powers */
 export interface Canonical {
+  /** The factor to the base units: 0.001 for 'mg' */
   factor: number;
-  /** base unit -> power: { g: 1, m: -2 } */
+  /** The power of each base unit: `{ g: 1, m: -2 }` */
   dims: Record<string, number>;
 }
 
@@ -144,6 +145,7 @@ function parseUnit(unit: string): Canonical | undefined {
   return result;
 }
 
+/** Whether two units have the same dimensions, so that they convert to each other */
 export const sameDims = (a: Canonical, b: Canonical): boolean => {
   const ka = Object.keys(a.dims);
   return (
@@ -152,7 +154,7 @@ export const sameDims = (a: Canonical, b: Canonical): boolean => {
   );
 };
 
-/** A unit string for canonical dimensions: { m: 2 } is 'm2', { g: 1, m: -1 } 'g/m' */
+/** A unit string for canonical dimensions: `{ m: 2 }` is 'm2', `{ g: 1, m: -1 }` 'g/m' */
 export function unitOf(dims: Record<string, number>): string {
   const num = Object.entries(dims)
     .filter(([, v]) => v > 0)

@@ -25,8 +25,14 @@ import { DomainResource } from './domain-resource.js';
     "name.exists() implies name.matches('[A-Z]([A-Za-z0-9_]){0,254}')",
 })
 export class ResearchDefinition extends DomainResource {
+  /** Always 'ResearchDefinition', set by the constructor */
   declare readonly resourceType: 'ResearchDefinition';
 
+  /**
+   * Creates a ResearchDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ResearchDefinition>) {
     super(init);
   }

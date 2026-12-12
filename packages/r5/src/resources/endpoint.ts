@@ -14,6 +14,11 @@ import { DomainResource } from './domain-resource.js';
 /** Set of payloads that are provided by this endpoint */
 @FhirBackboneType({ path: 'Endpoint.payload' })
 export class EndpointPayload extends BackboneElement {
+  /**
+   * Creates an EndpointPayload.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<EndpointPayload>) {
     super(init);
   }
@@ -47,8 +52,14 @@ export class EndpointPayload extends BackboneElement {
 /** The technical details of an endpoint that can be used for electronic services, such as for web services providing XDS.b, a REST endpoint for another FHIR server, or a s/Mime email address. This may include any security context information. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Endpoint' })
 export class Endpoint extends DomainResource {
+  /** Always 'Endpoint', set by the constructor */
   declare readonly resourceType: 'Endpoint';
 
+  /**
+   * Creates an Endpoint.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Endpoint>) {
     super(init);
   }

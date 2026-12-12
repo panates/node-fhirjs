@@ -40,6 +40,11 @@ import { DomainResource } from './domain-resource.js';
 /** Target outcome for the goal */
 @FhirBackboneType({ path: 'PlanDefinition.goal.target' })
 export class PlanDefinitionGoalTarget extends BackboneElement {
+  /**
+   * Creates a PlanDefinitionGoalTarget.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PlanDefinitionGoalTarget>) {
     super(init);
   }
@@ -74,6 +79,11 @@ export class PlanDefinitionGoalTarget extends BackboneElement {
 /** What the plan is trying to accomplish */
 @FhirBackboneType({ path: 'PlanDefinition.goal' })
 export class PlanDefinitionGoal extends BackboneElement {
+  /**
+   * Creates a PlanDefinitionGoal.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PlanDefinitionGoal>) {
     super(init);
   }
@@ -142,6 +152,11 @@ export class PlanDefinitionGoal extends BackboneElement {
 /** Whether or not the action is applicable */
 @FhirBackboneType({ path: 'PlanDefinition.action.condition' })
 export class PlanDefinitionActionCondition extends BackboneElement {
+  /**
+   * Creates a PlanDefinitionActionCondition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PlanDefinitionActionCondition>) {
     super(init);
   }
@@ -166,6 +181,11 @@ export class PlanDefinitionActionCondition extends BackboneElement {
 /** Relationship to another action */
 @FhirBackboneType({ path: 'PlanDefinition.action.relatedAction' })
 export class PlanDefinitionActionRelatedAction extends BackboneElement {
+  /**
+   * Creates a PlanDefinitionActionRelatedAction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PlanDefinitionActionRelatedAction>) {
     super(init);
   }
@@ -199,6 +219,11 @@ export class PlanDefinitionActionRelatedAction extends BackboneElement {
 /** Who should participate in the action */
 @FhirBackboneType({ path: 'PlanDefinition.action.participant' })
 export class PlanDefinitionActionParticipant extends BackboneElement {
+  /**
+   * Creates a PlanDefinitionActionParticipant.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PlanDefinitionActionParticipant>) {
     super(init);
   }
@@ -229,6 +254,11 @@ export class PlanDefinitionActionParticipant extends BackboneElement {
 /** Dynamic aspects of the definition */
 @FhirBackboneType({ path: 'PlanDefinition.action.dynamicValue' })
 export class PlanDefinitionActionDynamicValue extends BackboneElement {
+  /**
+   * Creates a PlanDefinitionActionDynamicValue.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PlanDefinitionActionDynamicValue>) {
     super(init);
   }
@@ -246,6 +276,11 @@ export class PlanDefinitionActionDynamicValue extends BackboneElement {
 /** Action defined by the plan */
 @FhirBackboneType({ path: 'PlanDefinition.action' })
 export class PlanDefinitionAction extends BackboneElement {
+  /**
+   * Creates a PlanDefinitionAction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PlanDefinitionAction>) {
     super(init);
   }
@@ -474,8 +509,14 @@ export class PlanDefinitionAction extends BackboneElement {
   expression: "name.matches('[A-Z]([A-Za-z0-9_]){0,254}')",
 })
 export class PlanDefinition extends DomainResource {
+  /** Always 'PlanDefinition', set by the constructor */
   declare readonly resourceType: 'PlanDefinition';
 
+  /**
+   * Creates a PlanDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<PlanDefinition>) {
     super(init);
   }

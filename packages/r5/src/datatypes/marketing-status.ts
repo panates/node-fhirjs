@@ -11,6 +11,11 @@ import type { Period } from './period.js';
   url: 'http://hl7.org/fhir/StructureDefinition/MarketingStatus',
 })
 export class MarketingStatus extends BackboneType {
+  /**
+   * Creates a MarketingStatus.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MarketingStatus>) {
     super(init);
   }

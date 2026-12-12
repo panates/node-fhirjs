@@ -47,6 +47,11 @@ import { DomainResource } from './domain-resource.js';
 /** Constraints on fulfillment transports */
 @FhirBackboneType({ path: 'Transport.restriction' })
 export class TransportRestriction extends BackboneElement {
+  /**
+   * Creates a TransportRestriction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TransportRestriction>) {
     super(init);
   }
@@ -79,6 +84,11 @@ export class TransportRestriction extends BackboneElement {
 /** Information used to perform transport */
 @FhirBackboneType({ path: 'Transport.input' })
 export class TransportInput extends BackboneElement {
+  /**
+   * Creates a TransportInput.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TransportInput>) {
     super(init);
   }
@@ -327,6 +337,11 @@ export class TransportInput extends BackboneElement {
 /** Information produced as part of transport */
 @FhirBackboneType({ path: 'Transport.output' })
 export class TransportOutput extends BackboneElement {
+  /**
+   * Creates a TransportOutput.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<TransportOutput>) {
     super(init);
   }
@@ -575,8 +590,14 @@ export class TransportOutput extends BackboneElement {
 /** Record of transport. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Transport' })
 export class Transport extends DomainResource {
+  /** Always 'Transport', set by the constructor */
   declare readonly resourceType: 'Transport';
 
+  /**
+   * Creates a Transport.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Transport>) {
     super(init);
   }

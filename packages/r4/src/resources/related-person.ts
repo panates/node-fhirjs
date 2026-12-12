@@ -17,6 +17,11 @@ import { DomainResource } from './domain-resource.js';
 /** A language which may be used to communicate with about the patient's health */
 @FhirBackboneType({ path: 'RelatedPerson.communication' })
 export class RelatedPersonCommunication extends BackboneElement {
+  /**
+   * Creates a RelatedPersonCommunication.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RelatedPersonCommunication>) {
     super(init);
   }
@@ -41,8 +46,14 @@ export class RelatedPersonCommunication extends BackboneElement {
 /** Information about a person that is involved in the care for a patient, but who is not the target of healthcare, nor has a formal responsibility in the care process. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/RelatedPerson' })
 export class RelatedPerson extends DomainResource {
+  /** Always 'RelatedPerson', set by the constructor */
   declare readonly resourceType: 'RelatedPerson';
 
+  /**
+   * Creates a RelatedPerson.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<RelatedPerson>) {
     super(init);
   }

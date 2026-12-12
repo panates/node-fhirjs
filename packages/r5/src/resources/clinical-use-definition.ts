@@ -22,6 +22,11 @@ import { DomainResource } from './domain-resource.js';
   path: 'ClinicalUseDefinition.contraindication.otherTherapy',
 })
 export class ClinicalUseDefinitionContraindicationOtherTherapy extends BackboneElement {
+  /**
+   * Creates a ClinicalUseDefinitionContraindicationOtherTherapy.
+   *
+   * @param init - The values of its elements
+   */
   constructor(
     init?: FhirInit<ClinicalUseDefinitionContraindicationOtherTherapy>,
   ) {
@@ -65,6 +70,11 @@ export class ClinicalUseDefinitionContraindicationOtherTherapy extends BackboneE
 /** Specifics for when this is a contraindication */
 @FhirBackboneType({ path: 'ClinicalUseDefinition.contraindication' })
 export class ClinicalUseDefinitionContraindication extends BackboneElement {
+  /**
+   * Creates a ClinicalUseDefinitionContraindication.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ClinicalUseDefinitionContraindication>) {
     super(init);
   }
@@ -131,6 +141,11 @@ export class ClinicalUseDefinitionContraindication extends BackboneElement {
 /** Specifics for when this is an indication */
 @FhirBackboneType({ path: 'ClinicalUseDefinition.indication' })
 export class ClinicalUseDefinitionIndication extends BackboneElement {
+  /**
+   * Creates a ClinicalUseDefinitionIndication.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ClinicalUseDefinitionIndication>) {
     super(init);
   }
@@ -218,6 +233,11 @@ export class ClinicalUseDefinitionIndication extends BackboneElement {
 /** The specific medication, product, food etc. or laboratory test that interacts */
 @FhirBackboneType({ path: 'ClinicalUseDefinition.interaction.interactant' })
 export class ClinicalUseDefinitionInteractionInteractant extends BackboneElement {
+  /**
+   * Creates a ClinicalUseDefinitionInteractionInteractant.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ClinicalUseDefinitionInteractionInteractant>) {
     super(init);
   }
@@ -260,6 +280,11 @@ export class ClinicalUseDefinitionInteractionInteractant extends BackboneElement
 /** Specifics for when this is an interaction */
 @FhirBackboneType({ path: 'ClinicalUseDefinition.interaction' })
 export class ClinicalUseDefinitionInteraction extends BackboneElement {
+  /**
+   * Creates a ClinicalUseDefinitionInteraction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ClinicalUseDefinitionInteraction>) {
     super(init);
   }
@@ -322,6 +347,11 @@ export class ClinicalUseDefinitionInteraction extends BackboneElement {
 /** A possible negative outcome from the use of this treatment */
 @FhirBackboneType({ path: 'ClinicalUseDefinition.undesirableEffect' })
 export class ClinicalUseDefinitionUndesirableEffect extends BackboneElement {
+  /**
+   * Creates a ClinicalUseDefinitionUndesirableEffect.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ClinicalUseDefinitionUndesirableEffect>) {
     super(init);
   }
@@ -365,6 +395,11 @@ export class ClinicalUseDefinitionUndesirableEffect extends BackboneElement {
 /** Critical environmental, health or physical risks or hazards. For example 'Do not operate heavy machinery', 'May cause drowsiness' */
 @FhirBackboneType({ path: 'ClinicalUseDefinition.warning' })
 export class ClinicalUseDefinitionWarning extends BackboneElement {
+  /**
+   * Creates a ClinicalUseDefinitionWarning.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ClinicalUseDefinitionWarning>) {
     super(init);
   }
@@ -399,8 +434,14 @@ export class ClinicalUseDefinitionWarning extends BackboneElement {
     '(ClinicalUseDefinition.indication.count() + ClinicalUseDefinition.contraindication.count() + ClinicalUseDefinition.interaction.count() + ClinicalUseDefinition.undesirableEffect.count() + ClinicalUseDefinition.warning.count())  < 2',
 })
 export class ClinicalUseDefinition extends DomainResource {
+  /** Always 'ClinicalUseDefinition', set by the constructor */
   declare readonly resourceType: 'ClinicalUseDefinition';
 
+  /**
+   * Creates a ClinicalUseDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ClinicalUseDefinition>) {
     super(init);
   }

@@ -21,6 +21,11 @@ import { Resource } from './resource.js';
 /** Links related to this Bundle */
 @FhirBackboneType({ path: 'Bundle.link' })
 export class BundleLink extends BackboneElement {
+  /**
+   * Creates a BundleLink.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<BundleLink>) {
     super(init);
   }
@@ -47,6 +52,11 @@ export class BundleLink extends BackboneElement {
 /** Search related information */
 @FhirBackboneType({ path: 'Bundle.entry.search' })
 export class BundleEntrySearch extends BackboneElement {
+  /**
+   * Creates a BundleEntrySearch.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<BundleEntrySearch>) {
     super(init);
   }
@@ -72,6 +82,11 @@ export class BundleEntrySearch extends BackboneElement {
 /** Additional execution information (transaction/batch/history) */
 @FhirBackboneType({ path: 'Bundle.entry.request' })
 export class BundleEntryRequest extends BackboneElement {
+  /**
+   * Creates a BundleEntryRequest.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<BundleEntryRequest>) {
     super(init);
   }
@@ -118,6 +133,11 @@ export class BundleEntryRequest extends BackboneElement {
 /** Results of execution (transaction/batch/history) */
 @FhirBackboneType({ path: 'Bundle.entry.response' })
 export class BundleEntryResponse extends BackboneElement {
+  /**
+   * Creates a BundleEntryResponse.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<BundleEntryResponse>) {
     super(init);
   }
@@ -162,6 +182,11 @@ export class BundleEntryResponse extends BackboneElement {
   expression: "fullUrl.exists() implies fullUrl.contains('/_history/').not()",
 })
 export class BundleEntry extends BackboneElement {
+  /**
+   * Creates a BundleEntry.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<BundleEntry>) {
     super(init);
   }
@@ -318,8 +343,14 @@ export class BundleEntry extends BackboneElement {
     "type in ('transaction-response' | 'batch-response') implies entry.all(response.exists())",
 })
 export class Bundle extends Resource {
+  /** Always 'Bundle', set by the constructor */
   declare readonly resourceType: 'Bundle';
 
+  /**
+   * Creates a Bundle.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Bundle>) {
     super(init);
   }

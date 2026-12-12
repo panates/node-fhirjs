@@ -28,6 +28,11 @@ import { DomainResource } from './domain-resource.js';
   expression: 'type.exists() or actor.exists()',
 })
 export class AppointmentParticipant extends BackboneElement {
+  /**
+   * Creates an AppointmentParticipant.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AppointmentParticipant>) {
     super(init);
   }
@@ -88,6 +93,11 @@ export class AppointmentParticipant extends BackboneElement {
 /** Information about weekly recurring appointments */
 @FhirBackboneType({ path: 'Appointment.recurrenceTemplate.weeklyTemplate' })
 export class AppointmentRecurrenceTemplateWeeklyTemplate extends BackboneElement {
+  /**
+   * Creates an AppointmentRecurrenceTemplateWeeklyTemplate.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AppointmentRecurrenceTemplateWeeklyTemplate>) {
     super(init);
   }
@@ -136,6 +146,11 @@ export class AppointmentRecurrenceTemplateWeeklyTemplate extends BackboneElement
 /** Information about monthly recurring appointments */
 @FhirBackboneType({ path: 'Appointment.recurrenceTemplate.monthlyTemplate' })
 export class AppointmentRecurrenceTemplateMonthlyTemplate extends BackboneElement {
+  /**
+   * Creates an AppointmentRecurrenceTemplateMonthlyTemplate.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AppointmentRecurrenceTemplateMonthlyTemplate>) {
     super(init);
   }
@@ -174,6 +189,11 @@ export class AppointmentRecurrenceTemplateMonthlyTemplate extends BackboneElemen
 /** Information about yearly recurring appointments */
 @FhirBackboneType({ path: 'Appointment.recurrenceTemplate.yearlyTemplate' })
 export class AppointmentRecurrenceTemplateYearlyTemplate extends BackboneElement {
+  /**
+   * Creates an AppointmentRecurrenceTemplateYearlyTemplate.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AppointmentRecurrenceTemplateYearlyTemplate>) {
     super(init);
   }
@@ -187,6 +207,11 @@ export class AppointmentRecurrenceTemplateYearlyTemplate extends BackboneElement
 /** Details of the recurrence pattern/template used to generate occurrences */
 @FhirBackboneType({ path: 'Appointment.recurrenceTemplate' })
 export class AppointmentRecurrenceTemplate extends BackboneElement {
+  /**
+   * Creates an AppointmentRecurrenceTemplate.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AppointmentRecurrenceTemplate>) {
     super(init);
   }
@@ -297,8 +322,14 @@ export class AppointmentRecurrenceTemplate extends BackboneElement {
     "cancellationDate.exists() implies (status='noshow' or status='cancelled')",
 })
 export class Appointment extends DomainResource {
+  /** Always 'Appointment', set by the constructor */
   declare readonly resourceType: 'Appointment';
 
+  /**
+   * Creates an Appointment.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Appointment>) {
     super(init);
   }

@@ -16,6 +16,11 @@ import { DomainResource } from './domain-resource.js';
 /** An item that this catalog entry is related to */
 @FhirBackboneType({ path: 'CatalogEntry.relatedEntry' })
 export class CatalogEntryRelatedEntry extends BackboneElement {
+  /**
+   * Creates a CatalogEntryRelatedEntry.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CatalogEntryRelatedEntry>) {
     super(init);
   }
@@ -40,8 +45,14 @@ export class CatalogEntryRelatedEntry extends BackboneElement {
 /** Catalog entries are wrappers that contextualize items included in a catalog. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/CatalogEntry' })
 export class CatalogEntry extends DomainResource {
+  /** Always 'CatalogEntry', set by the constructor */
   declare readonly resourceType: 'CatalogEntry';
 
+  /**
+   * Creates a CatalogEntry.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CatalogEntry>) {
     super(init);
   }

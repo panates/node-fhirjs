@@ -78,7 +78,7 @@ export function FhirPrimitiveType(
 
 /**
  * A profile on the class it extends: tightens inherited elements
- * (@FhirElement with only what changes), adds extension and slice properties
+ * (`@FhirElement` with only what changes), adds extension and slice properties
  */
 export function FhirProfile(options: FhirProfileOptions): ClassDecorator {
   return typeDecorator('profile', options);

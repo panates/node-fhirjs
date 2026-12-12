@@ -15,6 +15,11 @@ import { DomainResource } from './domain-resource.js';
 /** Moiety, for structural modifications */
 @FhirBackboneType({ path: 'SubstanceDefinition.moiety' })
 export class SubstanceDefinitionMoiety extends BackboneElement {
+  /**
+   * Creates a SubstanceDefinitionMoiety.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceDefinitionMoiety>) {
     super(init);
   }
@@ -83,6 +88,11 @@ export class SubstanceDefinitionMoiety extends BackboneElement {
 /** General specifications for this substance */
 @FhirBackboneType({ path: 'SubstanceDefinition.characterization' })
 export class SubstanceDefinitionCharacterization extends BackboneElement {
+  /**
+   * Creates a SubstanceDefinitionCharacterization.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceDefinitionCharacterization>) {
     super(init);
   }
@@ -122,6 +132,11 @@ export class SubstanceDefinitionCharacterization extends BackboneElement {
 /** General specifications for this substance */
 @FhirBackboneType({ path: 'SubstanceDefinition.property' })
 export class SubstanceDefinitionProperty extends BackboneElement {
+  /**
+   * Creates a SubstanceDefinitionProperty.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceDefinitionProperty>) {
     super(init);
   }
@@ -164,6 +179,11 @@ export class SubstanceDefinitionProperty extends BackboneElement {
 /** The average mass of a molecule of a compound */
 @FhirBackboneType({ path: 'SubstanceDefinition.molecularWeight' })
 export class SubstanceDefinitionMolecularWeight extends BackboneElement {
+  /**
+   * Creates a SubstanceDefinitionMolecularWeight.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceDefinitionMolecularWeight>) {
     super(init);
   }
@@ -198,6 +218,11 @@ export class SubstanceDefinitionMolecularWeight extends BackboneElement {
 /** A depiction of the structure of the substance */
 @FhirBackboneType({ path: 'SubstanceDefinition.structure.representation' })
 export class SubstanceDefinitionStructureRepresentation extends BackboneElement {
+  /**
+   * Creates a SubstanceDefinitionStructureRepresentation.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceDefinitionStructureRepresentation>) {
     super(init);
   }
@@ -241,6 +266,11 @@ export class SubstanceDefinitionStructureRepresentation extends BackboneElement 
 /** Structural information */
 @FhirBackboneType({ path: 'SubstanceDefinition.structure' })
 export class SubstanceDefinitionStructure extends BackboneElement {
+  /**
+   * Creates a SubstanceDefinitionStructure.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceDefinitionStructure>) {
     super(init);
   }
@@ -314,6 +344,11 @@ export class SubstanceDefinitionStructure extends BackboneElement {
 /** Codes associated with the substance */
 @FhirBackboneType({ path: 'SubstanceDefinition.code' })
 export class SubstanceDefinitionCode extends BackboneElement {
+  /**
+   * Creates a SubstanceDefinitionCode.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceDefinitionCode>) {
     super(init);
   }
@@ -355,6 +390,11 @@ export class SubstanceDefinitionCode extends BackboneElement {
 /** Details of the official nature of this name */
 @FhirBackboneType({ path: 'SubstanceDefinition.name.official' })
 export class SubstanceDefinitionNameOfficial extends BackboneElement {
+  /**
+   * Creates a SubstanceDefinitionNameOfficial.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceDefinitionNameOfficial>) {
     super(init);
   }
@@ -390,6 +430,11 @@ export class SubstanceDefinitionNameOfficial extends BackboneElement {
 /** Names applicable to this substance */
 @FhirBackboneType({ path: 'SubstanceDefinition.name' })
 export class SubstanceDefinitionName extends BackboneElement {
+  /**
+   * Creates a SubstanceDefinitionName.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceDefinitionName>) {
     super(init);
   }
@@ -491,6 +536,11 @@ export class SubstanceDefinitionName extends BackboneElement {
 /** A link between this substance and another */
 @FhirBackboneType({ path: 'SubstanceDefinition.relationship' })
 export class SubstanceDefinitionRelationship extends BackboneElement {
+  /**
+   * Creates a SubstanceDefinitionRelationship.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceDefinitionRelationship>) {
     super(init);
   }
@@ -570,6 +620,11 @@ export class SubstanceDefinitionRelationship extends BackboneElement {
 /** Material or taxonomic/anatomical source */
 @FhirBackboneType({ path: 'SubstanceDefinition.sourceMaterial' })
 export class SubstanceDefinitionSourceMaterial extends BackboneElement {
+  /**
+   * Creates a SubstanceDefinitionSourceMaterial.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceDefinitionSourceMaterial>) {
     super(init);
   }
@@ -637,8 +692,14 @@ export class SubstanceDefinitionSourceMaterial extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/SubstanceDefinition',
 })
 export class SubstanceDefinition extends DomainResource {
+  /** Always 'SubstanceDefinition', set by the constructor */
   declare readonly resourceType: 'SubstanceDefinition';
 
+  /**
+   * Creates a SubstanceDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceDefinition>) {
     super(init);
   }

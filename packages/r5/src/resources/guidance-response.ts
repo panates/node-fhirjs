@@ -16,8 +16,14 @@ import { DomainResource } from './domain-resource.js';
   url: 'http://hl7.org/fhir/StructureDefinition/GuidanceResponse',
 })
 export class GuidanceResponse extends DomainResource {
+  /** Always 'GuidanceResponse', set by the constructor */
   declare readonly resourceType: 'GuidanceResponse';
 
+  /**
+   * Creates a GuidanceResponse.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<GuidanceResponse>) {
     super(init);
   }

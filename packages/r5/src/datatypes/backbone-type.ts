@@ -10,6 +10,11 @@ import type { Extension } from './extension.js';
   abstract: true,
 })
 export class BackboneType extends DataType {
+  /**
+   * Creates a BackboneType.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<BackboneType>) {
     super(init);
   }

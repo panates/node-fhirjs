@@ -28,6 +28,11 @@ import { DomainResource } from './domain-resource.js';
 /** The parameter details for the service being requested */
 @FhirBackboneType({ path: 'ServiceRequest.orderDetail.parameter' })
 export class ServiceRequestOrderDetailParameter extends BackboneElement {
+  /**
+   * Creates a ServiceRequestOrderDetailParameter.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ServiceRequestOrderDetailParameter>) {
     super(init);
   }
@@ -84,6 +89,11 @@ export class ServiceRequestOrderDetailParameter extends BackboneElement {
 /** Additional order information */
 @FhirBackboneType({ path: 'ServiceRequest.orderDetail' })
 export class ServiceRequestOrderDetail extends BackboneElement {
+  /**
+   * Creates a ServiceRequestOrderDetail.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ServiceRequestOrderDetail>) {
     super(init);
   }
@@ -117,6 +127,11 @@ export class ServiceRequestOrderDetail extends BackboneElement {
 /** Patient or consumer-oriented instructions */
 @FhirBackboneType({ path: 'ServiceRequest.patientInstruction' })
 export class ServiceRequestPatientInstruction extends BackboneElement {
+  /**
+   * Creates a ServiceRequestPatientInstruction.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ServiceRequestPatientInstruction>) {
     super(init);
   }
@@ -151,8 +166,14 @@ export class ServiceRequestPatientInstruction extends BackboneElement {
   expression: 'orderDetail.empty() or code.exists()',
 })
 export class ServiceRequest extends DomainResource {
+  /** Always 'ServiceRequest', set by the constructor */
   declare readonly resourceType: 'ServiceRequest';
 
+  /**
+   * Creates a ServiceRequest.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ServiceRequest>) {
     super(init);
   }

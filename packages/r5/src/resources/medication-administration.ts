@@ -23,6 +23,11 @@ import { DomainResource } from './domain-resource.js';
 /** Who or what performed the medication administration and what type of performance they did */
 @FhirBackboneType({ path: 'MedicationAdministration.performer' })
 export class MedicationAdministrationPerformer extends BackboneElement {
+  /**
+   * Creates a MedicationAdministrationPerformer.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationAdministrationPerformer>) {
     super(init);
   }
@@ -63,6 +68,11 @@ export class MedicationAdministrationPerformer extends BackboneElement {
   expression: '(dose.exists() or rate.exists() or text.exists())',
 })
 export class MedicationAdministrationDosage extends BackboneElement {
+  /**
+   * Creates a MedicationAdministrationDosage.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationAdministrationDosage>) {
     super(init);
   }
@@ -120,8 +130,14 @@ export class MedicationAdministrationDosage extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/MedicationAdministration',
 })
 export class MedicationAdministration extends DomainResource {
+  /** Always 'MedicationAdministration', set by the constructor */
   declare readonly resourceType: 'MedicationAdministration';
 
+  /**
+   * Creates a MedicationAdministration.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<MedicationAdministration>) {
     super(init);
   }

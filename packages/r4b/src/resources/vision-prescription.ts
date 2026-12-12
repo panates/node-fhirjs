@@ -14,6 +14,11 @@ import { DomainResource } from './domain-resource.js';
 /** Eye alignment compensation */
 @FhirBackboneType({ path: 'VisionPrescription.lensSpecification.prism' })
 export class VisionPrescriptionLensSpecificationPrism extends BackboneElement {
+  /**
+   * Creates a VisionPrescriptionLensSpecificationPrism.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<VisionPrescriptionLensSpecificationPrism>) {
     super(init);
   }
@@ -39,6 +44,11 @@ export class VisionPrescriptionLensSpecificationPrism extends BackboneElement {
 /** Vision lens authorization */
 @FhirBackboneType({ path: 'VisionPrescription.lensSpecification' })
 export class VisionPrescriptionLensSpecification extends BackboneElement {
+  /**
+   * Creates a VisionPrescriptionLensSpecification.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<VisionPrescriptionLensSpecification>) {
     super(init);
   }
@@ -131,8 +141,14 @@ export class VisionPrescriptionLensSpecification extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/VisionPrescription',
 })
 export class VisionPrescription extends DomainResource {
+  /** Always 'VisionPrescription', set by the constructor */
   declare readonly resourceType: 'VisionPrescription';
 
+  /**
+   * Creates a VisionPrescription.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<VisionPrescription>) {
     super(init);
   }

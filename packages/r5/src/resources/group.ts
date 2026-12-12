@@ -15,6 +15,11 @@ import { DomainResource } from './domain-resource.js';
 /** Include / Exclude group members by Trait */
 @FhirBackboneType({ path: 'Group.characteristic' })
 export class GroupCharacteristic extends BackboneElement {
+  /**
+   * Creates a GroupCharacteristic.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<GroupCharacteristic>) {
     super(init);
   }
@@ -62,6 +67,11 @@ export class GroupCharacteristic extends BackboneElement {
 /** Who or what is in group */
 @FhirBackboneType({ path: 'Group.member' })
 export class GroupMember extends BackboneElement {
+  /**
+   * Creates a GroupMember.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<GroupMember>) {
     super(init);
   }
@@ -99,8 +109,14 @@ export class GroupMember extends BackboneElement {
 /** Represents a defined collection of entities that may be discussed or acted upon collectively but which are not expected to act collectively, and are not formally or legally recognized; i.e. a collection of entities that isn't an Organization. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/Group' })
 export class Group extends DomainResource {
+  /** Always 'Group', set by the constructor */
   declare readonly resourceType: 'Group';
 
+  /**
+   * Creates a Group.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Group>) {
     super(init);
   }

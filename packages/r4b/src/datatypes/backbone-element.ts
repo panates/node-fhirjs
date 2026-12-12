@@ -10,6 +10,11 @@ import type { Extension } from './extension.js';
   abstract: true,
 })
 export class BackboneElement extends Element {
+  /**
+   * Creates a BackboneElement.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<BackboneElement>) {
     super(init);
   }

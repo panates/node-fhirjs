@@ -19,8 +19,14 @@ import { DomainResource } from './domain-resource.js';
   expression: 'participantType.exists() or actor.exists()',
 })
 export class AppointmentResponse extends DomainResource {
+  /** Always 'AppointmentResponse', set by the constructor */
   declare readonly resourceType: 'AppointmentResponse';
 
+  /**
+   * Creates an AppointmentResponse.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AppointmentResponse>) {
     super(init);
   }

@@ -2,7 +2,7 @@ import { gunzipSync } from 'node:zlib';
 
 /**
  * The regular files of a .tgz (a gzip'ed tar, as FHIR packages are
- * published): path -> content. Handles ustar prefixes and the long names of
+ * published): the content by path. Handles ustar prefixes and the long names of
  * pax ('x') and GNU ('L') headers; links and other entries are skipped.
  */
 export function readTgz(data: Uint8Array): Map<string, Buffer> {

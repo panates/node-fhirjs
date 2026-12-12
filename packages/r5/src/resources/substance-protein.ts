@@ -11,6 +11,11 @@ import { DomainResource } from './domain-resource.js';
 /** This subclause refers to the description of each subunit constituting the SubstanceProtein. A subunit is a linear sequence of amino acids linked through peptide bonds. The Subunit information shall be provided when the finished SubstanceProtein is a complex of multiple sequences; subunits are not used to delineate domains within a single sequence. Subunits are listed in order of decreasing length; sequences of the same length will be ordered by decreasing molecular weight; subunits that have identical sequences will be repeated multiple times */
 @FhirBackboneType({ path: 'SubstanceProtein.subunit' })
 export class SubstanceProteinSubunit extends BackboneElement {
+  /**
+   * Creates a SubstanceProteinSubunit.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceProteinSubunit>) {
     super(init);
   }
@@ -58,8 +63,14 @@ export class SubstanceProteinSubunit extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/SubstanceProtein',
 })
 export class SubstanceProtein extends DomainResource {
+  /** Always 'SubstanceProtein', set by the constructor */
   declare readonly resourceType: 'SubstanceProtein';
 
+  /**
+   * Creates a SubstanceProtein.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SubstanceProtein>) {
     super(init);
   }

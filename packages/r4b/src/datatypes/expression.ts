@@ -12,6 +12,11 @@ import { Element } from './element.js';
   expression: 'expression.exists() or reference.exists()',
 })
 export class Expression extends Element {
+  /**
+   * Creates an Expression.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<Expression>) {
     super(init);
   }

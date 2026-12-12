@@ -12,6 +12,11 @@ import type { ExtendedContactDetail } from './extended-contact-detail.js';
   url: 'http://hl7.org/fhir/StructureDefinition/VirtualServiceDetail',
 })
 export class VirtualServiceDetail extends DataType {
+  /**
+   * Creates a VirtualServiceDetail.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<VirtualServiceDetail>) {
     super(init);
   }

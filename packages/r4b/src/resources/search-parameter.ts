@@ -24,6 +24,11 @@ import { DomainResource } from './domain-resource.js';
 /** For Composite resources to define the parts */
 @FhirBackboneType({ path: 'SearchParameter.component' })
 export class SearchParameterComponent extends BackboneElement {
+  /**
+   * Creates a SearchParameterComponent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SearchParameterComponent>) {
     super(init);
   }
@@ -65,8 +70,14 @@ export class SearchParameterComponent extends BackboneElement {
   expression: "chain.empty() or type = 'reference'",
 })
 export class SearchParameter extends DomainResource {
+  /** Always 'SearchParameter', set by the constructor */
   declare readonly resourceType: 'SearchParameter';
 
+  /**
+   * Creates a SearchParameter.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<SearchParameter>) {
     super(init);
   }

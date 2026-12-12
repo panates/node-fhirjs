@@ -19,6 +19,11 @@ import { DomainResource } from './domain-resource.js';
 /** The response(s) to the question */
 @FhirBackboneType({ path: 'QuestionnaireResponse.item.answer' })
 export class QuestionnaireResponseItemAnswer extends BackboneElement {
+  /**
+   * Creates a QuestionnaireResponseItemAnswer.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<QuestionnaireResponseItemAnswer>) {
     super(init);
   }
@@ -178,6 +183,11 @@ export class QuestionnaireResponseItemAnswer extends BackboneElement {
   expression: '(answer.exists() and item.exists()).not()',
 })
 export class QuestionnaireResponseItem extends BackboneElement {
+  /**
+   * Creates a QuestionnaireResponseItem.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<QuestionnaireResponseItem>) {
     super(init);
   }
@@ -211,8 +221,14 @@ export class QuestionnaireResponseItem extends BackboneElement {
   url: 'http://hl7.org/fhir/StructureDefinition/QuestionnaireResponse',
 })
 export class QuestionnaireResponse extends DomainResource {
+  /** Always 'QuestionnaireResponse', set by the constructor */
   declare readonly resourceType: 'QuestionnaireResponse';
 
+  /**
+   * Creates a QuestionnaireResponse.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<QuestionnaireResponse>) {
     super(init);
   }

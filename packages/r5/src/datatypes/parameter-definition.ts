@@ -10,6 +10,11 @@ import type { Element } from './element.js';
   url: 'http://hl7.org/fhir/StructureDefinition/ParameterDefinition',
 })
 export class ParameterDefinition extends DataType {
+  /**
+   * Creates a ParameterDefinition.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<ParameterDefinition>) {
     super(init);
   }

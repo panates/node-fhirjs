@@ -12,6 +12,11 @@ import { DomainResource } from './domain-resource.js';
 /** Information on the possible cause of the event */
 @FhirBackboneType({ path: 'AdverseEvent.suspectEntity.causality' })
 export class AdverseEventSuspectEntityCausality extends BackboneElement {
+  /**
+   * Creates an AdverseEventSuspectEntityCausality.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AdverseEventSuspectEntityCausality>) {
     super(init);
   }
@@ -55,6 +60,11 @@ export class AdverseEventSuspectEntityCausality extends BackboneElement {
 /** The suspected agent causing the adverse event */
 @FhirBackboneType({ path: 'AdverseEvent.suspectEntity' })
 export class AdverseEventSuspectEntity extends BackboneElement {
+  /**
+   * Creates an AdverseEventSuspectEntity.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AdverseEventSuspectEntity>) {
     super(init);
   }
@@ -88,8 +98,14 @@ export class AdverseEventSuspectEntity extends BackboneElement {
 /** Actual or potential/avoided event causing unintended physical injury resulting from or contributed to by medical care, a research study or other healthcare setting factors that requires additional monitoring, treatment, or hospitalization, or that results in death. */
 @FhirResource({ url: 'http://hl7.org/fhir/StructureDefinition/AdverseEvent' })
 export class AdverseEvent extends DomainResource {
+  /** Always 'AdverseEvent', set by the constructor */
   declare readonly resourceType: 'AdverseEvent';
 
+  /**
+   * Creates an AdverseEvent.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<AdverseEvent>) {
     super(init);
   }

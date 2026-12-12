@@ -5,7 +5,7 @@ import { Insert } from '@sqb/builder';
 import { SqbClient } from '@sqb/connect';
 import { seedRows } from './seed.js';
 
-/** A client of a database given as postgres://user:password@host:port/database, in a schema */
+/** A client of a database given as `postgres://user:password@host:port/database`, in a schema */
 export function clientOf(url: string, schema?: string): SqbClient {
   const u = new URL(url);
   return new SqbClient({

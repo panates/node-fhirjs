@@ -5,9 +5,10 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /**
  * The primitives that specialize another (their StructureDefinition's base):
- * a code is a string, a url a uri. The generated classes do not extend each
- * other, so FHIRPath's is() learns it here.
+ * a code is a string, a url a uri.
  */
+// The generated classes do not extend each other, so FHIRPath's is() learns
+// it here.
 const PRIMITIVE_BASE: Record<string, string> = {
   code: 'string',
   id: 'string',

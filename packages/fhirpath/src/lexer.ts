@@ -3,6 +3,7 @@
  * expression into tokens with their positions.
  */
 
+/** The kinds of token */
 export type TokenKind =
   | 'identifier' // name, or `delimited name`
   | 'string' // 'text'
@@ -12,12 +13,15 @@ export type TokenKind =
   | 'op' // . , ( ) [ ] { } + - * / & | = != ~ !~ < <= > >=
   | 'eof';
 
+/** A token of an expression, with its position */
 export interface Token {
+  /** The kind of token */
   kind: TokenKind;
   /** The value: name without backticks, text without quotes, the operator */
   value: string;
-  /** Position in the expression */
+  /** Where the token starts in the expression (0-based) */
   start: number;
+  /** Where the token ends in the expression (exclusive) */
   end: number;
   /** A delimited identifier (`div`): never a keyword */
   delimited?: boolean;
@@ -25,9 +29,16 @@ export interface Token {
 
 /** A syntax error, with where it is */
 export class FhirPathSyntaxError extends SyntaxError {
+  /**
+   * @param message - What is wrong
+   * @param expression - The expression that failed
+   * @param position - Where in the expression (0-based); the message shows it 1-based
+   */
   constructor(
     message: string,
+    /** The expression that failed */
     readonly expression: string,
+    /** Where in the expression the error is (0-based) */
     readonly position: number,
   ) {
     super(
@@ -76,7 +87,13 @@ const isIdentStart = (c: string) =>
   (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || c === '_';
 const isIdentPart = (c: string) => isIdentStart(c) || isDigit(c);
 
-/** The tokens of an expression, ending with an 'eof' token */
+/**
+ * The tokens of an expression, ending with an `'eof'` token
+ *
+ * @param expression - The FHIRPath expression
+ * @returns The tokens, the last of kind `'eof'`
+ * @throws FhirPathSyntaxError when the expression has a character or literal it cannot read
+ */
 export function tokenize(expression: string): Token[] {
   const tokens: Token[] = [];
   const src = expression;

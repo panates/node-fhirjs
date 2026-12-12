@@ -2,7 +2,7 @@ import { getOwnTypeMetadata } from './decorators.js';
 
 /**
  * The resourceType of instances of a class: the name of the nearest
- * concrete @FhirResource in its class chain (a profile class gives its base's)
+ * concrete `@FhirResource` in its class chain (a profile class gives its base's)
  */
 export function resourceTypeOf(ctor: Function): string | undefined {
   for (

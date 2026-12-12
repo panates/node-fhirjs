@@ -10,6 +10,11 @@ import type { Element } from './element.js';
   url: 'http://hl7.org/fhir/StructureDefinition/CodeableConcept',
 })
 export class CodeableConcept extends DataType {
+  /**
+   * Creates a CodeableConcept.
+   *
+   * @param init - The values of its elements
+   */
   constructor(init?: FhirInit<CodeableConcept>) {
     super(init);
   }
